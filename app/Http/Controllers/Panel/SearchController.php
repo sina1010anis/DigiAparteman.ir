@@ -1,0 +1,16 @@
+<?php
+
+namespace App\Http\Controllers\Panel;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+
+class SearchController extends Controller
+{
+    public function searchCost()
+    {
+
+        dd($_GET['input']);
+
+    }
+}
