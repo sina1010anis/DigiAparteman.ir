@@ -359,8 +359,8 @@
                                 <button type="submit" class="btn-sa-vl btn-lg my-f-9 mx-1 mx-1">  <i class="bi bi-cloud-arrow-up my-f-13-i" style="position: relative;top:2px"></i> </button>
                         </div>
                         <div>
-                            <x-file-input  name="image" fileId="fileInputMobile"  class="mx-2" title="برای اپلود تصویر پروفابل در این بخش تصویر را درگ کنید یا در این بخش کلیک کنید" ></x-file-input>
-                            @error('image')
+                            <x-file-input  name="image_2" fileId="fileInputMobile"  class="mx-2" title="برای اپلود تصویر پروفابل در این بخش تصویر را درگ کنید یا در این بخش کلیک کنید" ></x-file-input>
+                            @error('image_2')
                             <p dir="rtl" class="m-0 p-0 my-f-11 my-font-IYL" style="color: red">{{$message}}</p>
                             @enderror
                         </div>

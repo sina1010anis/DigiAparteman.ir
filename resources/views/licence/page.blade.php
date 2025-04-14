@@ -7,14 +7,7 @@
     <link rel="shortcut icon" href="/lc.png" type="image/x-icon">
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GKMNYNWHD9"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
 
-      gtag('config', 'G-GKMNYNWHD9');
-    </script>
     <style>
 
         body {

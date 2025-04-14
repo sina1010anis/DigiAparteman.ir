@@ -35,14 +35,7 @@
                 });
             });
         </script>
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-GKMNYNWHD9"></script>
-        <script>
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
 
-          gtag('config', 'G-GKMNYNWHD9');
-        </script>
         @vite('resources/css/app.css')
     </head>
     <body>
@@ -157,21 +150,21 @@
 document.addEventListener("DOMContentLoaded", function () {
     function setupUploadProgress(formSelector) {
         document.querySelectorAll(formSelector).forEach(form => {
-            let activeUploads = 0; // شمارنده آپلودهای درحال انجام
+            let activeUploads = 0;
 
             const fileInputs = form.querySelectorAll("input[type='file']");
+            const submitBtn = form.querySelector("button[type='submit']");
+            let originalSubmitHTML = submitBtn ? submitBtn.innerHTML : "";
 
-                    fileInputs.forEach((fileInput, index) => {
-                        const progressContainer = form.querySelectorAll(".progress-container")[index];
-                        const progressCircle = progressContainer.querySelector(".progress-circle");
-                        const progressText = progressContainer.querySelector(".progress-text");
-
+            fileInputs.forEach((fileInput, index) => {
+                const progressContainer = form.querySelectorAll(".progress-container")[index];
+                const progressCircle = progressContainer.querySelector(".progress-circle");
+                const progressText = progressContainer.querySelector(".progress-text");
 
                 fileInput.addEventListener("change", function () {
                     const file = fileInput.files[0];
                     if (!file) return;
 
-                    // فرمت مجاز و حجم
                     const allowedTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/gif'];
                     const maxSize = 5 * 1024 * 1024;
 
@@ -187,26 +180,25 @@ document.addEventListener("DOMContentLoaded", function () {
                         return;
                     }
 
-                    // شروع آپلود
                     progressContainer.style.display = "flex";
-                    activeUploads++; // شروع یک آپلود
+                    activeUploads++;
 
-                    // غیرفعال کردن دکمه ارسال
-                    const submitBtn = form.querySelector("button[type='submit']");
-                    if (submitBtn) submitBtn.disabled = true;
+                    if (submitBtn) {
+                        submitBtn.disabled = true;
+                        submitBtn.innerHTML = `<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> آپلود...`;
+                    }
 
-                    // آپلود با AJAX
                     uploadFileWithProgress(file, fileInput.name, progressCircle, progressText, form, () => {
                         activeUploads--;
+
                         if (activeUploads === 0 && submitBtn) {
                             submitBtn.disabled = false;
+                            submitBtn.innerHTML = originalSubmitHTML;
                         }
                     });
                 });
             });
 
-
-            // کنترل ارسال فرم
             form.addEventListener("submit", function (e) {
                 if (activeUploads > 0) {
                     e.preventDefault();
@@ -230,14 +222,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 progressCircle.style.strokeDasharray = `${percent} 100`;
                 progressText.textContent = percent + "%";
             }
-
+        });
 
         xhr.onload = function () {
             if (xhr.status === 200) {
                 const response = JSON.parse(xhr.responseText);
                 const uploadedFileName = response.fileName;
 
-                // مقداردهی input پنهان
                 const hiddenInputName = inputName + "_uploaded_name";
                 const hiddenInput = form.querySelector(`input[name="${hiddenInputName}"]`);
                 if (hiddenInput) {
@@ -246,13 +237,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 progressText.innerHTML = '<i class="bi bi-cloud-check-fill co-sa-5 my-f-18"></i>';
                 form.querySelectorAll("input[type='file']").forEach(input => {
-        input.value = "";
-    });            } else {
+                    input.value = "";
+                });
+            } else {
                 alert("خطا در آپلود فایل.");
-
             }
 
-            if (onFinish) onFinish(); // اعلام پایان آپلود
+            if (onFinish) onFinish();
         };
 
         xhr.onerror = function () {
@@ -265,6 +256,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     setupUploadProgress(".upload-form");
 });
+
 
 
 

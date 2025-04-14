@@ -7,14 +7,7 @@
         <title>دیجیتال آپارتمان | Digital apartment</title>
         <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
         @vite('resources/css/app.css')
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-GKMNYNWHD9"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
 
-  gtag('config', 'G-GKMNYNWHD9');
-</script>
     </head>
     <style>
 

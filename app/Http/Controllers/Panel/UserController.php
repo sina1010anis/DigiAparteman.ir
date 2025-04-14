@@ -84,9 +84,18 @@ class UserController extends Controller
 
             $delete->deleteFile(auth()->user()->image);
 
-            User::whereId(auth()->user()->id)->update([
-                'image' => UploadFile::move($request->image_uploaded_name, 'users')
-            ]);
+            if (isset($request->image_uploaded_name)) {
+
+                User::whereId(auth()->user()->id)->update([
+                    'image' => UploadFile::move($request->image_uploaded_name, 'users')
+                ]);
+
+            }else{
+                User::whereId(auth()->user()->id)->update([
+                    'image' => UploadFile::move($request->image_2_uploaded_name, 'users')
+                ]);
+            }
+
 
             return $this->redirectBackEditOk();
 

@@ -24,8 +24,8 @@ class RequestZarin extends FormRequest
     public function rules(): array
     {
         return [
-            'img_cart' => [File::types(['png', 'jpg', 'jpeg'])->max('5mb'), 'required'],
-            'img_form' => [File::types(['png', 'jpg', 'jpeg'])->max('5mb'), 'required'],
+            'img_cart' => [File::types(['png', 'jpg', 'jpeg'])->max('5mb')],
+            'img_form' => [File::types(['png', 'jpg', 'jpeg'])->max('5mb')],
             'shaba' => ['required', new Script, 'string'],
             'home' => ['required', new Script, 'string', 'min:5', 'max:2048'],
             'post' => ['required', new Script, 'string' ,'min:5' ,'max:512'],
