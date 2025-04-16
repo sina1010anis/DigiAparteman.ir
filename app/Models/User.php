@@ -30,6 +30,7 @@ class User extends Authenticatable
         'world_id',
         'role_id',
         'mobile',
+        'block_id',
         'total_debt',
         'home_size',
         'home_parking',
@@ -46,6 +47,13 @@ class User extends Authenticatable
     {
 
         return $this->belongsTo(World::class, 'world_id', 'id');
+
+    }
+
+    public function block()
+    {
+
+        return $this->belongsTo(Block::class, 'block_id', 'id');
 
     }
 

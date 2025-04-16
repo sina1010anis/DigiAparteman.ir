@@ -11,6 +11,8 @@ trait ModelMessages
 
     public string $vote_normal = 'رای';
 
+    public string $world = 'ساختمان';
+
     public string $cost_normal = 'هزینه';
 
     public string $clean_admin =  'متصدی نظافت';

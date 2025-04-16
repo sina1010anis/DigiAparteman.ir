@@ -14,11 +14,14 @@ use App\Http\Requests\ExcelRequest;
 use App\Http\Requests\IdRequest;
 use App\Http\Requests\NameRequest;
 use App\Http\Requests\NewAlertAdminRequest;
+use App\Http\Requests\NewBlockRequest;
 use App\Http\Requests\NewCommentAdminRequest;
 use App\Http\Requests\NewRequestVoteForAdmin;
+use App\Http\Requests\NewRequestVoteUserReuqest;
 use App\Http\Requests\NewRuleRequest;
 use App\Http\Requests\NewSubRuleReuqest;
 use App\Http\Requests\NewUserRequest;
+use App\Http\Resources\BlockCollect;
 use App\Models\Alert;
 use App\Models\BstVote;
 use App\Models\CommentAdmin;
@@ -80,8 +83,11 @@ use App\Jobs\NewAlertJob;
 use App\Jobs\NewCommentAdminJob;
 use App\Jobs\NewRoleFastJob;
 use App\Jobs\NewRoleInWorldJob;
+use App\Jobs\NewUserForBlock;
+use App\Jobs\NewUserRequestVote;
 use App\Jobs\UserDeleteJob;
 use App\Jobs\UserDetExcelImport;
+use App\Models\Block;
 use App\Models\Plane;
 use App\Repo\Core\Factor\FirstFactor;
 use App\Repo\Core\Plane\AllPlane;
@@ -128,6 +134,177 @@ class AdminController extends Controller
 {
     use SendNotife, RedirectRequest;
 
+    public function getUserBlock($id)
+    {
+
+        try{
+
+            if (HasCost::check($id, Block::class) and Has::check($id, Block::class)) {
+
+                $block = Block::find($id);
+
+                return $block->users;
+
+            }
+
+            throw new Exception('Error');
+
+        }catch(Exception $e){
+
+            return false;
+
+        }
+
+    }
+
+    public function editBlock($id, NameRequest $request)
+    {
+
+        try{
+
+            if (HasCost::check($id, Block::class) and Has::check($id, Block::class)) {
+
+                $block = Block::find($id);
+
+                $block->update(['name' => $request->name]);
+
+                return $this->redirectBackEditOk();
+
+            }
+
+            throw new Exception('Error');
+
+        }catch(Exception $e){
+
+            return $this->redirectBackError();
+
+        }
+
+    }
+
+    public function deleteUserBlock($id)
+    {
+
+        try{
+
+            if (HasCost::check($id, User::class) and Has::check($id, User::class)) {
+
+                User::where(['id'=> $id])->update(['block_id' => Null]);
+
+                return $this->redirectBackDeleteOk();
+
+            }
+
+            throw new Exception('Error');
+
+        }catch(Exception $e){
+
+            return $this->redirectBackError();
+
+        }
+
+    }
+
+    public function deleteBlock($id, DeleteForId $delete)
+    {
+
+        try{
+
+            if (HasCost::check($id, Block::class) and Has::check($id, Block::class)) {
+
+                $user = User::where(['block_id'=> $id, 'world_id' => GetDataWorld::get()->id])->update(['block_id' => Null]);
+
+                $delete->delete(Block::class, $id);
+
+                return true;
+
+            }
+
+            throw new Exception('Error');
+
+        }catch(Exception $e){
+
+            return false;
+
+        }
+
+    }
+
+    public function newBlock(NewBlockRequest $request)
+    {
+
+        try{
+
+            $block = Block::create([
+                'name' => $request->name,
+                'world_id' => GetDataWorld::get()->id,
+            ]);
+
+            if (isset($request->users)) {
+
+                $ids_for_job_insert = [];
+
+                foreach(BildeUsers::bilde($request->users) as $user) { // Create User For Block
+
+                    if (HasCost::check($user, User::class) and Has::check($user, User::class)) {
+
+                        $ids_for_job_insert[] = $user;
+
+                    }
+                }
+
+                NewUserForBlock::dispatch($ids_for_job_insert, $block->id, GetDataWorld::get()->id, $block->wolrd_id)->onQueue('new');
+            }
+
+            CreateNotife::create(msg()->new_block, msg()->world, msg()->user_normal);
+
+            return redirect()->back()->with('ok_create_cost', 'عملیات با موفقیت انجام شد.');
+
+
+        }catch(Exception $e){
+
+            return redirect()->back()->with('error_page', 'خطای رخ داده است');
+
+        }
+
+    }
+
+    public function getUser(IdRequest $request)
+    {
+
+        try{
+
+            if (HasCost::check($request->id, User::class) and Has::check($request->id, User::class)) {
+
+                return User::find(intval($request->id));
+
+            }
+
+            throw new Exception('Error');
+
+        }catch(Exception $e){
+
+            throw new \Exception('Error');
+
+        }
+
+    }
+
+    public function showBlock()
+    {
+
+        try{
+
+            return new BlockCollect(Geter::get(Block::class));
+
+        }catch (Exception $e) {
+
+            return $e->getMessage();
+
+        }
+
+
+    }
 
     public function editNameBuild(NameRequest $request)
     {

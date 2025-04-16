@@ -80,7 +80,7 @@
 
             <div class="bg-sa-1 n-s text-center co-sa-3 rounded-2 my-2 p-2 my-pointer" >
                 <span class="d-flex justify-content-between align-items-center" @click="open_list_role_pc()" dir="rtl">
-                        <span class="my-font-IYM my-f-11 co-sa-4">نقش نمایشی</span>
+                        <span class="my-font-IYM my-f-11 co-sa-4">نقش و موقعیت</span>
                         <i class="bi bi-arrow-down-up my-f-11 co-sa-4"></i>
                 </span>
             </div>
@@ -89,6 +89,16 @@
                     <div class="mb-3 ms-1">
                         <label for="role_profile" class="label-sa">نقش نمایشی</label>
                         <input disabled type="text" name="role_profile" value="{{auth()->user()->role->name}}" class="input-sa my-f-13-i" placeholder="کاربر عادی" id="role_profile">
+                    </div>
+                </div>
+                <div class="">
+                    <div class="mb-3 ms-1">
+                        <label for="role_profile" class="label-sa">بلوک</label>
+                        @if (auth()->user()->block != null)
+                            <input disabled type="text" name="role_profile" value="{{auth()->user()->block->name}}" class="input-sa my-f-13-i" placeholder="" id="role_profile">
+                        @else
+                            <input disabled type="text" name="role_profile" value="بدون" class="input-sa my-f-13-i" placeholder="" id="role_profile">
+                        @endif
                     </div>
                 </div>
             </div>
@@ -333,8 +343,8 @@
 
             <div class="bg-sa-1 n-s text-center co-sa-3 rounded-2 my-2 p-2 my-pointer" >
                 <span class="d-flex justify-content-between align-items-center" @click="open_list_role()" dir="rtl">
-                        <span class="my-font-IYM my-f-11 co-sa-4">نقش نمایشی</span>
-                        <i class="bi bi-arrow-down-up my-f-11 co-sa-4"></i>
+                    <span class="my-font-IYM my-f-11 co-sa-4">نقش و موقعیت</span>
+                    <i class="bi bi-arrow-down-up my-f-11 co-sa-4"></i>
                 </span>
             </div>
             <div id="menu_list_edit_profile_role" class="menu-profile" style="display: none">
@@ -344,7 +354,18 @@
                         <input disabled type="text" name="role_profile" value="{{auth()->user()->role->name}}" class="input-sa my-f-13-i" placeholder="کاربر عادی" id="role_profile">
                     </div>
                 </div>
+                <div class="">
+                    <div class="mb-3 ms-1">
+                        <label for="role_profile" class="label-sa">بلوک</label>
+                        @if (auth()->user()->block != null)
+                            <input disabled type="text" name="role_profile" value="{{auth()->user()->block->name}}" class="input-sa my-f-13-i" placeholder="" id="role_profile">
+                        @else
+                            <input disabled type="text" name="role_profile" value="بدون بلوک" class="input-sa my-f-13-i" placeholder="" id="role_profile">
+                        @endif
+                    </div>
+                </div>
             </div>
+
             <div class="bg-sa-1 n-s text-center co-sa-3 rounded-2 my-2 p-2 my-pointer" >
                 <span class="d-flex justify-content-between align-items-center" @click="open_list_image_mobile()" dir="rtl">
                         <span class="my-font-IYM my-f-11 co-sa-4">آپلود تصویر</span>

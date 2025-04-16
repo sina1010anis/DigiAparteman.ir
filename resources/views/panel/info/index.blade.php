@@ -27,6 +27,10 @@
             <i class="bi bi-building-check mx-2 co-sa-1  my-f-15"></i>
             <button  class="text-decoration-none my-font-IYL my-f-13  co-sa-1" >تغییر نام ساختمان</button>
         </span>
+        <span @click="open_block" class="w-100 p-1 bo-sa-1 my-1 w-100 h-100 bg-sa-4 ite-menu-list rounded-1 d-flex justify-content-between  align-items-center">
+            <i class="bi bi-bounding-box mx-2 co-sa-1  my-f-15"></i>
+            <button  class="text-decoration-none my-font-IYL my-f-13  co-sa-1" >بلوک بندی</button>
+        </span>
     </x-btn-page>
 @endif
 
@@ -904,6 +908,149 @@
 
                     </div>
                 </form>
+            </div>
+
+            <div class="new-cost-public-page-12 bo-sa-1 shadow page-open bg-white rounded-2 p-2 z-3" style="height: auto">
+                <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1 mb-2 n-s">بلوک های ثبت شده ساختمان شما</p>
+                <hr>
+                <div v-if="data_block.length > 0" class="overflow-y-scroll p-2" style="max-height: 300px">
+                    <div v-for="(item, index) in data_block" :key="index" class="p-2 bg-sa-4 rounded-1 my-3 ">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span dir="rtl" class="my-f-10 my-font-IYL co-sa-1"><i class="bi bi-people my-f-15"></i> تعداد ساکنین : @{{item.count}} <i @click="show_user_block(item.id)" class="bi bi-eye my-f-12 p-1 bg-sa-6 my-pointer my-hover rounded-1"></i> </span>
+                            <span dir="rtl" class="my-f-10 my-font-IYM co-sa-1"><i class="bi bi-x-diamond my-f-15"></i> @{{item.name}} </span>
+                        </div>
+                        <div class="d-flex mt-4">
+                            <button class=" me-2 btn-sa-h" @click="open_delete_block(item.id)">حذف <i class="bi bi-trash3"></i> </button>
+                            <button class=" me-2 btn-sa-vl" @click="open_edit_block(item.name, item.id)">ویرایش <i class="bi bi-pen"></i> </button>
+                        </div>
+
+                    </div>
+                </div>
+                <div v-else class="overflow-y-scroll" style="max-height: 200px">
+                    <x-none-data></x-none-data>
+                </div>
+                <div>
+                    <button type="button" class="btn-sa-vl btn-lg my-f-9 mx-1" @click="page_new_block"> بلوک جدید <i class="bi bi-plus my-f-13-i" style="position: relative;top:2px"></i> </button>
+                    <button type="button" class="btn-sa-vvl btn-lg mx-2" @click="cls_pages">بستن <i class="bi bi-x-lg my-f-13-i" style="position: relative;top:2px"></i> </button>
+
+                </div>
+            </div>
+
+            <div class="new-cost-public-page-13 bo-sa-1 shadow page-open bg-white rounded-2 p-2 z-3" style="height: auto">
+                <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1 mb-2 n-s">ایجاد بلوک جدید</p>
+                <hr>
+                <div>
+                    <form action="{{route('panel.admin.new.block')}}" method="POST" enctype="multipart/form-data">
+                        @csrf
+                        <div class="mb-3 mx-1">
+                            <label for="name" class="label-sa">نام بلوک</label>
+                            <input type="text" name="name" class="input-sa my-f-13-i" id="name">
+                            @error('name')
+                                <p dir="rtl" class="m-0 p-0 my-f-11 my-font-IYL" style="color: red">{{$message}}</p>
+                            @enderror
+                        </div>
+
+                        <div >
+                            <label class="label-sa" for="user_id">
+                                  ساکنین
+                            </label>
+
+                            <select class="select-sa" @click="get_user_for_admin" v-model="user_vote_id" name="user_id" id="user_id" aria-label="Default select example">
+                                @forelse ($users as $user)
+                                    <option value="{{$user->id}}">{{$user->name}} <i class="bi bi-trash3"></i> </option>
+                                @empty
+                                    <option>خطا در خواندن اطلعات</option>
+                                @endforelse
+                            </select>
+                            @error('user_id')
+                                <p dir="rtl" class="m-0 p-0 my-f-11 my-font-IYL " style="color: red">{{$message}}</p>
+                            @enderror
+                        </div>
+
+                        <div v-if="user_voter_names.length == 0" dir="rtl">
+
+                            <p class="my-font-IYM my-f-11 text-center co-sa-1 my-2">بدون ساکن</p>
+                        </div>
+
+                        <div v-else>
+
+                            <div dir="rtl" class="d-flex flex-wrap" >
+                                <span  v-for="(name, index) in user_voter_names" class="m-2">
+                                    <span  class="my-font-IYM my-f-11 co-sa-1 bg-sa-5 rounded-2 p-1 my-pointer user-vote" @click="delete_usr_vote(index)">@{{name}}</span>
+                                </span>
+                                <br>
+
+                            </div>
+                            <div class="d-flex justify-content-end my-2">
+
+                                <button @click="delete_all_user" type="button" class="btn-sa-h"> حذف همه ساکنین <i class="bi bi-trash3"></i> </button>
+                            </div>
+                        </div>
+
+                        <input type="hidden" name="users" :value="user_voter_ids">
+
+
+                        <button type="submit" class="btn-sa-vl btn-lg mx-2">  تایید <i class="bi bi-download my-f-13-i" style="position: relative;top:2px"></i> </button>
+                        <button type="button" class="btn-sa-vvl btn-lg mx-2" @click="cls_pages">بستن <i class="bi bi-x-lg my-f-13-i" style="position: relative;top:2px"></i> </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="new-cost-public-page-14 page-open bg-white rounded-2 p-2">
+
+                <p class="my-font-IYM my-f-13 mb-2 pb-0 text-center co-sa-1">حذف بلوک ساختمانی</p>
+                <hr>
+                <div class=" p-1" style="max-height: 350px;">
+                    <p class="my-font-IYL my-f-12 my-2" dir="rtl" style="color: red"><i class="bi bi-exclamation-diamond mx-1 my-f-15-i"></i> با حذف این بلوک، در صورتی که ساکنی برای این بلوک در نظر گرفته باشد وضعیت بلوک آن به "بدون بلوک" تغییر میکند.</p>
+                        <button type="submit" @click="ok_delete_block" class="btn-sa-vl btn-lg mx-2" >  تایید <i class="bi bi-download my-f-13-i" style="position: relative;top:2px"></i> </button>
+                        <button type="button" class="btn-sa-vvl btn-lg mx-2" @click="cls_pages">بستن <i class="bi bi-x-lg my-f-13-i" style="position: relative;top:2px"></i> </button>
+                </div>
+
+            </div>
+
+
+            <div class="new-cost-public-page-15 bo-sa-1 shadow page-open bg-white rounded-2 p-2 z-3" style="height: auto">
+                <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1 mb-2 n-s">ویرایش نام بلوک</p>
+                <hr>
+                <div>
+                    <form :action="'/panel/admin/admin/edit/block/'+id_block" method="POST" enctype="multipart/form-data">
+                        @csrf
+                        <div class="mb-3 mx-1">
+                            <label for="name" class="label-sa">نام بلوک</label>
+                            <input type="text" :value="name_edit_block" name="name" class="input-sa my-f-13-i" id="name">
+                            @error('name')
+                                <p dir="rtl" class="m-0 p-0 my-f-11 my-font-IYL" style="color: red">{{$message}}</p>
+                            @enderror
+                        </div>
+
+                        <button type="submit" class="btn-sa-vl btn-lg mx-2">  تایید <i class="bi bi-download my-f-13-i" style="position: relative;top:2px"></i> </button>
+                        <button type="button" class="btn-sa-vvl btn-lg mx-2" @click="cls_pages">بستن <i class="bi bi-x-lg my-f-13-i" style="position: relative;top:2px"></i> </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="new-cost-public-page-16 bo-sa-1 shadow page-open bg-white rounded-2 p-2 z-3" style="height: auto">
+                <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1 mb-2 n-s">ساکنین بلوک مورد نظر</p>
+                <hr>
+                <div v-if="user_data_block.length > 0" class="overflow-y-scroll p-2" style="max-height: 300px">
+                    <div v-for="(item, index) in user_data_block" :key="index" class="p-2 bg-sa-4 rounded-1 my-3 ">
+                        <div class="">
+                            <p dir="rtl" class="my-f-10 my-2 my-font-IYL co-sa-1">نام : @{{item.name}}</p>
+                            <p dir="rtl" class="my-f-10 my-2 my-font-IYL co-sa-1">شماره : @{{item.mobile}}</p>
+                            <div class="d-flex justify-content-start my-2">
+                                <a :href="'/panel/admin/admin/delete/user/block/'+item.id" class="btn-sa-vl" > <i class="bi bi-trash3"></i> حذف</a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div v-else class="overflow-y-scroll" style="max-height: 200px">
+                    <x-none-data></x-none-data>
+                </div>
+                <div>
+                    <button type="button" class="btn-sa-vvl btn-lg mx-2" @click="cls_pages">بستن <i class="bi bi-x-lg my-f-13-i" style="position: relative;top:2px"></i> </button>
+
+                </div>
             </div>
 
         @endif

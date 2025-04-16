@@ -318,6 +318,20 @@ Route::prefix('panel')->middleware(['auth', 'NewUser', 'NotNullUser', 'Licence',
 
     Route::prefix('admin/admin')->as('admin.')->middleware(['AdminAdmin'])->controller(AdminController::class)->group(function (){
 
+        Route::get('/delete/user/block/{id}', 'deleteUserBlock')->name('delete.user.block');
+
+        Route::post('/edit/block/{id}', 'editBlock')->name('edit.block');
+
+        Route::post('/get/user', 'getUser')->name('get.user');
+
+        Route::post('/get/user/block/{id}', 'getUserBlock')->name('get.user.block');
+
+        Route::post('/show/block', 'showBlock')->name('show.block');
+
+        Route::post('/delete/block/{id}', 'deleteBlock')->name('delete.block');
+
+        Route::post('/new/block', 'newBlock')->name('new.block');
+
         Route::post('/edit/plane', 'editPlaneOnePage')->name('edit.plane');
 
         Route::post('/edit/name/build', 'editNameBuild')->name('edit.name.build');

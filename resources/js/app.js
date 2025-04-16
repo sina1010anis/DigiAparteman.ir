@@ -166,8 +166,10 @@ const app = createApp({
         data_factor:[],
         label_chart_report:[],
         output_excel_accept:[],
+        data_block:[],
         output_excel_reject:[],
         data_support_admin:[],
+        user_data_block:[],
         data_support_admin_2:[],
         data_cost_user:[],
         output_excel_error:[],
@@ -183,12 +185,14 @@ const app = createApp({
         data_veriosn: null,
         error_save_name: null,
         price_save_cost_edit: null,
+        name_edit_block: '',
         status_vi: true,
         data_det_save_cost: [],
         def_data: null,
         price_cost:"auto",
         cost_id: 0,
         id_cost_view_sub_cost: 0,
+        user_block: 0,
         id_chat_admin: 0,
         id_chat_admin_2: 0,
         type_cost: 'public',
@@ -213,6 +217,7 @@ const app = createApp({
         id_voter: null,
         id_user_search:0,
         def_select_doc_zun:0,
+        id_block:0,
         id_user_search_one:0,
         user_id_search_all_temp:0,
         rule_id: null,
@@ -475,6 +480,126 @@ const app = createApp({
 
 
 
+        },
+        page_new_block()
+        {
+
+            $('.box-hiden').fadeIn();
+
+            $('.new-cost-public-page-12').fadeOut();
+
+            $('.new-cost-public-page-13').fadeIn();
+
+
+        },
+
+        open_delete_block(id)
+        {
+            this.id_block = id
+            $('.page-open').fadeOut();
+            $('.box-hiden').fadeIn();
+            $('.new-cost-public-page-14').fadeIn();
+
+
+        },
+        open_edit_block(name, id)
+        {
+            this.id_block = id
+
+            this.name_edit_block = name
+            $('.page-open').fadeOut();
+            $('.box-hiden').fadeIn();
+            $('.new-cost-public-page-15').fadeIn();
+
+        },
+        show_user_block(id){
+
+            $('.page-open').fadeOut();
+            $('.box-hiden').fadeIn();
+            $('.page-load-pro').fadeIn();
+
+            if (this.user_block != id) {
+
+                this.user_block = id
+
+                axios.post('/panel/admin/admin/get/user/block/'+id).then((res) => {
+
+                    $('.page-open').fadeOut();
+                    this.user_data_block = res.data
+
+                    $('.box-hiden').fadeIn();
+
+                    $('.new-cost-public-page-16').fadeIn();
+
+
+
+                }).catch(() => {
+                    $('.page-open').fadeOut();
+                    $('.page-load-pro').fadeOut();
+                    $('.page-error').fadeIn();
+                })
+
+            } else {
+                $('.box-hiden').fadeIn();
+
+                $('.new-cost-public-page-16').fadeIn();
+            }
+
+        },
+        ok_delete_block()
+        {
+
+            $('.page-open').fadeOut();
+            $('.box-hiden').fadeIn();
+            $('.page-load-pro').fadeIn();
+
+            axios.post('/panel/admin/admin/delete/block/'+this.id_block).then((res) => {
+
+                $('.page-open').fadeOut();
+
+                $('.page-ok').fadeIn();
+
+
+                setTimeout(()=>{
+                    return location.reload();
+
+
+                }, 2000)
+
+            }).catch(() => {
+                $('.page-open').fadeOut();
+                $('.page-load-pro').fadeOut();
+                $('.page-error').fadeIn();
+            })
+
+        },
+
+        open_block()
+        {
+
+            $('.box-hiden').fadeIn();
+            $('.page-load-pro').fadeIn();
+
+            if (this.data_block) {
+
+                axios.post('/panel/admin/admin/show/block').then((res) => {
+
+                    this.data_block = res.data.data
+
+                    $('.page-load-pro').fadeOut();
+
+                    $('.new-cost-public-page-12').fadeIn();
+
+                }).catch(() => {
+                    $('.page-open').fadeOut();
+                    $('.page-load-pro').fadeOut();
+                    $('.page-error').fadeIn();
+                })
+            }else {
+                $('.page-load-pro').fadeOut();
+
+                $('.new-cost-public-page-12').fadeIn();
+            }
         },
 
         open_script_art(id, token)
@@ -4685,6 +4810,25 @@ const app = createApp({
 
                 axios.post('/panel/vote/send/user', {id:this.user_vote_id}).then((res)=>{
 
+
+                    this.user_voter_names.push(res.data.name)
+
+                    this.user_voter_ids.push(res.data.id)
+
+
+                }).catch((res)=>{
+
+                })
+            }
+
+
+        },
+
+        get_user_for_admin(){
+
+            if (!this.includesValue(this.user_voter_ids, Number(this.user_vote_id))) {
+
+                axios.post('/panel/admin/admin/get/user', {id:this.user_vote_id}).then((res)=>{
 
                     this.user_voter_names.push(res.data.name)
 

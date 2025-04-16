@@ -18,6 +18,13 @@ class World extends Model
     }
 
 
+    public function blocks()
+    {
+
+        return $this->hasMany(Block::class, 'world_id', 'id');
+
+    }
+
     public function saveCosts()
     {
 

@@ -20,7 +20,7 @@
 
             <a class="btn-hover-shine btn-sa-2 rounded-full mx-1 d-flex justify-content-center bo-sa-1 shadow align-items-center text-decoration-none" style="font-size: 15px!important" href="{{route('panel.index')}}">
                 <span class=" my-font-IYM">
-                    <i class="bi bi-plus-lg my-f-20 position-relative" style="top: 4px"></i> ساختن اولین اکانت
+                    <i class="bi bi-plus-lg my-f-20 position-relative" style="top: 4px"></i> رایگان امتحان کنید
                 </span>
             </a>
         </div>

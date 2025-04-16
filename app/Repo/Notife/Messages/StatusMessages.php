@@ -55,6 +55,8 @@ trait StatusMessages
 
     public string $new_vote_request_user = 'یک درخواست جدید رای گیری توسط کاربر ثبت شد';
 
+    public string $new_block = 'یک بلوک جدید ایجاد شد.';
+
     public string $new_voter_request ='یک رای ثبت شد';
 
     public string $new_cost ='هزینه جدید توسط مدیریت حسابداری ثبت شد';

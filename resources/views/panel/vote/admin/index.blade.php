@@ -474,10 +474,10 @@
 
     <div class="new-cost-public-page-4 page-open bg-white rounded-2 p-2">
 
-        <p class="my-font-IYM my-f-13 mb-0 pb-0 text-center co-sa-1">حذف بستر رای گیری</p>
+        <p class="my-font-IYM my-f-13 mb-2 pb-0 text-center co-sa-1">حذف بستر رای گیری</p>
         <hr>
         <div class=" p-1" style="max-height: 350px;">
-            <p class="my-font-IYL my-f-12" dir="rtl" style="color: red"><i class="bi bi-exclamation-diamond mx-1 my-f-15-i"></i> بعد از ساخت رویداد درخواست مورد نظر حذف خواهد شد ایا از این عمل اطمینان دارید؟</p>
+            <p class="my-font-IYL my-f-12 my-2" dir="rtl" style="color: red"><i class="bi bi-exclamation-diamond mx-1 my-f-15-i"></i> بعد از ساخت رویداد درخواست مورد نظر حذف خواهد شد ایا از این عمل اطمینان دارید؟</p>
                 <button type="submit" @click="open_new_event" class="btn-sa-vl btn-lg mx-2" >  تایید <i class="bi bi-download my-f-13-i" style="position: relative;top:2px"></i> </button>
                 <button type="button" class="btn-sa-vvl btn-lg mx-2" @click="cls_pages">بستن <i class="bi bi-x-lg my-f-13-i" style="position: relative;top:2px"></i> </button>
         </div>
