@@ -206,6 +206,8 @@ Route::prefix('panel')->middleware(['auth', 'NewUser', 'NotNullUser', 'Licence',
 
             Route::get('/', 'index')->name('index');
 
+            Route::post('/get/block', 'getBlock')->name('get.block');
+
             Route::post('/save/cost/{mode}', 'saveCost')->name('save.cost');
 
             Route::post('/get/det/save', 'getDetSave')->name('get.det.save');
@@ -321,6 +323,10 @@ Route::prefix('panel')->middleware(['auth', 'NewUser', 'NotNullUser', 'Licence',
         Route::get('/delete/user/block/{id}', 'deleteUserBlock')->name('delete.user.block');
 
         Route::post('/edit/block/{id}', 'editBlock')->name('edit.block');
+
+        Route::post('/none/block/{id}', 'noneBlock')->name('none.block');
+
+        Route::post('/edit/block/user/{id}', 'editBlockUser')->name('edit.block.user');
 
         Route::post('/get/user', 'getUser')->name('get.user');
 

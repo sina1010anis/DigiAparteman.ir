@@ -178,6 +178,7 @@
                                     <th class="my-font-IYL my-f-12 co-sa-1">نام</th>
                                     <th class="my-font-IYL my-f-12 co-sa-1">وضعیت</th>
                                     <th class="my-font-IYL my-f-12 co-sa-1">نقش نمایشی</th>
+                                    <th class="my-font-IYL my-f-12 co-sa-1">بلوک</th>
                                     <th class="my-font-IYL my-f-12 co-sa-1">تاریخ ثبت</th>
                                     @if (is_admin_org())
                                         <th class="my-font-IYL my-f-12 co-sa-1">حذف کاربران</th>
@@ -191,6 +192,15 @@
                                         <th class="my-f-10 my-font-IYL co-sa-2" scope="row">{{$user->name}}</th>
                                         <th class="my-f-10 my-font-IYL co-sa-2" scope="row">                                <span class="my-f-7 my-font-IYM co-sa-1 bg-sa-7 p-1 rounded-1"> فعال</span>                            </th>
                                         <th class="my-f-10 my-font-IYL co-sa-2" scope="row"><span class="my-f-7 my-font-IYM co-sa-1 bg-sa-6 p-1 rounded-1"> {{$user->role->name}}</span></th>
+                                        <th class="my-f-10 my-font-IYL co-sa-2" scope="row">
+
+                                            @if (empty($user->block_id))
+                                                <span class="my-f-8 my-font-IYM co-sa-1 bg-sa-6 p-1 rounded-1">بدون بلوک </span><i @click="open_edit_block({{$user->id}})" class="bi bi-box-arrow-in-up-right co-sa-1 my-f-13 my-pointer mx-1"></i>
+                                            @else
+                                                <span class="my-f-8 my-font-IYM co-sa-1 bg-sa-7 p-1 rounded-1"> {{$user->block->name}}</span><i @click="open_edit_block({{$user->id}})" class="bi bi-box-arrow-in-up-right co-sa-1 my-f-13 my-pointer mx-1"></i>
+                                            @endif
+
+                                        </th>
                                         <td class="my-f-11 my-font-IYL co-sa-2">{{jdate($user->updated_at)->format('%d، %B  %Y')}}</td>
                                         @if (is_admin_org())
                                             <td class="my-f-11 my-font-IYL co-sa-2"><button class="btn-sa-vl" @click="delete_user('{{$user->id}}')"> <i class="bi bi-trash3"></i> حذف کاربر</button></td>
@@ -491,6 +501,22 @@
                                     <p dir="rtl" class="m-0 p-0 my-f-11 my-font-IYL" style="color: red">{{$message}}</p>
                                 @enderror
                             </div>
+
+
+                            <div class="mx-1">
+                                <label for="home_type" class="label-sa my-f-8">  بلوک بندی </label>
+
+                                <select class="select-sa" name="block_id" id="block_id" aria-label="Default select example">
+                                    <option value="{{null}}" selected>بدون بلوک</option>
+                                    @foreach (myBlock() as $block)
+                                        <option value="{{$block->id}}">{{$block->name}}</option>
+
+                                    @endforeach
+                                </select>
+                                @error('block_id')
+                                    <p dir="rtl" class="m-0 p-0 my-f-11 my-font-IYL" style="color: red">{{$message}}</p>
+                                @enderror
+                            </div>
                         </div>
                     </div>
                     <p dir="rtl" class="my-1 p-0 my-f-10 my-font-IYL co-sa-1">در صورتی که شماره موبایل کاربر جدید باشد رمز عبور همان شماره موبایل گاربر است حتما این موضوع را اطلاع دهید.</p>
@@ -619,6 +645,7 @@
                             <table class="table table-bordered table-def w-100">
                                 <thead>
                               <tr>
+                                <th class=" my-f-11 my-font-IYM co-sa-1"> بلوک بندی (نام بلوک) </th>
                                 <th class=" my-f-11 my-font-IYM co-sa-1"> نوع مالکیت (اجاره / مالک) </th>
                                 <th class=" my-f-11 my-font-IYM co-sa-1"> تعداد اتاق خواب وارد (تعداد) </th>
                                 <th class=" my-f-11 my-font-IYM co-sa-1"> انباری (دارد / ندارد)</th>
@@ -630,6 +657,7 @@
                             </thead>
                             <tbody>
                               <tr>
+                                <td dir="rtl" class="my-f-11 co-sa-1 my-font-IYL"></td>
                                 <td dir="rtl" class="my-f-11 co-sa-1 my-font-IYL">مالک</td>
                                 <td dir="rtl" class="my-f-11 co-sa-1 my-font-IYL">3</td>
                                 <td dir="rtl" class="my-f-11 co-sa-1 my-font-IYL">دارد</td>
@@ -639,7 +667,7 @@
                                 <td dir="rtl" class="my-f-11 co-sa-1 my-font-IYL">*******0915</td>
                               </tr>
                               <tr>
-                                <td dir="rtl" class="my-f-11 co-sa-1 my-font-IYL">اجاره</td>
+                                <td dir="rtl" class="my-f-11 co-sa-1 my-font-IYL">C2-2</td>
                                 <td dir="rtl" class="my-f-11 co-sa-1 my-font-IYL">2</td>
                                 <td dir="rtl" class="my-f-11 co-sa-1 my-font-IYL">ندارد</td>
                                 <td dir="rtl" class="my-f-11 co-sa-1 my-font-IYL">ندارد</td>
@@ -652,6 +680,8 @@
                             </table>
                         </div>
                         <span class="my-f-10 my-font-IYL co-sa-1">فرمت قابل قبول برای ایجاد فقط xlsx است</span>
+                        <br>
+                        <span class="my-f-10 my-font-IYL co-sa-1">برای بلوک بندی نام بلوک مجتمع خود را بنوسید درصورت داره بودن حروف لاتین به حروق بزرگ و کوچک توجه کنید و همچنین به فاصله های توجه کنید،در صورت نداشتن بلوک قسمت اخر را خالی بگذارید.</span>
                         <br>
                         <span class="my-f-10 my-font-IYL co-sa-1">حتما به ترتیب اطلاعات توجه کنید از سمت چپ ابتدا شماره همراه سپس دیگر اطلاعات</span>
                         <br>
@@ -1051,6 +1081,40 @@
                     <button type="button" class="btn-sa-vvl btn-lg mx-2" @click="cls_pages">بستن <i class="bi bi-x-lg my-f-13-i" style="position: relative;top:2px"></i> </button>
 
                 </div>
+            </div>
+
+            <div class="new-cost-public-page-17 bo-sa-1 shadow page-open bg-white rounded-2 p-2 z-3" style="height: auto">
+                <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1 mb-2 n-s">تغییر بلوک ساختمان</p>
+                <hr>
+
+                <label for="home_block" class="label-sa my-f-8"> پارکینگ </label>
+                <form :action="'/panel/admin/admin/edit/block/user/'+block_id_edit" method="POST">
+                    <div class="mb-1">
+                        @csrf
+                        <select class="select-sa" id="home_block" name="id" aria-label="Default select example">
+                            @forelse (myWorld()->blocks as $block)
+
+
+                                <option value="{{$block->id}}">{{$block->name}}</option>
+
+                            @empty
+
+                                <option value="{{null}}">بلوک ثبت نشده</option>
+
+                            @endforelse
+                        </select>
+                        @error('home_parking')
+                            <p dir="rtl" class="m-0 p-0 my-f-11 my-font-IYL" style="color: red">{{$message}}</p>
+                        @enderror
+                    </div>
+
+                    <div>
+                        <button type="submit" class="btn-sa-vl btn-lg mx-2">ویرایش <i class="bi bi-check my-f-13-i" style="position: relative;top:2px"></i> </button>
+                        <button type="button" class="btn-sa-h btn-lg mx-2" @click="none_block_user"> بدون بلوک <i class="bi bi-border my-f-13-i" style="position: relative;top:2px"></i> </button>
+                        <button type="button" class="btn-sa-vvl btn-lg mx-2" @click="cls_pages">بستن <i class="bi bi-x-lg my-f-13-i" style="position: relative;top:2px"></i> </button>
+
+                    </div>
+                </form>
             </div>
 
         @endif

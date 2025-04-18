@@ -17,7 +17,6 @@ use App\Http\Requests\NewAlertAdminRequest;
 use App\Http\Requests\NewBlockRequest;
 use App\Http\Requests\NewCommentAdminRequest;
 use App\Http\Requests\NewRequestVoteForAdmin;
-use App\Http\Requests\NewRequestVoteUserReuqest;
 use App\Http\Requests\NewRuleRequest;
 use App\Http\Requests\NewSubRuleReuqest;
 use App\Http\Requests\NewUserRequest;
@@ -37,7 +36,6 @@ use App\Models\PaymentConst;
 use App\Models\Warning;
 use App\Models\UserVote;
 use App\Models\UserWarning;
-use App\Repo\Bill\CheckWorldInBill;
 use App\Repo\CheckInWorld\Has;
 use App\Repo\Cost\CheckWorldInCost;
 use App\Repo\Cost\EditStatus;
@@ -94,20 +92,6 @@ use App\Repo\Core\Plane\AllPlane;
 use App\Repo\Core\Search\GetDataDB;
 use App\Repo\Core\User\OpenUser;
 use App\Repo\Core\ValideMobile\Valide;
-use App\Repo\MessageNotife\Message;
-use App\Repo\MessageNotife\SendMessage\CreateVoteRequestNotife;
-use App\Repo\MessageNotife\SendMessage\DeleteRoleNotife;
-use App\Repo\MessageNotife\SendMessage\DeleteUserInWorldNotife;
-use App\Repo\MessageNotife\SendMessage\DeleteVoteRequestNotife;
-use App\Repo\MessageNotife\SendMessage\EditCostRequestNotife;
-use App\Repo\MessageNotife\SendMessage\EditDetUserForExcelNotife;
-use App\Repo\MessageNotife\SendMessage\EditHomeAdminNotife;
-use App\Repo\MessageNotife\SendMessage\EditProdileForAdminNotife;
-use App\Repo\MessageNotife\SendMessage\EditProdileMobileForAdminNotife;
-use App\Repo\MessageNotife\SendMessage\EditRoleShowNotife;
-use App\Repo\MessageNotife\SendMessage\NewAlertNotife;
-use App\Repo\MessageNotife\SendMessage\NewPermmistionUserNotife;
-use App\Repo\MessageNotife\SendMessage\NewRuleNotife;
 use App\Repo\Messages\BaleBotClass;
 use App\Repo\Payment\Pay;
 use App\Repo\User\GetMobileAdminInWorld;
@@ -133,6 +117,56 @@ use function Illuminate\Log\log;
 class AdminController extends Controller
 {
     use SendNotife, RedirectRequest;
+
+    public function noneBlock($id)
+    {
+
+        try{
+
+            if (HasCost::check($id, User::class) and Has::check($id, User::class)) {
+
+                $user = User::find($id);
+
+                $user->update(['block_id' => null]);
+
+                return true;
+
+            }
+
+            throw new Exception('Error');
+
+        }catch(Exception $e){
+
+            return $e->getMessage();
+
+        }
+
+    }
+
+    public function editBlockUser($id, IdRequest $request)
+    {
+
+        try{
+
+            if (HasCost::check(collect:[$id=> User::class, $request->id=> Block::class]) and Has::check($id, User::class) and Has::check($request->id, Block::class)) {
+
+                $user = User::find($id);
+
+                $user->update(['block_id' => $request->id]);
+
+                return $this->redirectBackEditOk();
+
+            }
+
+            throw new Exception('Error');
+
+        }catch(Exception $e){
+
+            return $this->redirectBackError();
+
+        }
+
+    }
 
     public function getUserBlock($id)
     {
@@ -235,33 +269,43 @@ class AdminController extends Controller
 
         try{
 
-            $block = Block::create([
-                'name' => $request->name,
-                'world_id' => GetDataWorld::get()->id,
-            ]);
+            $blocks = Geter::getWhere(Block::class, ['name' => $request->name]);
 
-            if (isset($request->users)) {
+            if (empty($blocks->count())){
 
-                $ids_for_job_insert = [];
+                $block = Block::create([
+                    'name' => $request->name,
+                    'world_id' => GetDataWorld::get()->id,
+                ]);
 
-                foreach(BildeUsers::bilde($request->users) as $user) { // Create User For Block
+                if (isset($request->users)) {
 
-                    if (HasCost::check($user, User::class) and Has::check($user, User::class)) {
+                    $ids_for_job_insert = [];
 
-                        $ids_for_job_insert[] = $user;
+                    foreach(BildeUsers::bilde($request->users) as $user) { // Create User For Block
 
+                        if (HasCost::check($user, User::class) and Has::check($user, User::class)) {
+
+                            $ids_for_job_insert[] = $user;
+
+                        }
                     }
+
+                    NewUserForBlock::dispatch($ids_for_job_insert, $block->id, GetDataWorld::get()->id)->onQueue('new');
                 }
 
-                NewUserForBlock::dispatch($ids_for_job_insert, $block->id, GetDataWorld::get()->id, $block->wolrd_id)->onQueue('new');
+                CreateNotife::create(msg()->new_block, msg()->world, msg()->user_normal);
+
+                return redirect()->back()->with('ok_create_cost', 'عملیات با موفقیت انجام شد.');
             }
 
-            CreateNotife::create(msg()->new_block, msg()->world, msg()->user_normal);
+            return $this->redirectBackMyError('این اسم قبلا توسط شما انتخاب شده است.');
 
-            return redirect()->back()->with('ok_create_cost', 'عملیات با موفقیت انجام شد.');
 
 
         }catch(Exception $e){
+
+            dd($e->getMessage());
 
             return redirect()->back()->with('error_page', 'خطای رخ داده است');
 
@@ -1436,15 +1480,22 @@ class AdminController extends Controller
 
                 $users[] = $request->all();
 
-                if (GetDataWorld::get()->plane_id != AllPlane::TEST) {
+                if ($request->block_id == null || in_array($request->block_id, collect(GetDataWorld::get()->blocks->pluck('id'))->all())) {
 
-                    return Pay::payOneUser('/panel/admin/admin/pay/one/user/verify', PriceDayPlane::createPriceOneUser($users), $users);
+                    if (GetDataWorld::get()->plane_id != AllPlane::TEST) {
+
+                        return Pay::payOneUser('/panel/admin/admin/pay/one/user/verify', PriceDayPlane::createPriceOneUser($users), $users);
+
+                    } else {
+
+                        $this->addUsers($users);
+
+                        return $this->redirectBackNewOk();
+
+                    }
 
                 }
 
-                $this->addUsers($users);
-
-                return $this->redirectBackNewOk();
 
             }
 
@@ -1586,9 +1637,40 @@ class AdminController extends Controller
 
                     if ($valide->runBoolWorld($user[0], $user[1] ?? '100')) {
 
-                        $mobiles[] = $user[0];
+                        if ($user[7] == null || HasCost::checkCustomeName($user[7], Block::class, name:'name')) {
 
-                        $datas[] = ['home_size' => intval($user[1]), 'home_family' => intval($user[2]), 'home_parking' => ($user[3] == 'دارد') ? 'دارد' : 'ندارد', 'home_store' => ($user[4] == 'دارد') ? 'دارد' : 'ندارد', 'home_room' => intval($user[5]), 'home_type' => ($user[6] == 'اجاره') ? 'اجاره' : 'مالک'];
+                            $block = $user[7];
+
+                            if ($block == null) {
+
+                                $mobiles[] = $user[0];
+
+                                $datas[] = ['home_size' => intval($user[1]), 'block_id' => null, 'home_family' => intval($user[2]), 'home_parking' => ($user[3] == 'دارد') ? 'دارد' : 'ندارد', 'home_store' => ($user[4] == 'دارد') ? 'دارد' : 'ندارد', 'home_room' => intval($user[5]), 'home_type' => ($user[6] == 'اجاره') ? 'اجاره' : 'مالک'];
+
+                            } else {
+
+                                $block_in_world = Geter::getWhere(Block::class, ['name'=> $block]);
+
+                                if (!empty($block_in_world->count())) {
+
+                                    $mobiles[] = $user[0];
+
+                                    $datas[] = ['home_size' => intval($user[1]), 'block_id' => $block_in_world->first()->id, 'home_family' => intval($user[2]), 'home_parking' => ($user[3] == 'دارد') ? 'دارد' : 'ندارد', 'home_store' => ($user[4] == 'دارد') ? 'دارد' : 'ندارد', 'home_room' => intval($user[5]), 'home_type' => ($user[6] == 'اجاره') ? 'اجاره' : 'مالک'];
+
+                                } else {
+
+                                    $mobiles[] = $user[0];
+
+                                    $datas[] = ['home_size' => intval($user[1]), 'block_id' => null, 'home_family' => intval($user[2]), 'home_parking' => ($user[3] == 'دارد') ? 'دارد' : 'ندارد', 'home_store' => ($user[4] == 'دارد') ? 'دارد' : 'ندارد', 'home_room' => intval($user[5]), 'home_type' => ($user[6] == 'اجاره') ? 'اجاره' : 'مالک'];
+
+                                }
+
+
+                            }
+
+
+                        }
+
 
                     }
 

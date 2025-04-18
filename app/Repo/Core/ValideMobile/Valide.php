@@ -141,7 +141,7 @@ class Valide
 
         if ($status) {
 
-            $this->accept_mobile[] = [$mobile, $datas[1], $datas[2], $datas[3], $datas[4], $datas[5], $datas[6]];
+            $this->accept_mobile[] = [$mobile, $datas[1], $datas[2], $datas[3], $datas[4], $datas[5], $datas[6], $datas[7]];
 
 
         }else {

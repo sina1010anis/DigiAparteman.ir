@@ -1647,7 +1647,7 @@
             </div>
         </div>
 
-        <button type="submit" class="btn-sa-vl btn-lg mx-2" @click="send_save_cost()"> تایید <i class="bi bi-download my-f-13-i" style="position: relative;top:2px"></i> </button>
+        <button type="submit" class="btn-sa-vl  btn-lg mx-2" @click="send_save_cost()"> تایید <i class="bi bi-download my-f-13-i" style="position: relative;top:2px"></i> </button>
         <button type="button" class="btn-sa-vvl btn-lg mx-2" @click="cls_pages">بستن <i class="bi bi-x-lg my-f-13-i" style="position: relative;top:2px"></i> </button>
 
 
@@ -1656,5 +1656,48 @@
 </x-page-alert>
 
 <x-show-msg></x-show-msg>
+
+<script>
+window.handleStackedSelect = function(event) {
+    const select = event.target;
+    const selectedValue = select.value;
+    const selectedText = select.options[select.selectedIndex].text;
+
+    const container = select.closest('[data-key="home_block"]');
+    const hiddenInput = container.querySelector('#hidden_input_blocks');
+    const textContainer = container.querySelector('#selected_block_names');
+
+    let currentValues = hiddenInput.value ? hiddenInput.value.split(',') : [];
+
+    if (!currentValues.includes(selectedValue)) {
+        currentValues.unshift(selectedValue);
+        hiddenInput.value = currentValues.join(',');
+
+        // ساخت badge
+        const badge = document.createElement('span');
+        badge.className = 'p-1 rounded-1 my-f-11 my-font-IYB co-sa-3 bg-sa-5 d-flex align-items-center mx-1 my-1';
+        badge.setAttribute('data-id', selectedValue);
+        badge.innerHTML = `
+            <span class="me-1">${selectedText}</span>
+            <i class="bi bi-trash3 ms-1 my-f-15" style="cursor:pointer; color: white;"></i>
+        `;
+
+        // حذف
+        badge.querySelector('.bi-trash3').addEventListener('click', () => {
+            let values = hiddenInput.value.split(',');
+            values = values.filter(val => val !== selectedValue);
+            hiddenInput.value = values.join(',');
+            badge.remove();
+        });
+
+        textContainer.prepend(badge);
+    }
+
+    // reset انتخاب
+    select.selectedIndex = 0;
+}
+
+
+</script>
 
 @endsection

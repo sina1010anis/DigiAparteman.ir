@@ -24,6 +24,11 @@ class CreateCostUserForIfMode
 
         $users = User::whereWorld_id(auth()->user()->world_id);
 
+        if (isset($datas['home_block'])) {
+
+            $block_id = explode(',', $datas['home_block']);
+
+        }
 
         foreach($datas as $key => $data) {
 
@@ -66,6 +71,9 @@ class CreateCostUserForIfMode
                     break;
                     case 'home_size_up':
                         $users->where('home_size', '!=', null)->where('home_size', '>=', $data);
+                    break;
+                    case 'home_block':
+                        $users->whereIn('block_id', $block_id);
                     break;
                     default:
                         abort(404);

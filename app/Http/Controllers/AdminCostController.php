@@ -71,6 +71,20 @@ class AdminCostController extends Controller
 
     use RedirectRequest, SendNotife;
 
+    public function getBlock()
+    {
+
+        try{
+
+            return GetDataWorld::get()->blocks;
+
+        }catch(Exception $e){
+
+            return abort(404);
+
+        }
+
+    }
 
     public function deleteSaveCostItem($id, DeleteForId $delete)
     {

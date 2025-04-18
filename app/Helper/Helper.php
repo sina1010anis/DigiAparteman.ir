@@ -67,6 +67,27 @@ function admin()
 
 }
 
+function myBlock()
+{
+
+    if (auth()->check()) {
+
+        return GetDataWorld::get()->blocks;
+
+    }
+
+
+}
+
+function replaceZeroWithNull(array $array) {
+    foreach ($array as $key => $value) {
+        if ($value === 0 || $value === '0') {
+            $array[$key] = null;
+        }
+    }
+    return $array;
+}
+
 function indexMenu () {
 
     return IndexMenu::latest('id')->get();

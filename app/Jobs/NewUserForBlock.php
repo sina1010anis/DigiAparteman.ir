@@ -2,6 +2,7 @@
 
 namespace App\Jobs;
 
+use App\Models\Block;
 use App\Models\User;
 use App\Repo\CheckInWorld\Has;
 use App\Repo\Cost\HasCost;
@@ -15,7 +16,7 @@ class NewUserForBlock implements ShouldQueue
     /**
      * Create a new job instance.
      */
-    public function __construct(public array $ids, public int $block_id, public int $world_id, public int $world_id_block)
+    public function __construct(public array $ids, public int $block_id, public int $world_id)
     {
         //
     }
@@ -27,11 +28,13 @@ class NewUserForBlock implements ShouldQueue
     {
         foreach ($this->ids as $id) {
 
-            if (HasCost::check($id, User::class)) {
+            if (HasCost::check(collect:[$id=> User::class, $this->block_id => Block::class])) {
 
                 $user = User::find($id);
 
-                if ($user->world_id == $this->world_id and $this->world_id_block == $user->world_id) {
+                $block = Block::find($this->block_id);
+
+                if ($user->world_id == $this->world_id and $block->world_id == $user->world_id) {
 
                     $user->update(['block_id' => $this->block_id]);
 

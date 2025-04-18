@@ -97,7 +97,7 @@
                         @if (auth()->user()->block != null)
                             <input disabled type="text" name="role_profile" value="{{auth()->user()->block->name}}" class="input-sa my-f-13-i" placeholder="" id="role_profile">
                         @else
-                            <input disabled type="text" name="role_profile" value="بدون" class="input-sa my-f-13-i" placeholder="" id="role_profile">
+                            <input disabled type="text" name="role_profile" value="بدون بلوک" class="input-sa my-f-13-i" placeholder="" id="role_profile">
                         @endif
                     </div>
                 </div>

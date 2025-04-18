@@ -36,6 +36,7 @@ const app = createApp({
             'بزرگتر تر مساوی از تعداد خواب x ',
             'کوچک تر مساوی از تعداد خواب x ',
             'بزرگتر از تعداد خواب x  و کوچکتر از تعداد خواب y',
+            'بر اساس بلوک',
         ],
         featrue_if_mode_add_user_for_cost_org:[
             'بزرگتر تر مساوی از متراژ x ',
@@ -50,6 +51,7 @@ const app = createApp({
             'بزرگتر تر مساوی از تعداد خواب x ',
             'کوچک تر مساوی از تعداد خواب x ',
             'بزرگتر از تعداد خواب x  و کوچکتر از تعداد خواب y',
+            'بر اساس بلوک',
         ],
         html_if_mode:{
             home_size_up : `<div class="d-flex justify-content-between align-items-center my-2 bg-sa-6 p-2 rounded-2" dir="rtl">
@@ -157,6 +159,18 @@ const app = createApp({
                 <i class="bi bi-trash3 my-pointer"  style="color: red"></i>
             </div>`,
 
+            home_block: `
+            <div class="d-flex justify-content-between align-items-center my-2 bg-sa-6 p-2 rounded-2" dir="rtl">
+                <p class="my-f-9 my-font-IYM co-sa-1 text-center mx-1">بر اساس بلوک</p>
+
+                <select  class="select-sa" name="category_id" id="select_user_by_edit_block">
+                    <option dir="rtl" value="1">مالک</option>
+                    <option dir="rtl" value="2">اجاره</option>
+                </select>
+                <i class="bi bi-trash3 my-pointer" style="color: red"></i>
+
+                </div>`,
+
         },
         value_if_mode_cost_add_user:'',
         id_if_mode:[],
@@ -169,6 +183,7 @@ const app = createApp({
         data_block:[],
         output_excel_reject:[],
         data_support_admin:[],
+        user_blocks:[],
         user_data_block:[],
         data_support_admin_2:[],
         data_cost_user:[],
@@ -191,6 +206,7 @@ const app = createApp({
         def_data: null,
         price_cost:"auto",
         cost_id: 0,
+        block_id_edit: 0,
         id_cost_view_sub_cost: 0,
         user_block: 0,
         id_chat_admin: 0,
@@ -1179,6 +1195,49 @@ const app = createApp({
 
 
         },
+        text_fun(){
+
+            alert('Ok Test')
+
+        },
+        open_edit_block(id){
+            this.block_id_edit = id
+            $('.box-hiden').fadeIn();
+            $('.new-cost-public-page-17').fadeIn();
+
+
+
+        },
+
+        none_block_user()
+        {
+
+            axios.post('/panel/admin/admin/none/block/'+this.block_id_edit).then((res)=>{
+
+                $('.page-open').fadeOut();
+                $('.page-ok-edit').fadeIn();
+
+                setTimeout(()=>{
+                    return location.reload();
+
+
+                }, 2000)
+
+
+            }).catch(()=>{
+
+                $('.page-open').fadeOut();
+                $('.page-load-pro').fadeOut();
+                $('.page-error').fadeIn();
+
+            })
+
+        },
+         handleSelectChange(event) {
+            const selectedValue = event.target.value;
+            console.log("Selected value: ", selectedValue);
+            alert('ok test')
+        },
         set_if_mode() {
 
 
@@ -1272,8 +1331,21 @@ const app = createApp({
                             <input type="text" class="input-sa mx-1" name="if_mode[home_room_bet][down]" placeholder="4">
                         </div>
                         <i class="bi bi-trash3 my-pointer" style="color: red"></i>
-                    </div>`
-                };                const html = document.getElementById('if_modes');
+                    </div>`,
+                    home_block: `<div data-key="home_block" class="d-flex flex-column my-2 bg-sa-6 p-2 rounded-2" dir="rtl">
+    <p class="my-f-9 my-font-IYM co-sa-1 text-center mx-1">بر اساس بلوک</p>
+    <select class="select-sa" onchange="handleStackedSelect(event)">
+        <option value=""></option>
+        ${this.user_blocks.map(item => `<option value="${item.id}">${item.name}</option>`).join('')}
+    </select>
+    <input type="hidden" id="hidden_input_blocks" name="if_mode[home_block]">
+    <div id="selected_block_names" class="mt-2 d-flex flex-wrap gap-1"></div>
+    <i class="bi bi-trash3 my-pointer" style="color: red"></i>
+</div>
+                `
+                };
+
+                const html = document.getElementById('if_modes');
                 this.value_if_mode_cost_add_user = null;
 
                 let newDiv;
@@ -1315,6 +1387,9 @@ const app = createApp({
                     case 11:
                         newDiv = document.createRange().createContextualFragment(html_if_mode.home_room_bet);
                         break;
+                    case 12:
+                        newDiv = document.createRange().createContextualFragment(html_if_mode.home_block);
+                        break;
                     default:
                         console.log("Invalid selection");
                 }
@@ -1322,6 +1397,9 @@ const app = createApp({
                 // اضافه کردن عنصر جدید به داکیومنت
                 if (newDiv) {
                     html.prepend(newDiv);
+
+
+
                     const deleteIcons = html.querySelectorAll('.bi-trash3');
                     deleteIcons.forEach((icon) => {
                         icon.addEventListener('click', this.removeElement);  // استفاده از تابع مجزا removeElement
@@ -1330,7 +1408,7 @@ const app = createApp({
             }
         }
         ,
-         removeElement(event) {
+        removeElement(event) {
             const icon = event.target;  // آیکن سطل زباله
             const divToRemove = icon.closest('.d-flex');  // پیدا کردن div والد آیکن
 
@@ -1346,8 +1424,29 @@ const app = createApp({
 
                 // حذف div از DOM
                 divToRemove.remove();
+
+                // اگر نیاز دارید که بعد از حذف دوباره آیتم‌های انتخاب‌شده رو بسازید، باید از اینجا تابعی برای ساخت دوباره استفاده کنید
+                this.rebuildSelectOptions();
             }
+        }
+        ,
+
+        rebuildSelectOptions() {
+            const selectElement = document.getElementById('select_if_mode');
+            if (!selectElement) return;
+
+            // پاک کردن تمام گزینه‌ها
+            selectElement.innerHTML = '';
+
+            // اضافه کردن دوباره گزینه‌ها از `user_blocks`
+            this.user_blocks.forEach(item => {
+                const option = document.createElement('option');
+                option.value = item.id;
+                option.textContent = item.name;
+                selectElement.appendChild(option);
+            });
         },
+
 
         search_learn()
         {
@@ -1736,7 +1835,7 @@ const app = createApp({
         send_ok_file_excel_only()
         {
 
-            $('.page-load-pro').fadeIn()
+            $('.page-load-pro').fadeIn();
 
             axios.post('/panel/admin/admin/import/user/det/excel', {users:this.output_excel_accept}).then((res) =>{
 
@@ -5261,6 +5360,17 @@ const app = createApp({
         },
         open_new_user_for_cost_public(id)
         {
+
+
+                axios.post('/panel/costs/admin/get/block').then((res)=>{
+
+                    this.user_blocks = res.data;
+                    console.log(this.user_blocks);
+                }).catch(()=>{
+                    console.log("Error");
+
+                })
+
             $('.box-hiden').fadeIn()
             $('.new-cost-public-page-2').fadeIn()
             this.cost_id = id
@@ -5281,7 +5391,8 @@ const app = createApp({
 
 
 
-    }
+    },
+
 
 })
 

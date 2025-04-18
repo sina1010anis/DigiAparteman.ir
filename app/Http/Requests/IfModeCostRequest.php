@@ -36,6 +36,7 @@ class IfModeCostRequest extends FormRequest
             'if_mode.home_type' => [new Script],
             'if_mode.home_parking' => [new Script],
             'if_mode.home_store' => [new Script],
+            'if_mode.home_block' => [new Script],
         ];
     }
 }
