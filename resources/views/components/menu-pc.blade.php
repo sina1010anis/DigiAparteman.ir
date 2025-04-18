@@ -6,7 +6,7 @@
 
                 <div class="d-flex align-items-center ">
                     <span style="width: 40px;height: 40px;" class="bg-sa-4 rounded-1 d-flex justify-content-center align-items-center">
-                        <i class="bi bi-person co-sa-1" style="font-size: 25px"></i>
+                        <i class="bi bi-person co-sa-1 " style="font-size: 25px"></i>
                     </span>
                     <div class="d-flex flex-column mx-2">
                         <span class="my-font-IYM my-f-11 co-sa-1">مشخصات کاربری</span>
@@ -562,7 +562,7 @@
 
 
 
-                <div class="w-100 mt-0 p-2 d-inline-block d-md-none " style="height: 10vh;background-color: rgb(223,223,223)!important" style="position: fixed;bottom: 0;left:0;">
+                <div class="w-100 mt-0 p-2 d-inline-block d-md-none " style="height: 10vh;" style="position: fixed;bottom: 0;left:0;">
                     <div class="w-100 h-100 shadow p-1 d-flex bg-sa-1 co-sa-4 rounded-1 my-font-IYM my-f-14 shadow justify-content-between align-items-center">
                         <a href="{{route('panel.index')}}" class="w-100 h-100 d-flex justify-content-end mx-1 align-items-center">
                             <img src="/lwt.png" style="height: 80%" alt="logo">
@@ -595,7 +595,7 @@
                                 <div class="p-1 rounded-2 my-2">
                                     <div dir="rtl" class="d-flex n-s justify-content-between align-items-center my-pointer py-1">
                                         <div @click="open_menu_item('{{$menu->id}}')" class="box-menu item-menu-pc-hover" >
-                                            <span class=" bg-sa-4 p-1 rounded-1"><i class="bi rounded-1 p-1 {!!$menu->icon!!} bg-sa-4 co-sa-1"></i></span> <span class="my-f-11 my-font-IYM co-sa-1 me-3 name-menu-pc " > {{$menu->name}}</span>
+                                            <span class=" bg-sa-4 p-1 rounded-1 "><i class="bi rounded-1 p-1 {!!$menu->icon!!} bg-sa-4 co-sa-1"></i></span> <span class="my-f-11 my-font-IYM co-sa-1 me-3 name-menu-pc " > {{$menu->name}}</span>
                                         </div>
                                         <div>
                                             <i class="bi bi-arrow-down-up my-f-12 co-sa-1 position-relative" id="box_menu_1"></i>
@@ -761,7 +761,7 @@
                             <div class=" p-1 rounded-2 my-3">
                                 <div dir="rtl" class="d-flex n-s justify-content-between align-items-center my-pointer py-1">
                                     <div @click="open_menu_item('{{$menu->id}}')" class="box-menu" >
-                                        <i class="bi {!!$menu->icon!!} co-sa-1"></i> <span class="my-f-12 me-3 my-font-IYM co-sa-1" > {{$menu->name}}</span>
+                                        <i class="bi {!!$menu->icon!!} co-sa-1 bg-sa-6 rounded-1 p-1"></i> <span class="my-f-12 me-3 my-font-IYM co-sa-1" > {{$menu->name}}</span>
                                     </div>
                                     <div>
                                         <i class="bi bi-arrow-down-up my-f-12 co-sa-1 position-relative" id="box_menu_1"></i>
@@ -789,7 +789,7 @@
                                 <div class=" p-1 rounded-2 my-3">
                                     <div dir="rtl" class="d-flex n-s justify-content-between align-items-center my-pointer py-1">
                                         <div @click="open_menu_item('{{$menu->id}}')" class="box-menu" >
-                                            <i class="bi {!!$menu->icon!!} co-sa-1"></i> <span class="my-f-12 me-3 my-font-IYM co-sa-1" > {{$menu->name}}</span>
+                                            <i class="bi {!!$menu->icon!!} co-sa-1 bg-sa-6 rounded-1 p-1"></i> <span class="my-f-12 me-3 my-font-IYM co-sa-1" > {{$menu->name}}</span>
                                         </div>
                                         <div>
                                             <i class="bi bi-arrow-down-up my-f-12 co-sa-1 position-relative" id="box_menu_1"></i>
@@ -814,7 +814,7 @@
                             <div class=" p-1 rounded-2 my-3">
                                 <div dir="rtl" class="d-flex n-s justify-content-between align-items-center my-pointer py-1">
                                     <div @click="open_menu_item('{{$menu->id}}')" class="box-menu" >
-                                        <i class="bi {!!$menu->icon!!} co-sa-1"></i> <span class="my-f-12 me-3 my-font-IYM co-sa-1" > {{$menu->name}}</span>
+                                        <i class="bi {!!$menu->icon!!} co-sa-1 bg-sa-7 rounded-1 p-1"></i> <span class="my-f-12 me-3 my-font-IYM co-sa-1" > {{$menu->name}}</span>
                                     </div>
                                     <div>
                                         <i class="bi bi-arrow-down-up my-f-12 co-sa-1 position-relative" id="box_menu_1"></i>

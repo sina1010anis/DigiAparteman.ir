@@ -222,6 +222,7 @@ const app = createApp({
         data_det_cost_request_error:null,
         status_file_upload:false,
         status_print:false,
+        show_item_vi:false,
         img_bill:"",
         img_pay:"",
         user_vote_id:"",
@@ -336,6 +337,7 @@ const app = createApp({
         cal_total_user_if:0,
         data_notes:[],
         file_excel: null,
+        src_vi: '',
         data_bills:[],
         status_bills:false,
         status_bills:false,
@@ -351,6 +353,7 @@ const app = createApp({
         error_mobile:[],
         error_name:[],
         date_report_e:'',
+        scr_vi:'',
         date_report_s:'',
         data_reports:[],
         data_report_data:[],
@@ -377,25 +380,34 @@ const app = createApp({
     },
     methods:{
 
-        edit_status_vi(){
+        edit_status_vi(mode){
 
-            this.status_vi = (this.status_vi) ? false : true
-
+            this.scr_vi = (mode == '1') ? '/index/1.mp4' : '/index/2.mp4';
+            this.$nextTick(() => {
+                this.$refs.mainVideo.load();
+            });
         },
 
         cls_pages_vi()
         {
-            this.status_vi = (this.status_vi) ? false : true
-
+            this.scr_vi = '/index/2.mp4';
+            this.$nextTick(() => {
+                this.$refs.mainVideo.load();
+            });
             $('.page-alert-for-register').fadeOut();
             $('.new-cost-public-page-register-new').fadeOut();
         },
+
         show_vi()
         {
-            this.status_vi = true;
+            this.scr_vi = '/index/2.mp4';
+            this.$nextTick(() => {
+                this.$refs.mainVideo.load();
+            });
             $('.page-alert-for-register').fadeIn();
             $('.new-cost-public-page-register-new').fadeIn();
         },
+
         cls_pages_register()
         {
 

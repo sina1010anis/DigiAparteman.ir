@@ -79,7 +79,7 @@
 
             <div class="col-md-4 order-1 order-md-0 col-12 p-3 d-flex flex-column justify-content-center" dir="rtl">
 
-                <h6 class="my-font-IYB co-sa-1" style="line-height: 30px"> <i class="bi bi-{{$loop->index+1}}-circle"></i> {{$select->title}} </h6>
+                <h6 class="my-font-IYB co-sa-1" style="line-height: 30px"> <i class="bi bi-{{$loop->index}}-circle"></i> {{$select->title}} </h6>
 
                 <h6 class="text-js co-sa-1 opacity-75 my-font-IYM my-f-11">
                     {{$select->desc}}
@@ -336,27 +336,23 @@
     <div class="page-alert-for-register" style="display: none"></div>
     <div class="new-cost-public-page-register-new page-open bg-white rounded-2 p-2" style="display: none;">
 
-
         <div class=" p-1" style="max-height: 100%;">
 
-            <div v-if="status_vi">
-                <video controls poster="/index/BackGrundVidue.png" class="w-100 rounded-2">
-                    <source src="/index/1.mp4" type="video/mp4">
+            <div>
+                <video ref="mainVideo" controls class="w-100 rounded-2">
+                    <source :src="scr_vi" type="video/mp4">
                   </video>
             </div>
 
-            <div v-else>
-                <video controls  class="w-100 rounded-2">
-                    <source src="/index/2.mp4" type="video/mp4">
-                  </video>
-            </div>
             <button type="button" class="btn-sa-vvl my-3 btn-lg mx-2" @click="cls_pages_vi"> بستن <i class="bi bi-x-lg my-f-13-i" style="position: relative;top:2px"></i> </button>
-            <button type="button" class="btn-sa-vl my-3 btn-lg mx-2" @click="edit_status_vi">
-
-                <span class="mx-2" v-if="status_vi">پنل در یک نگاه</span>
-                <span class="mx-2" v-else>معرفی دیجیتال آپارتمان</span>
-
-                <i class="bi bi-collection-play my-f-13-i" style="position: relative;top:2px"></i> </button>
+            <button v-if="scr_vi == '/index/2.mp4'" type="button" class="btn-sa-vl my-3 btn-lg mx-2" @click="edit_status_vi('1')">
+                <span class="mx-2">پنل در یک نگاه</span>
+                <i class="bi bi-collection-play my-f-13-i" style="position: relative;top:2px"></i>
+            </button>
+            <button type="button" v-else-if="scr_vi == '/index/1.mp4'" class="btn-sa-vl my-3 btn-lg mx-2" @click="edit_status_vi('2')">
+                <span class="mx-2">معرفی دیجیتال آپارتمان</span>
+                <i class="bi bi-collection-play my-f-13-i" style="position: relative;top:2px"></i>
+            </button>
         </div>
 
     </div>
