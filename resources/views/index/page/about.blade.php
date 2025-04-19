@@ -10,7 +10,13 @@
 
     </div>
 
-    <div class="col-12 p-3">
+    <div class="mb-0">
+        <p class=" co-sa-5 d-none d-md-block my-font-IC text-center" style="font-size: 30px" dir="rtl">
+            <span style="font-size: 20px"  class="co-sa-1">ما در دیجیتال آپارتمان با تیمی متشکل از متخصصان فناوری و مدیریت ساختمان، هدفمان ارائه راه‌حلی جامع برای ساده‌سازی و بهینه‌سازی مدیریت مجتمع‌ها است. با تجربه‌ای چندین ساله، به دنبال ارتقاء کیفیت زندگی ساکنین و تسهیل کار مدیران ساختمان هستیم.​</span>
+        </p>
+    </div>
+
+    <div class="col-12 p-3 mt-1">
 
         @forelse ($abouts as $about)
             <article data-aos="fade-right" class="my-5" itemscope itemtype="https://schema.org/Article">
@@ -61,6 +67,11 @@
 
         </div>
 
+    </div>
+    <div class="mb-0">
+        <p class=" co-sa-5 d-none d-md-block my-font-IC text-center" style="font-size: 30px" dir="rtl">
+            <span style="font-size: 20px"  class="co-sa-1">برای کسب اطلاعات بیشتر، دریافت مشاوره یا پشتیبانی، با ما در تماس باشید. تیم ما آماده پاسخگویی به سوالات و نیازهای شماست.​</span>
+        </p>
     </div>
 
 </div>

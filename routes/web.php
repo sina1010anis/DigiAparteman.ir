@@ -47,7 +47,10 @@ use Ipe\Sdk\Facades\SmsIr;
 Route::prefix('/')->as('index')->controller(IndexController::class)->group(function (){
 
     Route::get('', 'index')->name('');
+
     Route::post('/upload-temp', 'upload');
+
+    Route::get('/item/{id}', 'showItem')->name('.show.item');
 
     Route::get('/about-my', 'pageAbute')->name('.abute');
 

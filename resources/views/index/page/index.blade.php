@@ -70,7 +70,7 @@
 
 </div> {{-- Lister --}}
 
-<div class="row m-0 my-5 p-0 overflow-x-hidden">
+<div class="row m-0 my-5 p-0 box-one-page-index-page overflow-x-hidden overflow-y-hidden">
     <p data-aos="fade-right" class=" co-sa-5 my-font-IC text-center" style="font-size: 30px">چرا دیجیتال آپارتمان را باید انتخاب کنیم؟</p>
 
     @foreach (indexSelect() as $select)
@@ -112,8 +112,10 @@
 
 
 </div> {{-- Box One Page --}}
-
-<div data-aos="fade-up" data-aos-duration="1000" class="row m-0 p-0 my-5 overflow-x-hidden">
+<div class="d-flex justify-content-center align-items-center btn-show-all-item">
+    <button data-aos="fade-right" id="toggleFeaturesBtn"  @click="open_box_one_page" dir="rtl" class="btn-sa-2 my-f-13 p-3 my-font-IYB rounded-3">نمایش امکانات بیشتر دیجیتال آپارتمان...</button>
+</div> {{-- Btn End One Pgae --}}
+<div data-aos="fade-up" data-aos-duration="1000" class="row m-0 p-3 my-5 overflow-x-hidden">
     <p class=" co-sa-5 d-block d-md-none my-font-IC text-center" style="font-size: 30px" dir="rtl">ویژگی های دیجیتال آپارتمان در یک نگاه.</p>
 
     <div class="col-12 col-md-3 p-3 shadow bg-sa-4 rounded-3 d-flex flex-column " dir="rtl">
@@ -131,7 +133,11 @@
     </div>
 
     <div class="col-12 col-md-6 p-4 d-flex justify-content-center flex-column align-items-center">
-        <p class=" co-sa-5 d-none d-md-block my-font-IC text-center" style="font-size: 30px" dir="rtl">ویژگی های دیجیتال آپارتمان در یک نگاه.</p>
+        <p class=" co-sa-5 d-none d-md-block my-font-IC text-center" style="font-size: 30px" dir="rtl">ویژگی های دیجیتال آپارتمان در یک نگاه
+
+            <br>
+            <span style="font-size: 20px"  class="co-sa-1"> با دیجیتال آپارتمان، از امکاناتی مانند ثبت هزینه‌ها، محاسبه شارژ بر اساس متراژ یا تعداد نفرات، ارسال اطلاعیه‌ها از طریق پیامک و پیام‌رسان‌ها، گزارش‌گیری مالی بین دو تاریخ، و مدیریت قبوض و... بهره‌مند شوید. تمامی این امکانات در یک پلتفرم تحت وب و قابل دسترسی از موبایل فراهم شده‌اند.</span>
+        </p>
 
         <img loading="lazy" loading="lazy"src="/index/featrue.png" alt="Show index page Plane Digital Apartman" class="w-100">
     </div>
@@ -148,6 +154,34 @@
 
     </div>
 </div> {{-- Show All Featrue --}}
+
+<div data-aos="fade-left" data-aos-duration="1000" class="row m-0 p-4 rounded-3 my-5 overflow-x-hidden">
+    <p class=" co-sa-5 my-font-IC text-center" dir="rtl" style="font-size: 30px">با جزئیات بیشتر دیجیتال آپارتمان را برسی کنید.</p>
+    <div class="d-flex justify-content-center align-items-center flex-wrap">
+
+        @foreach (indexItem() as $item)
+
+            <a href="{{route('index.show.item', ['id' => $item->slug])}}" class="box-item text-decoration-none m-3 p-1 d-flex justify-content-evenly shadow align-items-center rounded-4 my-pointer bg-sa-4 flex-column">
+
+                <span><i class="bi  bi-{{$item->icon}} co-sa-1" style="font-size: 27px"></i></span>
+
+                <span class="my-font-IYL my-f-12 co-sa-1 text-center">{{$item->name}}</span>
+
+            </a>
+
+
+        @endforeach
+
+        <span class="box-item text-decoration-none m-3 p-1 d-flex justify-content-evenly shadow align-items-center rounded-4 my-pointer bg-sa-4 flex-column">
+
+            <span><i class="bi  bi-three-dots co-sa-1" style="font-size: 27px"></i></span>
+
+            <span class="my-font-IYL my-f-12 co-sa-1 text-center">...</span>
+
+        </span>
+
+    </div>
+</div> {{-- All options--}}
 
 <div class="row m-0 p-0 my-5 overflow-x-hidden">
     <p data-aos="fade-left" class=" co-sa-5 my-font-IC text-center" style="font-size: 30px"dir="rtl">امکانات رایگان دیجیتال آپارتمان</p>
@@ -244,7 +278,10 @@
 </div> {{-- Good Digital Apartman --}}
 
 <div class="row m-0 p-0 my-5 overflow-x-hidden overflow-y-hidden" id="plane_software">
-    <p data-aos="fade-left" class=" co-sa-5 my-font-IC text-center" style="font-size: 30px" dir="rtl">تعرفه های دیجیتال آپارتمان</p>
+    <p data-aos="fade-left" class=" co-sa-5 my-font-IC text-center" style="font-size: 30px" dir="rtl">تعرفه های دیجیتال آپارتمان
+        <br>
+        <span style="font-size: 20px"  class="co-sa-1">ما پلن‌های متنوعی را برای نیازهای مختلف ساختمان‌ها ارائه می‌دهیم. از پلن پایه برای ساختمان‌های کوچک تا پلن پیشرفته برای مجتمع‌های بزرگ با امکانات کامل. با انتخاب پلن مناسب، از مدیریت حرفه‌ای ساختمان خود لذت ببرید.</span>
+    </p>
     @foreach (allPlane() as $plane)
         @if ($plane->status)
             <div data-aos="fade-left" class="col-12 col-md-3 p-3 " style="transform: scale(1.03)">
@@ -327,7 +364,9 @@
         <div data-aos-duration="3000" data-aos="fade-left" class="col-12 col-md-6 d-flex justify-content-center align-items-center z-3">
             <img loading="lazy" loading="lazy"src="/index/featrue_mobile.png" style="scale: 0.5" alt="Mobile Digitalapartman">
         </div>
-        <h4  data-aos-duration="2000"  data-aos="fade-down" class=" co-sa-1 my-font-IC text-center z-3" style="font-size: 30px" style="line-height: 45px" dir="rtl">دیجیتال آپارتمان، فقط یک نرم افزار مدیریت شارژ و هزینه ها نیست برای همه نیاز های روزمره و عمومی ساختمان شما است.</h3>
+        <h4  data-aos-duration="2000"  data-aos="fade-down" class=" co-sa-1 my-font-IC text-js text-ju text-center z-3" style="line-height: 55px;font-size: 30px" dir="rtl">
+            <b> دیجیتال آپارتمان، نرم‌افزار جامع مدیریت ساختمان است که به مدیران مجتمع‌های مسکونی و تجاری کمک می‌کند تا امور مالی، شارژ، اطلاع‌رسانی و حسابداری ساختمان را به‌صورت آنلاین و با شفافیت کامل مدیریت کنند. با امکاناتی مانند محاسبه خودکار شارژ، پرداخت آنلاین، ارسال پیامک و گزارش‌گیری دقیق، مدیریت ساختمان هرگز به این سادگی نبوده است.</b>
+        </h4>
     </div>
 
 </div> {{-- End Page --}}

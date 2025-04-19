@@ -379,7 +379,26 @@ const app = createApp({
         SectionSearchSaveCost,
     },
     methods:{
+        open_box_one_page()
+        {
+            var box = $('.box-one-page-index-page');
+            var btn = $('.btn-show-all-item button');
+            var currentMaxHeight = box.css('max-height');
 
+            if (currentMaxHeight === '665px' || currentMaxHeight === '665px') {
+              var fullHeight = box.prop('scrollHeight') + 'px';
+              box.css('max-height', '665px');
+
+              setTimeout(function() {
+                box.css('max-height', fullHeight);
+                btn.text('بستن نمایش ویژگی‌ها بیشتر...');
+              }, 10);
+            } else {
+              box.css('max-height', '665px');
+              btn.text('نمایش امکانات بیشتر دیجیتال آپارتمان...');
+            }
+
+        },
         edit_status_vi(mode){
 
             this.scr_vi = (mode == '1') ? '/index/1.mp4' : '/index/2.mp4';

@@ -25,7 +25,7 @@
                         </div>
                         </form>
                         <div class="col-12 col-md-12 my-3 d-flex justify-content-center align-items-center">
-                        <img src="lct.png" style="width: 200px" alt="Logo">
+                        <img src="/lct.png" style="width: 200px" alt="Logo">
                         </div>
                     @endauth
                 </ul>

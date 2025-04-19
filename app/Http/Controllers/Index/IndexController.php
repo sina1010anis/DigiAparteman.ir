@@ -12,6 +12,8 @@ use App\Models\HelpMenu;
 use App\Models\HelpSubMenu;
 use App\Models\IndexAbout;
 use App\Models\IndexAboutEnd;
+use App\Models\IndexItem;
+use App\Models\IndexItemBody;
 use App\Repo\Cost\HasCost;
 use App\Repo\Redirect\RedirectRequest;
 use Illuminate\Http\Request;
@@ -23,6 +25,16 @@ class IndexController extends Controller
 {
 
     use RedirectRequest;
+
+    public function showItem(IndexItem $id)
+    {
+
+        $body = IndexItemBody::where('index_item_id', $id->id)->first();
+
+        return view('index.page.item', ['body' => $body]);
+
+    }
+
     public function index()
     {
 

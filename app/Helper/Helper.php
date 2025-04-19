@@ -10,6 +10,7 @@ use App\Models\IndexFeatrue;
 use App\Models\IndexFooter;
 use App\Models\IndexFooterLicence;
 use App\Models\IndexFree;
+use App\Models\IndexItem;
 use App\Models\IndexMenu;
 use App\Models\IndexSelect;
 use App\Models\IndexToper;
@@ -108,6 +109,12 @@ function indexUse () {
 function indexSelect () {
 
     return IndexSelect::oldest('id')->get();
+
+}
+
+function indexItem () {
+
+    return IndexItem::get();
 
 }
 function indexFeatrueS1 () {
