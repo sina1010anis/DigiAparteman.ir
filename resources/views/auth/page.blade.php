@@ -6,7 +6,17 @@
     <title>عضویت | ورود</title>
     <link rel="shortcut icon" href="/lc.png" type="image/x-icon">
     @vite('resources/css/app.css')
+    @if (env('G_A'))
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GKMNYNWHD9"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
 
+    gtag('config', 'G-GKMNYNWHD9');
+    </script>
+@endif
     <style>
 
         body {

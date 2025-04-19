@@ -195,9 +195,9 @@
                                         <th class="my-f-10 my-font-IYL co-sa-2" scope="row">
 
                                             @if (empty($user->block_id))
-                                                <span class="my-f-8 my-font-IYM co-sa-1 bg-sa-6 p-1 rounded-1">بدون بلوک </span><i @click="open_edit_block({{$user->id}})" class="bi bi-box-arrow-in-up-right co-sa-1 my-f-13 my-pointer mx-1"></i>
+                                                <span class="my-f-8 my-font-IYM co-sa-1 bg-sa-6 p-1 rounded-1">بدون بلوک </span><i @click="open_edit_block_one({{$user->id}})" class="bi bi-box-arrow-in-up-right co-sa-1 my-f-13 my-pointer mx-1"></i>
                                             @else
-                                                <span class="my-f-8 my-font-IYM co-sa-1 bg-sa-7 p-1 rounded-1"> {{$user->block->name}}</span><i @click="open_edit_block({{$user->id}})" class="bi bi-box-arrow-in-up-right co-sa-1 my-f-13 my-pointer mx-1"></i>
+                                                <span class="my-f-8 my-font-IYM co-sa-1 bg-sa-7 p-1 rounded-1"> {{$user->block->name}}</span><i @click="open_edit_block_one({{$user->id}})" class="bi bi-box-arrow-in-up-right co-sa-1 my-f-13 my-pointer mx-1"></i>
                                             @endif
 
                                         </th>
@@ -1087,7 +1087,7 @@
                 <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1 mb-2 n-s">تغییر بلوک ساختمان</p>
                 <hr>
 
-                <label for="home_block" class="label-sa my-f-8"> پارکینگ </label>
+                <label for="home_block" class="label-sa my-f-8"> بلوک </label>
                 <form :action="'/panel/admin/admin/edit/block/user/'+block_id_edit" method="POST">
                     <div class="mb-1">
                         @csrf

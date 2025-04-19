@@ -448,7 +448,7 @@
         <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1 mb-2 n-s">تغییر بلوک ساختمان</p>
         <hr>
 
-        <label for="home_block" class="label-sa my-f-8"> پارکینگ </label>
+        <label for="home_block" class="label-sa my-f-8"> بلوک </label>
         <form :action="'/panel/admin/admin/edit/block/user/'+block_id_edit" method="POST">
             <div class="mb-1">
                 @csrf

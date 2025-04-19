@@ -931,7 +931,7 @@
         <hr>
         <div v-if="data_veriosn != null"   dir="rtl" class=" p-2 overflow-y-scroll" style="max-height: 100%;height: 350px;min-height: auto">
 
-            <div class="bo-sa-1 rounded-2 p-2 my-3" v-for="(version, index) in data_veriosn" :key="index">
+            <div class="bo-sa-1 rounded-2 p-2 mb-3" v-for="(version, index) in data_veriosn" :key="index">
                 <span class="bg-sa-6 p-1 rounded-1 my-font-IYM my-f-9 co-sa-1">@{{version.title}}</span>
                 <div v-html="version.desc"></div>
                 <div class="d-flex justify-content-end">

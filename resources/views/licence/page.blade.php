@@ -5,7 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>اشتراک شما به پایان رسید</title>
     <link rel="shortcut icon" href="/lc.png" type="image/x-icon">
+    @if (env('G_A'))
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GKMNYNWHD9"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
 
+    gtag('config', 'G-GKMNYNWHD9');
+    </script>
+@endif
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
     <style>

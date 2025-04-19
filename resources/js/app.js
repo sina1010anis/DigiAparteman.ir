@@ -1212,7 +1212,7 @@ const app = createApp({
             alert('Ok Test')
 
         },
-        open_edit_block(id){
+        open_edit_block_one(id){
             this.block_id_edit = id
             $('.box-hiden').fadeIn();
             $('.new-cost-public-page-17').fadeIn();

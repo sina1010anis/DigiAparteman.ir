@@ -8,7 +8,17 @@
     <meta name="author" content="دیجیتال آپارتمان">
     <title>دیجیتال آپارتمان | Digital apartment</title>
     <link rel="shortcut icon" href="/lc.png" type="image/x-icon">
+    @if (env('G_A'))
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GKMNYNWHD9"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
 
+    gtag('config', 'G-GKMNYNWHD9');
+    </script>
+@endif
     <style>
 
 
