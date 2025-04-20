@@ -31,6 +31,17 @@ a.btn-hover-shine {
 
 
 }
+
+.table-no-wrap {
+    overflow-x: auto;
+    display: block;
+  }
+
+  .table-no-wrap table,
+  .table-no-wrap th,
+  .table-no-wrap td {
+    white-space: nowrap;
+  }
 .box-item {
     transition: transform 0.3s ease, box-shadow 0.3s ease;
   }

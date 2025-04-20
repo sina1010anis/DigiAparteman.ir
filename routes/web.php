@@ -46,7 +46,7 @@ use Ipe\Sdk\Facades\SmsIr;
 
 Route::prefix('/')->as('index')->controller(IndexController::class)->group(function (){
 
-    Route::get('', 'index')->name('');
+    Route::get('', 'index')->name('.index');
 
     Route::post('/upload-temp', 'upload');
 
@@ -743,6 +743,10 @@ Route::prefix('admin/{token}')->as('admin.')->controller(AdminAdminController::c
     Route::middleware('AdminCheck')->group(function () {
 
         Route::get('/panel', 'showPanel')->name('show.panel');
+
+        Route::get('/crm', 'showCRM')->name('crm');
+
+        Route::post('/new/crm', 'newCRM')->name('new.crm');
 
         Route::get('/request_zarin', 'showRequestZarin')->name('request_zarin');
 

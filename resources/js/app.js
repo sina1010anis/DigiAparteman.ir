@@ -453,6 +453,11 @@ const app = createApp({
             $('.new-cost-public-page-2').fadeIn();
 
         },
+        open_new_crm()
+        {
+            $('.box-hiden').fadeIn();
+            $('.new-cost-public-page-1').fadeIn();
+        },
         open_new_art()
         {
             $('.box-hiden').fadeIn();

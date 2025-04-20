@@ -37,7 +37,7 @@
 
     </div>
     <div class="col-4 col-md-2 p-2 d-flex justify-content-end order-md-2 order-1">
-        <a href="{{route('index')}}">
+        <a href="{{route('index.index')}}">
             <img src="/lct.png" style="height:25px " alt="Logo Digital Apartman">
         </a>
 

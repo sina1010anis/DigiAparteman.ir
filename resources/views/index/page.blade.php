@@ -3,9 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="دیجیتال آپارتمان - نرم‌افزار مدیریت شارژ و هزینه‌ها برای ساختمان‌ها">
-    <meta name="keywords" content="نرم‌افزار, مدیریت, شارژ, هزینه‌ها, دیجیتال آپارتمان, ساختمان, مدیریت مالی">
+    <meta name="keywords" content="نرم‌افزار مدیریت ساختمان, مدیریت مجتمع مسکونی, دیجیتال آپارتمان, سیستم پرداخت آنلاین, مدیریت هزینه‌های ساختمان, نرم‌افزار شارژ ساختمان, گزارش‌گیری هزینه‌ها, اطلاع‌رسانی ساختمان">
+    <meta name="description" content="نرم‌افزار دیجیتال آپارتمان، راه‌حل نوین مدیریت ساختمان و مجتمع‌های مسکونی با ویژگی‌های کامل از جمله پرداخت آنلاین، ثبت هزینه‌ها، گزارش‌گیری و سیستم اطلاع‌رسانی است.">
     <meta name="author" content="دیجیتال آپارتمان">
+    <meta name="language" content="fa">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="دیجیتال آپارتمان - بهترین نرم‌افزار مدیریت ساختمان و مجتمع">
+    <meta property="og:description" content="با نرم‌افزار دیجیتال آپارتمان، مدیریت ساختمان‌ها را آسان و شفاف کنید. قابلیت‌هایی چون پرداخت آنلاین، گزارش هزینه‌ها و اطلاع‌رسانی به ساکنین را تجربه کنید.">
+    <meta property="og:image" content="https://digiaparteman.ir/lct.png">
+    <meta property="og:url" content="https://www.digiaparteman.ir">
+    <meta name="twitter:title" content="نرم‌افزار دیجیتال آپارتمان - مدیریت ساختمان آسان و کارآمد">
+    <meta name="twitter:description" content="دیجیتال آپارتمان بهترین انتخاب برای مدیریت ساختمان‌ها، با امکاناتی مثل ثبت هزینه‌ها، پرداخت آنلاین و گزارش‌های دقیق.">
+    <meta name="twitter:image" content="https://digiaparteman.ir/lct.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>دیجیتال آپارتمان | Digital apartment</title>
     <link rel="shortcut icon" href="/lc.png" type="image/x-icon">
     @if (env('G_A'))

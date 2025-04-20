@@ -13,6 +13,7 @@ use App\Http\Requests\NewCommentTiketReuqest;
 use App\Models\Admin;
 use App\Models\Articel;
 use App\Models\CommentTiket;
+use App\Models\CRM;
 use App\Models\DocumentZarinpal;
 use App\Models\MenuAdmin;
 use App\Models\Plane;
@@ -41,6 +42,39 @@ class AdminController extends Controller
 {
 
     use RedirectRequest;
+
+    public function newCRM($token, Request $request)
+    {
+
+        CRM::create([
+            'name' => $request->name,
+            'mobile' => $request->mobile,
+            'age' => $request->age,
+            'address' => $request->address,
+            'home_size' => $request->home_size,
+            'problem' => $request->problem,
+        ]);
+
+        return $this->redirectBackNewOk();
+
+    }
+
+    public function showCRM()
+    {
+
+        if (!admin()->check()) {
+
+            return redirect()->route('admin.login', ['token' => myAdmin()->token])->with('error_page', 'خطای اعتباری');
+
+        }
+
+        $menus = MenuAdmin::get();
+
+        $crms = CRM::latest('id')->get();
+
+        return view('admin.crm', compact('menus', 'crms'));
+
+    }
 
     public function downloadFile($toekn, $id, $patch)
     {

@@ -13,9 +13,10 @@
 
     <div dir="rtl" class="col-12 col-md-6 p-4 d-flex flex-column justify-content-center box-title-one-page">
 
-        <h6 class="my-font-IYM  co-sa-1 mb-1 opacity-50 my-f-16">{{indexToper()->model_software}}</h6>
+        <h1 class="my-font-IYM  co-sa-1 mb-1 opacity-50 my-f-16">{{indexToper()->model_software}}</h1>
         <h1 class="my-font-IC my-4 mt-0 co-sa-1 opacity-100 " style="font-size: 80px">دیجیتال <span class="co-sa-5">آپارتمان</span></h1>
-        <h6 class="my-font-IYM text-js text-ju my-3 co-sa-1 my-f-14" >{{indexToper()->text_software}}</h6>
+        <h2 class="my-font-IYM text-js text-ju my-3 co-sa-1 my-f-14" >{{indexToper()->text_software}}</h2>
+        <h3 class="my-font-IYM text-js text-ju my-3 co-sa-1 my-f-12" >ثبت هزینه، پرداخت آنلاین، اطلاع‌رسانی، گزارش‌گیری و ده‌ها ابزار حرفه‌ای در یک سیستم</h3>
         <div class="d-flex my-2 ">
 
             <a class="btn-hover-shine btn-sa-2 rounded-full mx-1 d-flex justify-content-center bo-sa-1 shadow align-items-center text-decoration-none" style="font-size: 15px!important" href="{{route('panel.index')}}">
@@ -44,7 +45,7 @@
 
 <div class="row m-0 my-5 p-0 overflow-x-hidden">
 
-    <p class=" co-sa-5 my-font-IC text-center" style="font-size: 30px">کاربر های دیجیتال آپارتمان</p>
+    <h2 class=" co-sa-5 my-font-IC text-center" style="font-size: 30px">کاربر های نرم افزار مدیریت ساختمان دیجیتال آپارتمان</h2>
     <div class="col-12 d-flex justify-content-center align-items-center">
         <div style="width: 85%" class="p-2 rounded-4 shadow bg-sa-3 p-3 overflow-x-scroll d-flex justify-content-between align-items-center">
 
@@ -71,7 +72,7 @@
 </div> {{-- Lister --}}
 
 <div class="row m-0 my-5 p-0 box-one-page-index-page overflow-x-hidden overflow-y-hidden">
-    <p data-aos="fade-right" class=" co-sa-5 my-font-IC text-center" style="font-size: 30px">چرا دیجیتال آپارتمان را باید انتخاب کنیم؟</p>
+    <h2 data-aos="fade-right" class=" co-sa-5 my-font-IC text-center" style="font-size: 30px">چرا نرم افزار مدیریت ساختمان دیجیتال آپارتمان را باید انتخاب کنیم؟</h2>
 
     @foreach (indexSelect() as $select)
 
@@ -116,7 +117,7 @@
     <button data-aos="fade-right" id="toggleFeaturesBtn"  @click="open_box_one_page" dir="rtl" class="btn-sa-2 my-f-13 p-3 my-font-IYB rounded-3">نمایش امکانات بیشتر دیجیتال آپارتمان...</button>
 </div> {{-- Btn End One Pgae --}}
 <div data-aos="fade-up" data-aos-duration="1000" class="row m-0 p-3 my-5 overflow-x-hidden">
-    <p class=" co-sa-5 d-block d-md-none my-font-IC text-center" style="font-size: 30px" dir="rtl">ویژگی های دیجیتال آپارتمان در یک نگاه.</p>
+    <h2 class=" co-sa-5 d-block d-md-none my-font-IC text-center" style="font-size: 30px" dir="rtl">ویژگی های نرم افزار مدیریت ساختمان دیجیتال آپارتمان در یک نگاه.</h2>
 
     <div class="col-12 col-md-3 p-3 shadow bg-sa-4 rounded-3 d-flex flex-column " dir="rtl">
 
@@ -156,7 +157,7 @@
 </div> {{-- Show All Featrue --}}
 
 <div data-aos="fade-left" data-aos-duration="1000" class="row m-0 p-4 rounded-3 my-5 overflow-x-hidden">
-    <p class=" co-sa-5 my-font-IC text-center" dir="rtl" style="font-size: 30px">با جزئیات بیشتر دیجیتال آپارتمان را برسی کنید.</p>
+    <h2 class=" co-sa-5 my-font-IC text-center" dir="rtl" style="font-size: 30px">با جزئیات بیشتر نرم افزار مدیریت ساختمان دیجیتال آپارتمان را برسی کنید.</h2>
     <div class="d-flex justify-content-center align-items-center flex-wrap">
 
         @foreach (indexItem() as $item)
@@ -176,15 +177,13 @@
 
             <span><i class="bi  bi-three-dots co-sa-1" style="font-size: 27px"></i></span>
 
-            <span class="my-font-IYL my-f-12 co-sa-1 text-center">...</span>
-
         </span>
 
     </div>
 </div> {{-- All options--}}
 
 <div class="row m-0 p-0 my-5 overflow-x-hidden">
-    <p data-aos="fade-left" class=" co-sa-5 my-font-IC text-center" style="font-size: 30px"dir="rtl">امکانات رایگان دیجیتال آپارتمان</p>
+    <h2 data-aos="fade-left" class=" co-sa-5 my-font-IC text-center" style="font-size: 30px"dir="rtl">امکانات رایگان نرم افزار مدیریت ساختمان دیجیتال آپارتمان</h2>
 
     <div data-aos="fade-right"  class="parent">
         <div class="div1 p-2">
@@ -268,7 +267,7 @@
 </div> {{-- Free Seaction Panel --}}
 
 <div  class="row m-0 p-0 my-5 overflow-x-hidden" >
-    <p data-aos="fade-right" class=" co-sa-5 my-font-IC text-center" style="font-size: 30px" dir="rtl">مزیت های اصلی دیجیتال آپارتمان</p>
+    <h2 data-aos="fade-right" class=" co-sa-5 my-font-IC text-center" style="font-size: 30px" dir="rtl">مزیت های اصلی نرم افزار مدیریت ساختمان دیجیتال آپارتمان</h2>
 
     <div data-aos="fade-left" class="d-flex justify-content-center align-items-center">
         <img src="/index/bnner_png.png" class="image_good" alt="Good Digital Apartman">
@@ -278,10 +277,10 @@
 </div> {{-- Good Digital Apartman --}}
 
 <div class="row m-0 p-0 my-5 overflow-x-hidden overflow-y-hidden" id="plane_software">
-    <p data-aos="fade-left" class=" co-sa-5 my-font-IC text-center" style="font-size: 30px" dir="rtl">تعرفه های دیجیتال آپارتمان
+    <h2 data-aos="fade-left" class=" co-sa-5 my-font-IC text-center" style="font-size: 30px" dir="rtl">تعرفه های نرم افزار مدیریت ساختمان دیجیتال آپارتمان
         <br>
         <span style="font-size: 20px"  class="co-sa-1">ما پلن‌های متنوعی را برای نیازهای مختلف ساختمان‌ها ارائه می‌دهیم. از پلن پایه برای ساختمان‌های کوچک تا پلن پیشرفته برای مجتمع‌های بزرگ با امکانات کامل. با انتخاب پلن مناسب، از مدیریت حرفه‌ای ساختمان خود لذت ببرید.</span>
-    </p>
+    </h2>
     @foreach (allPlane() as $plane)
         @if ($plane->status)
             <div data-aos="fade-left" class="col-12 col-md-3 p-3 " style="transform: scale(1.03)">
@@ -364,9 +363,9 @@
         <div data-aos-duration="3000" data-aos="fade-left" class="col-12 col-md-6 d-flex justify-content-center align-items-center z-3">
             <img loading="lazy" loading="lazy"src="/index/featrue_mobile.png" style="scale: 0.5" alt="Mobile Digitalapartman">
         </div>
-        <h4  data-aos-duration="2000"  data-aos="fade-down" class=" co-sa-1 my-font-IC text-js text-ju text-center z-3" style="line-height: 55px;font-size: 30px" dir="rtl">
-            <b> دیجیتال آپارتمان، نرم‌افزار جامع مدیریت ساختمان است که به مدیران مجتمع‌های مسکونی و تجاری کمک می‌کند تا امور مالی، شارژ، اطلاع‌رسانی و حسابداری ساختمان را به‌صورت آنلاین و با شفافیت کامل مدیریت کنند. با امکاناتی مانند محاسبه خودکار شارژ، پرداخت آنلاین، ارسال پیامک و گزارش‌گیری دقیق، مدیریت ساختمان هرگز به این سادگی نبوده است.</b>
-        </h4>
+        <h1  data-aos-duration="2000"  data-aos="fade-down" class=" co-sa-1 my-font-IC text-js text-ju text-center z-3" style="line-height: 55px;font-size: 30px" dir="rtl">
+            <b>   نرم افزار مدیریت ساختمان دیجیتال آپارتمان، نرم‌افزار جامع مدیریت ساختمان است که به مدیران مجتمع‌های مسکونی و تجاری کمک می‌کند تا امور مالی، شارژ، اطلاع‌رسانی و حسابداری ساختمان را به‌صورت آنلاین و با شفافیت کامل مدیریت کنند. با امکاناتی مانند محاسبه خودکار شارژ، پرداخت آنلاین، ارسال پیامک و گزارش‌گیری دقیق، مدیریت ساختمان هرگز به این سادگی نبوده است. </b>
+        </h1>
     </div>
 
 </div> {{-- End Page --}}

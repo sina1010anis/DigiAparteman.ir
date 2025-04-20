@@ -9,7 +9,7 @@
 
 <div>
 
-    <table dir="rtl" class="table table-hover mt-2 no-scroll-table">
+    <table dir="rtl" class="table table-hover mt-2">
         <thead style="background-color: rgb(165, 165, 165);">
             <tr>
                 <th class="my-font-IYM my-f-10 co-sa-1">ردیف</th>
