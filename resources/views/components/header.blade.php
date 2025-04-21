@@ -31,7 +31,7 @@
     <div class="col-12 col-md-7 d-flex p-1 justify-content-between order-2 order-md-1 justify-content-md-center align-items-center" dir="rtl">
 
         @foreach(indexMenu() as $menu)
-            <a href="{{$menu->address}}" class="my-link mx-3 my-f-12 my-font-IYB n-s co-sa-1 text-decoration-none">{{$menu->name}}</a>
+            <a href="{{$menu->address}}@if($menu->id == 2 || $menu->id == 4)?index=true @endif" class="my-link mx-3 my-f-12 my-font-IYB n-s co-sa-1 text-decoration-none">{{$menu->name}}</a>
         @endforeach
 
 

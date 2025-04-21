@@ -78,6 +78,12 @@ class IndexController extends Controller
     public function pageAbute()
     {
 
+        if (!isset($_GET['index'])) {
+
+            return redirect()->route('index.index');
+
+        }
+
         $abouts = IndexAbout::oldest('id')->get();
 
         $ends = IndexAboutEnd::oldest('id')->get();
@@ -88,6 +94,12 @@ class IndexController extends Controller
 
     public function pageArticle()
     {
+
+        if (!isset($_GET['index'])) {
+
+            return redirect()->route('index.index');
+
+        }
 
         $articels = Articel::latest('id')->where('status', 1)->paginate(10);
 

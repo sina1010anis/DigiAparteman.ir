@@ -150,8 +150,8 @@
     <body style="background-color: #F6EFE9" class="overflow-x-hidden">
 
         <x-load-page></x-load-page>
-        <div id="app" class="position-relative">
-            <div class="container-xxl p-0 m-0 mx-auto">
+        <div id="app" class="position-relative overflow-x-hidden">
+            <div class="container-fluid p-0 m-0 mx-auto">
                 <div class="row p-0 m-0">
                     <x-header></x-header>
                         @yield('index')

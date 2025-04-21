@@ -113,9 +113,11 @@
 
 
 </div> {{-- Box One Page --}}
+
 <div class="d-flex justify-content-center align-items-center btn-show-all-item">
     <button data-aos="fade-right" id="toggleFeaturesBtn"  @click="open_box_one_page" dir="rtl" class="btn-sa-2 my-f-13 p-3 my-font-IYB rounded-3">نمایش امکانات بیشتر دیجیتال آپارتمان...</button>
 </div> {{-- Btn End One Pgae --}}
+
 <div data-aos="fade-up" data-aos-duration="1000" class="row m-0 p-3 my-5 overflow-x-hidden">
     <h2 class=" co-sa-5 d-block d-md-none my-font-IC text-center" style="font-size: 30px" dir="rtl">ویژگی های نرم افزار مدیریت ساختمان دیجیتال آپارتمان در یک نگاه.</h2>
 
@@ -162,7 +164,7 @@
 
         @foreach (indexItem() as $item)
 
-            <a href="{{route('index.show.item', ['id' => $item->slug])}}" class="box-item text-decoration-none m-3 p-1 d-flex justify-content-evenly shadow align-items-center rounded-4 my-pointer bg-sa-4 flex-column">
+            <a href="{{route('index.show.item', ['id' => $item->slug])}}" class="box-item text-decoration-none m-2 p-1 d-flex justify-content-evenly shadow align-items-center rounded-4 my-pointer bg-sa-4 flex-column">
 
                 <span><i class="bi  bi-{{$item->icon}} co-sa-1" style="font-size: 27px"></i></span>
 

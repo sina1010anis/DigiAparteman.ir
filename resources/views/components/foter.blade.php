@@ -54,7 +54,7 @@
 
         </div>
     </div>
-    <p class="my-f-12 text-center co-sa-1 my-font-IYM">©تمامی حقوق نزد {{env('APP_PANEL_NAME')}} محفوظ است -  ۱۴۰۳ </p>
+    <p class="my-f-12 text-center co-sa-1 my-font-IYM">©تمامی حقوق نزد {{env('APP_PANEL_NAME')}} محفوظ است -  1404 </p>
     </footer>
     <div class="cir-foter z-1"></div>
 
