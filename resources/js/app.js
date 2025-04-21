@@ -401,7 +401,7 @@ const app = createApp({
         },
         edit_status_vi(mode){
 
-            this.scr_vi = (mode == '1') ? '/index/1.mp4' : '/index/2.mp4';
+            this.scr_vi = '/index/'+mode+'.mp4';
             this.$nextTick(() => {
                 this.$refs.mainVideo.load();
             });

@@ -2,6 +2,9 @@
 /node_modules
 /public/build
 /public/hot
+/public/index/1.mp4
+/public/index/2.mp4
+/public/index/3.mp4
 /public/storage
 /storage/*.key
 /storage/pail

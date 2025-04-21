@@ -13,8 +13,8 @@
 
     <div dir="rtl" class="col-12 col-md-6 p-4 d-flex flex-column justify-content-center box-title-one-page">
 
-        <h1 class="my-font-IYM  co-sa-1 mb-1 opacity-50 my-f-16">{{indexToper()->model_software}}</h1>
-        <h1 class="my-font-IC my-4 mt-0 co-sa-1 opacity-100 " style="font-size: 80px">دیجیتال <span class="co-sa-5">آپارتمان</span></h1>
+        <h1 class="my-font-IYM  co-sa-1 mb-1 opacity-50 my-f-16">{{indexToper()->model_software}} - نرم‌افزار هوشمند مدیریت ساختمان</h1>
+        <h2 class="my-font-IC my-4 mt-0 co-sa-1 opacity-100 " style="font-size: 80px">دیجیتال <span class="co-sa-5">آپارتمان</span></h2>
         <h2 class="my-font-IYM text-js text-ju my-3 co-sa-1 my-f-14" >{{indexToper()->text_software}}</h2>
         <h3 class="my-font-IYM text-js text-ju my-3 co-sa-1 my-f-12" >ثبت هزینه، پرداخت آنلاین، اطلاع‌رسانی، گزارش‌گیری و ده‌ها ابزار حرفه‌ای در یک سیستم</h3>
         <div class="d-flex my-2 ">
