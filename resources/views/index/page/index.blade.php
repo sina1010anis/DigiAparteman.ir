@@ -283,6 +283,41 @@
         <br>
         <span style="font-size: 20px"  class="co-sa-1">ما پلن‌های متنوعی را برای نیازهای مختلف ساختمان‌ها ارائه می‌دهیم. از پلن پایه برای ساختمان‌های کوچک تا پلن پیشرفته برای مجتمع‌های بزرگ با امکانات کامل. با انتخاب پلن مناسب، از مدیریت حرفه‌ای ساختمان خود لذت ببرید.</span>
     </h2>
+    <div class="p-2">
+        <div class="bg-sa-3 rounded-2 p-5 row m-0 ">
+            <p class="text-center my-f-18 co-sa-1 my-font-IYB" dir="rtl">تخفیف پله‌ای به ازای هر ساکن...</p>
+
+            <span class=" col-6 col-md-3">
+                <div class=" p-2 d-flex flex-column align-items-center justify-content-center m-2 rounded-2 bg-sa-4 shadow bo-sa-1">
+
+                    <span class="my-1 my-f-11 my-font-IYM co-sa-1">بین 10 تا 20 واحد</span>
+                    <span class="my-1 my-f-18 my-font-IYB co-sa-1">7% تخفیف</span>
+                </div>
+            </span>
+            <span class=" col-6 col-md-3">
+                <div class=" p-2 d-flex flex-column align-items-center justify-content-center m-2 rounded-2 bg-sa-4 shadow bo-sa-1">
+
+                    <span class="my-1 my-f-11 my-font-IYM co-sa-1">بین 21 تا 30 واحد</span>
+                    <span class="my-1 my-f-18 my-font-IYB co-sa-1">14% تخفیف</span>
+                </div>
+            </span>
+            <span class=" col-6 col-md-3">
+                <div class=" p-2 d-flex flex-column align-items-center justify-content-center m-2 rounded-2 bg-sa-4 shadow bo-sa-1">
+
+                    <span class="my-1 my-f-11 my-font-IYM co-sa-1">بین 31 تا 50 واحد</span>
+                    <span class="my-1 my-f-18 my-font-IYB co-sa-1">19% تخفیف</span>
+                </div>
+            </span>
+            <span class=" col-6 col-md-3">
+                <div class=" p-2 d-flex flex-column align-items-center justify-content-center m-2 rounded-2 bg-sa-4 shadow bo-sa-1">
+
+                    <span class="my-1 my-f-11 my-font-IYM co-sa-1">بالای 51 واحد</span>
+                    <span class="my-1 my-f-18 my-font-IYB co-sa-1">23% تخفیف</span>
+                </div>
+            </span>
+        </div>
+
+    </div>
     @foreach (allPlane() as $plane)
         @if ($plane->status)
             <div data-aos="fade-left" class="col-12 col-md-3 p-3 " style="transform: scale(1.03)">

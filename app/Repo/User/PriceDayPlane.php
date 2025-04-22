@@ -3,6 +3,7 @@
 namespace App\Repo\User;
 
 use App\Models\Plane;
+use App\Repo\Payment\OffCounter;
 use App\Repo\World\GetDataWorld;
 use DateTime;
 
@@ -51,6 +52,14 @@ class PriceDayPlane
 
         $day = self::getDays();
 
+        $off = (new OffCounter())->make();
+
+        if ($off > 0 ) {
+
+            return (int) ($day * ($prica * count($users))) - (($day * ($prica * count($users))) * ($off / 100));
+
+        }
+
         return (int) $day * ($prica * count($users));
 
     }
@@ -78,6 +87,23 @@ class PriceDayPlane
 
     }
 
+    public static function newPlanePriceForOff(int $id): int
+    {
+
+        $price = self::newPlanePrice($id);
+
+        $off = new OffCounter();
+
+        if ($off->make() > 0) {
+
+            return $price - ($price * ($off->make() / 100));
+
+        }
+
+        return $price;
+
+    }
+
     public static function newPirceUserExcel(int $count): int
     {
 
@@ -85,8 +111,39 @@ class PriceDayPlane
 
     }
 
+    public static function newPirceUserExcelForPayment(int $count): int
+    {
+
+        $off = new OffCounter();
+
+        if ($off->make() > 0) {
+
+            return self::newPirceUserExcel($count) - (self::newPirceUserExcel($count) * ($off->make() / 100));
+
+        }
+
+        return self::newPirceUserExcel($count);
+
+
+    }
+
     public static function newRevival(): int
     {
+
+        return intval(GetDataWorld::get()->users->count()) * intval(GetDataWorld::get()->plane->price);
+
+    }
+
+    public static function newRevivalForOff(): int
+    {
+
+        $off = new OffCounter();
+
+        if ($off->make() > 0) {
+
+            return intval((GetDataWorld::get()->users->count()) * intval(GetDataWorld::get()->plane->price) - ((GetDataWorld::get()->users->count()) * intval(GetDataWorld::get()->plane->price)*($off->make() / 100)));
+
+        }
 
         return intval(GetDataWorld::get()->users->count()) * intval(GetDataWorld::get()->plane->price);
 

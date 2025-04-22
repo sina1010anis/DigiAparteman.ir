@@ -163,7 +163,7 @@
             </div>
             <div class="menu-list-null" id="menu_list_user_null" style="display: none">
 
-                <div class="p-2 bo-sa-1 rounded-1 overflow-y-scroll" style="max-height: 300px">
+                <div class="p-2 bo-sa-1 rounded-1 overflow-y-scroll" style="max-height: 200px">
 
                     @foreach (myWorld()->users as $user)
 
@@ -240,13 +240,29 @@
                         <span class="mx-1 my-font-IYM my-f-11 co-sa-1  my-pointer">سرویس انتخاب شده</span>
                     </div>
                     <div class="d-flex justify-content-between my-2">
+                        <span class="mx-1 my-font-IYM my-f-11 co-sa-1 bg-sa-6 p-1 rounded-1 my-pointer">{{off()}}%</span>
+                        <span class="mx-1 my-font-IYM my-f-11 co-sa-1  my-pointer">تخفیف پله‌ای <i class="bi bi-question-circle-fill my-pointer" @click="open_off_page"></i> </span>
+                    </div>
+                    <div class="d-flex justify-content-between my-2">
                         <span class="mx-1 my-font-IYM my-f-11 co-sa-1 bg-sa-6 p-1 rounded-1 my-pointer">{{number_price(myWorld()->plane->price)}} <x-to></x-to></span>
                         <span class="mx-1 my-font-IYM my-f-11 co-sa-1  my-pointer">قیمت پایه هر کاربر در سرویس</span>
                     </div>
-                    <div class="d-flex justify-content-between my-2">
-                        <span class="mx-1 my-font-IYM my-f-11 co-sa-1 bg-sa-6 p-1 rounded-1 my-pointer">{{number_price(myWorld()->users->count() * myWorld()->plane->price) }}<x-to></x-to></span>
-                        <span class="mx-1 my-font-IYM my-f-11 co-sa-1  my-pointer">میزان پرداختی شما</span>
-                    </div>
+                    @if (off())
+                        <div class="d-flex justify-content-between my-2">
+                            <span class="mx-1 my-font-IYM my-f-11 co-sa-1 bg-sa-6 p-1 rounded-1 my-pointer"><del>{{number_price(myWorld()->users->count() * myWorld()->plane->price) }}<x-to></x-to></del></span>
+                            <span class="mx-1 my-font-IYM my-f-11 co-sa-1  my-pointer">میزان پرداختی قبل تخفیف</span>
+                        </div>
+                        <div class="d-flex justify-content-between my-2">
+                            <span class="mx-1 my-font-IYM my-f-11 co-sa-1 bg-sa-6 p-1 rounded-1 my-pointer">{{number_price((myWorld()->users->count() * myWorld()->plane->price) - (myWorld()->users->count() * myWorld()->plane->price * (off() /100))) }}<x-to></x-to></span>
+                            <span class="mx-1 my-font-IYM my-f-11 co-sa-1  my-pointer">میزان پرداختی </span>
+                        </div>
+                    @else
+                        <div class="d-flex justify-content-between my-2">
+                            <span class="mx-1 my-font-IYM my-f-11 co-sa-1 bg-sa-6 p-1 rounded-1 my-pointer">{{number_price(myWorld()->users->count() * myWorld()->plane->price) }}<x-to></x-to></span>
+                            <span class="mx-1 my-font-IYM my-f-11 co-sa-1  my-pointer">میزان پرداختی شما</span>
+                        </div>
+
+                    @endif
                     <a href="{{route('licence.revival.plane')}}">
                         <button class="Btn rounded-2 my-font-IYM" >
                             تمدید

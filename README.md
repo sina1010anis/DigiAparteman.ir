@@ -266,7 +266,10 @@ The developed software is a building management software for office, commercial,
 - GetCleanRequestWorld get(id) [static] => (Helper)
 # تمام داده های درخواست های نظافتچی رو میده مه مال ساختمان فعلی هستش
 ```
-
+```bash
+- OffCounter make() [object] => (Helper => off())
+# محاسبه میکنه چند درصد تخفیف برای ساختمان فعلی تعلق میگیره
+```
 
 ```bash
 - CheckYouAdminClean check(): bool [static] => (Helper => CheckYouAdminClean)

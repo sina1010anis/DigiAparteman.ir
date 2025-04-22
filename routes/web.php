@@ -325,6 +325,8 @@ Route::prefix('panel')->middleware(['auth', 'NewUser', 'NotNullUser', 'Licence',
 
         Route::get('/delete/user/block/{id}', 'deleteUserBlock')->name('delete.user.block');
 
+        Route::post('/get/price/user', 'getPriceUser')->name('get.price.user');
+
         Route::post('/edit/block/{id}', 'editBlock')->name('edit.block');
 
         Route::post('/none/block/{id}', 'noneBlock')->name('none.block');

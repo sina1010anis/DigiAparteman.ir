@@ -81,5 +81,86 @@
         </div>
 
     </div>
+    <div class="page-off page-open bg-white rounded-2 p-2 page-open-sm shadow-ok z-50">
+
+        <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1"> تخفیف پله‌ای چیست؟ </p>
+        <hr>
+        <div class="d-flex flex-column">
+
+            <div class="d-flex justify-content-between my-2 align-items-center">
+
+                <div class="d-flex w-100 p-2 bo-sa-1 flex-column justify-content-center align-items-center my-2 mx-1 p-1 bg-sa-4 rounded-1">
+
+                    <i class="bi bi-1-circle co-sa-1" style="font-size: 25px"></i>
+                    <div class="d-flex w-100 justify-content-between align-items-center p-1 ">
+
+                        <span dir="rtl" class="my-f-10 my-font-IYM co-sa-1">10 تا 20 واحد</span>
+                        <span class="my-f-11 my-font-IYM co-sa-1">بین</span>
+
+                    </div>
+                    <div class="d-flex w-100 justify-content-between align-items-center">
+
+                        <span class="my-f-12 co-sa-1 my-font-IYB">7%</span>
+                        <span class="my-f-11 co-sa-1 my-font-IYL">میزان تخفیف</span>
+
+                    </div>
+                </div>
+                <div class="d-flex w-100 p-2 bo-sa-1 flex-column my-2 align-items-center mx-1 p-1 bg-sa-4 rounded-1">
+                    <i class="bi bi-2-circle co-sa-1" style="font-size: 25px"></i>
+                    <div class="d-flex w-100 justify-content-between align-items-center p-1 ">
+
+                        <span dir="rtl" class="my-f-10 my-font-IYM co-sa-1">21 تا 30 واحد</span>
+                        <span class="my-f-11 my-font-IYM co-sa-1">بین</span>
+
+                    </div>
+                    <div class="d-flex w-100 justify-content-between align-items-center">
+
+                        <span class="my-f-12 co-sa-1 my-font-IYB">14%</span>
+                        <span class="my-f-11 co-sa-1 my-font-IYL">میزان تخفیف</span>
+
+                    </div>
+                </div>
+
+            </div>
+            <div class="d-flex justify-content-between my-2 align-items-center">
+
+
+                <div class="d-flex w-100 p-2 bo-sa-1 flex-column align-items-center my-2 mx-1 p-1 bg-sa-4 rounded-1">
+                    <i class="bi bi-3-circle co-sa-1" style="font-size: 25px"></i>
+                    <div class="d-flex w-100 justify-content-between align-items-center p-1 ">
+
+                        <span dir="rtl" class="my-f-10 my-font-IYM co-sa-1">31 تا 50 واحد</span>
+                        <span class="my-f-11 my-font-IYM co-sa-1">بین</span>
+
+                    </div>
+                    <div class="d-flex w-100 justify-content-between align-items-center">
+
+                        <span class="my-f-12 co-sa-1 my-font-IYB">19%</span>
+                        <span class="my-f-11 co-sa-1 my-font-IYL">میزان تخفیف</span>
+
+                    </div>
+                </div>
+                <div class="d-flex w-100 p-2 bo-sa-1 flex-column align-items-center my-2 mx-1 p-1 bg-sa-4 rounded-1">
+                    <i class="bi bi-4-circle co-sa-1" style="font-size: 25px"></i>
+                    <div class="d-flex w-100 justify-content-between align-items-center p-1 ">
+
+                        <span dir="rtl" class="my-f-10 my-font-IYM co-sa-1"> 50 واحد  </span>
+                        <span class="my-f-11 my-font-IYM co-sa-1">بالای</span>
+
+                    </div>
+                    <div class="d-flex w-100 justify-content-between align-items-center">
+
+                        <span class="my-f-12 co-sa-1 my-font-IYB">23%</span>
+                        <span class="my-f-11 co-sa-1 my-font-IYL">میزان تخفیف</span>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class=" p-1">
+                <button type="button" class="btn-sa-vvl btn-lg mx-2" @click="cls_pages_page_off">بستن <i class="bi bi-x-lg my-f-13-i" style="position: relative;top:2px"></i> </button>
+        </div>
+
+    </div>
     {{$slot}}
 </div>

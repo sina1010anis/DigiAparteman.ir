@@ -93,6 +93,7 @@ use App\Repo\Core\Search\GetDataDB;
 use App\Repo\Core\User\OpenUser;
 use App\Repo\Core\ValideMobile\Valide;
 use App\Repo\Messages\BaleBotClass;
+use App\Repo\Payment\OffCounter;
 use App\Repo\Payment\Pay;
 use App\Repo\User\GetMobileAdminInWorld;
 use App\Repo\User\GetUserWorld;
@@ -111,12 +112,43 @@ use Symfony\Component\Process\ExecutableFinder;
 
 use function Illuminate\Log\log;
 
-// use App\Http\Resources\ChargeCalculationSize;
-
 
 class AdminController extends Controller
 {
     use SendNotife, RedirectRequest;
+
+    public function getPriceUser(OffCounter $off)
+    {
+
+        try{
+
+            $off = $off->make();
+
+            $plane = GetDataWorld::get()->plane;
+
+            $day_user = PriceDayPlane::getDays();
+
+            return [
+
+                'plane_price' => $plane->price,
+
+                'days' => $day_user,
+
+                'off' => $off,
+
+                'total_price' => ($plane->price / 30) * $day_user,
+
+                'next_off_total_price' => (($plane->price / 30) * $day_user) - ((($plane->price / 30) * $day_user) * ($off / 100))
+
+            ];
+
+        }catch(Exception $e){
+
+            return $e->getMessage();
+
+        }
+
+    }
 
     public function noneBlock($id)
     {
@@ -379,7 +411,7 @@ class AdminController extends Controller
 
         try{
 
-            return Pay::payPlane('/panel/admin/admin/edit/plane/verify', PriceDayPlane::newPlanePrice(GetDataWorld::get()->temp_user));
+            return Pay::payPlane('/panel/admin/admin/edit/plane/verify', PriceDayPlane::newPlanePriceForOff(GetDataWorld::get()->temp_user));
 
 
         }catch(Exception $e){
@@ -391,7 +423,7 @@ class AdminController extends Controller
 
     }
 
-    public function editPlaneOnePage(IdRequest $request)
+    public function editPlaneOnePage(IdRequest $request, OffCounter $off)
     {
 
         try{
@@ -418,7 +450,11 @@ class AdminController extends Controller
 
                         'days' => $day_user,
 
-                        'total_price' => (($plane->price / 30) * $count_user) * $day_user
+                        'off' => $off->make(),
+
+                        'total_price' => (($plane->price / 30) * $count_user) * $day_user,
+
+                        'next_off_total_price' => ((($plane->price / 30) * $count_user) * $day_user) - ((($plane->price / 30) * $count_user) * $day_user) * ($off->make() / 100)
 
                     ];
 
@@ -1509,7 +1545,7 @@ class AdminController extends Controller
     }
 
 
-    public function newUserExcel(ExcelRequest $request)
+    public function newUserExcel(ExcelRequest $request, OffCounter $off)
     {
 
         $file = $request->file('excel_file');
@@ -1522,7 +1558,9 @@ class AdminController extends Controller
 
         $new_price_for_users =  PriceDayPlane::newPirceUserExcel(count($output['accept'][0]));
 
-        $output = array_merge($class_import->getOutput(), ['price' => $new_price_for_users]);
+        $next_price_off_new_price_excel = intval($new_price_for_users - ($new_price_for_users * ($off->make() / 100)));
+
+        $output = array_merge($class_import->getOutput(), ['price' => $new_price_for_users, 'off' => $off->make(), 'next_price_off_new_price_excel' => $next_price_off_new_price_excel]);
 
         return $output;
 
@@ -1567,7 +1605,7 @@ class AdminController extends Controller
 
         if (GetDataWorld::get()->plane_id != AllPlane::TEST) {
 
-            return Pay::payExcelUser('/panel/admin/admin/pay/excel/verify', PriceDayPlane::newPirceUserExcel(count($accept_user)), $accept_user);
+            return Pay::payExcelUser('/panel/admin/admin/pay/excel/verify', PriceDayPlane::newPirceUserExcelForPayment(count($accept_user)), $accept_user);
 
         }
 

@@ -206,6 +206,8 @@ const app = createApp({
         def_data: null,
         price_cost:"auto",
         cost_id: 0,
+        off_excel: 0,
+        next_price_off_new_price_excel: 0,
         block_id_edit: 0,
         id_cost_view_sub_cost: 0,
         user_block: 0,
@@ -1695,6 +1697,15 @@ const app = createApp({
 
 
         },
+        open_off_page()
+        {
+
+            $('.page-off').fadeIn()
+
+        },
+        cls_pages_page_off(){
+            $('.page-off').fadeOut()
+        },
         edit_plane(id)
         {
             $('.page-load-pro').fadeIn()
@@ -1999,6 +2010,8 @@ const app = createApp({
                             this.output_excel_reject = res.data.reject[0]
                             this.output_excel_error = res.data.error[0]
                             this.new_price_excel = res.data.price
+                            this.off_excel = res.data.off
+                            this.next_price_off_new_price_excel = res.data.next_price_off_new_price_excel
 
                             $('.new-cost-public-page-4').fadeOut()
 
@@ -3211,7 +3224,35 @@ const app = createApp({
             $('.det_new_user').stop().slideToggle()
         },
         open_new_user(){
+
             $('.box-hiden').fadeIn();
+
+            $('.page-load-pro').fadeIn();
+
+            axios.post('/panel/admin/admin/get/price/user').then((res) => {
+
+                console.log(res.data);
+
+
+                $('.page-load-pro').fadeOut();
+
+                $('.new-cost-public-page-18').fadeIn()
+
+                this.data_bills = res.data
+
+            }).catch((res)=>{
+
+                $('.page-load-pro').fadeOut();
+
+                $('.page-error').fadeIn();
+
+            })
+
+        },
+
+        open_pay_one_user(){
+            $('.box-hiden').fadeIn();
+            $('.new-cost-public-page-18').fadeOut()
             $('.new-cost-public-page-8').fadeIn()
         },
         open_new_user_excel(){

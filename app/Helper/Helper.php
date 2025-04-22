@@ -32,6 +32,7 @@ use App\Repo\Cost\StatusCostBreack;
 use App\Repo\Cost\StatusCostRequestForTabel;
 use App\Repo\GetDataWorld\Geter;
 use App\Repo\Notife\Messages\Messages;
+use App\Repo\Payment\OffCounter;
 use App\Repo\User\GetUserWorld;
 use App\Repo\User\HasUserWorld;
 use App\Repo\ViewMenu\GetPremmistion;
@@ -130,6 +131,11 @@ function indexFeatrueS2 () {
 function indexFreeS1 () {
 
     return IndexFree::find(1);
+
+}
+function off() {
+
+    return (new OffCounter())->make();
 
 }
 function allPlane () {

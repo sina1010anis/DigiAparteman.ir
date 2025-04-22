@@ -529,6 +529,38 @@
                 </form>
 
             </div>
+            <div v-if="data_bills" class="new-cost-public-page-18 bo-sa-1 shadow page-open bg-white rounded-2 p-2 z-3">
+                <p class="my-font-IYM my-f-13 mb-0 pb-0 text-center co-sa-1 mb-2">میزان پرداختی بر اساس روز های باقی مانده برای یک کاربر</p>
+                <hr>
+                <div class=" p-3 rounded-1 bg-sa-4 d-flex justify-content-between align-items-center my-3" dir="rtl">
+                    <span class="mx-1 my-font-IYL my-f-11 co-sa-1">مقدار پرداختی هر کاربر در پلن شما</span>
+                    <span class="mx-1 my-font-IYM my-f-12 co-sa-1">@{{number_price(data_bills.plane_price)}} <x-to></x-to> </span>
+                </div>
+                <div class=" p-3 rounded-1 bg-sa-4 d-flex justify-content-between align-items-center my-3" dir="rtl">
+                    <span class="mx-1 my-font-IYL my-f-11 co-sa-1">روز های باقی مانده پنل شما</span>
+                    <span class="mx-1 my-font-IYM my-f-12 co-sa-1">@{{data_bills.days}}</span>
+                </div>
+                <div class=" p-3 rounded-1 bg-sa-4 d-flex justify-content-between align-items-center my-3" dir="rtl">
+                    <span class="mx-1 my-font-IYL my-f-11 co-sa-1">تخفیف پله‌ای <i class="bi bi-question-circle-fill my-pointer" @click="open_off_page"></i> </span>
+                    <span class="mx-1 my-font-IYM my-f-12 co-sa-1">@{{data_bills.off}}%</span>
+                </div>
+                <div v-if="data_bills.off > 0" class=" p-3 rounded-1 bg-sa-4 d-flex justify-content-between align-items-center my-3" dir="rtl">
+                    <span class="mx-1 my-font-IYL my-f-12 co-sa-1">مبلغ نهایی پرداختی</span>
+                    <span class="mx-1 my-font-IYM my-f-13 co-sa-1" dir="rtl"><del class="mx-1 my-f-10">@{{number_price(parseInt(data_bills.total_price))}} <x-to></x-to></del> @{{number_price(parseInt(data_bills.next_off_total_price))}} <x-to></x-to> </span>
+                </div>
+                <div v-else class=" p-3 rounded-1 bg-sa-4 d-flex justify-content-between align-items-center my-3" dir="rtl">
+                    <span class="mx-1 my-font-IYL my-f-12 co-sa-1">مبلغ نهایی پرداختی</span>
+                    <span class="mx-1 my-font-IYM my-f-13 co-sa-1">@{{number_price(parseInt(data_bills.total_price))}} <x-to></x-to></span>
+                </div>
+                <div class="mx-1 my-font-IYL my-f-12 co-sa-1 text-end">برنامه طبق روز های باقی مانده و با توجه پلن مورد نظر مقدار نهایی را محاسبه میکند</div>
+
+                <div class="d-felx">
+
+                    <button type="button" class="btn-sa-vl my-2 btn-lg mx-2" @click="open_pay_one_user">  ادامه <i class="bi bi-arrow-left my-f-13-i" style="position: relative;top:2px"></i> </button>
+                    <button type="button" class="btn-sa-vvl my-2 btn-lg mx-2" @click="cls_pages">  بستن <i class="bi bi-x-lg my-f-13-i" style="position: relative;top:2px"></i> </button>
+                </div>
+
+            </div>
             <div class="new-cost-public-page-3 bo-sa-1 shadow page-open bg-white rounded-2 p-2 z-3">
                 <p class="my-font-IYM my-f-13 mb-0 pb-0 text-center co-sa-1 mb-2">  تغییر سرویس</p>
                 <hr>
@@ -566,12 +598,12 @@
                     </div>
 
                 </div>
-                <p class="m-0 p-0 my-font-IYM my-f-10 co-sa-1 text-end">درصورتی که قصد تغییر نوع سرویس خود را دارید از این بخش میتواند اغدام کنید</p>
+                <p class="m-0 p-0 my-font-IYM my-f-10 co-sa-1 text-end">درصورتی که قصد تغییر نوع سرویس خود را دارید از این بخش میتواند اقدام کنید</p>
 
 
             </div>
             <div class="new-cost-public-page-4 bo-sa-1 shadow page-open bg-white rounded-2 p-2 z-3">
-                <p class="my-font-IYM my-f-13 mb-0 pb-0 text-center co-sa-1 mb-2">اضافه کردن کاربرن با اکسل</p>
+                <p class="my-font-IYM my-f-13 mb-0 pb-0 text-center co-sa-1 mb-2">افزودن ساکنین با اکسل </p>
                 <hr>
                 <div dir="rtl">
                     @csrf
@@ -749,13 +781,23 @@
                         </div>
                     </div>
                     <div dir="rtl" class="col-12 shadow d-flex justify-content-between align-items-center  bg-sa-4 p-2 my-2 rounded-2">
-                        @if(myWorld()->plane_id != 1)
-                            <span class="my-f-12 co-sa-1 my-font-IYM mx-1">میزان پرداختی</span>
-                        @endif
+
                         <span class="my-f-12 co-sa-1 my-font-IYM mx-1"> شماره های تایید شده :‌@{{output_excel_accept.length}}</span>
 
                         @if(myWorld()->plane_id != 1)
-                            <span class="my-f-14 co-sa-1 my-font-IYB mx-1">@{{number_price(new_price_excel)}} <x-to /> </span>
+
+                            <span v-if="off_excel > 0" class="my-f-14 co-sa-1 my-font-IYB mx-1"><del>@{{number_price(new_price_excel)}} <x-to/></del>  :مبلغ کل </span>
+                            <span v-else class="my-f-14 co-sa-1 my-font-IYB mx-1">مبلغ کل: @{{number_price(new_price_excel)}} <x-to/> </span>
+                        @endif
+
+                    </div>
+                    <div v-if="off_excel > 0" dir="rtl" class="col-12 shadow d-flex justify-content-between align-items-center  bg-sa-4 p-2 my-2 rounded-2">
+                        @if(myWorld()->plane_id != 1)
+                            <span class="my-f-12 co-sa-1 my-font-IYM mx-1">تخفیف پله‌ای: @{{off_excel}}% <i class="bi bi-question-circle-fill my-pointer" @click="open_off_page"></i></span>
+                        @endif
+
+                        @if(myWorld()->plane_id != 1)
+                            <span class="my-f-14 co-sa-1 my-font-IYB mx-1"> @{{number_price(next_price_off_new_price_excel)}} <x-to/> :مبلغ پرداخت</span>
                         @endif
 
                     </div>
@@ -763,7 +805,7 @@
 
                         <form class="d-inline-block" action="{{route('panel.admin.pay.excel')}}">
                             <input type="hidden" :value="output_excel_accept" name="users">
-                            <button type="submit" class="btn-sa-vl my-2 btn-lg mx-2">  ایجاد <i class="bi bi-plus-lg my-f-13-i" style="position: relative;top:2px"></i> </button>
+                            <button type="submit" class="btn-sa-vl my-2 btn-lg mx-2">  پرداخت <i class="bi bi-cash my-f-13-i" style="position: relative;top:2px"></i> </button>
                         </form>
                         <button type="button" class="btn-sa-vvl my-2 btn-lg mx-2" @click="cls_pages">  بستن <i class="bi bi-x-lg my-f-13-i" style="position: relative;top:2px"></i> </button>
                     </div>
@@ -858,7 +900,7 @@
                 <p class="my-font-IYM my-f-13 mb-0 pb-0 text-center co-sa-1 mb-2">فاکتور تغییر پنل روز های باقی مانده</p>
                 <hr>
                 <div class=" p-3 rounded-1 bg-sa-4 d-flex justify-content-between align-items-center my-3" dir="rtl">
-                    <span class="mx-1 my-font-IYL my-f-11 co-sa-1">مقدار پرداختی هر کاربر در پلن شما</span>
+                    <span class="mx-1 my-font-IYL my-f-11 co-sa-1">مقدار پرداختی هر کاربر در پلن </span>
                     <span class="mx-1 my-font-IYM my-f-12 co-sa-1">@{{number_price(data_factor.plane_price)}} <x-to></x-to> </span>
                 </div>
                 <div class=" p-3 rounded-1 bg-sa-4 d-flex justify-content-between align-items-center my-3" dir="rtl">
@@ -870,14 +912,22 @@
                     <span class="mx-1 my-font-IYM my-f-12 co-sa-1">@{{data_factor.days}}</span>
                 </div>
                 <div class=" p-3 rounded-1 bg-sa-4 d-flex justify-content-between align-items-center my-3" dir="rtl">
+                    <span class="mx-1 my-font-IYL my-f-11 co-sa-1">تخفیف پله‌ای <i class="bi bi-question-circle-fill my-pointer" @click="open_off_page"></i> </span>
+                    <span class="mx-1 my-font-IYM my-f-12 co-sa-1">@{{data_factor.off}}%</span>
+                </div>
+                <div v-if="data_factor.off > 0" class=" p-3 rounded-1 bg-sa-4 d-flex justify-content-between align-items-center my-3" dir="rtl">
                     <span class="mx-1 my-font-IYL my-f-12 co-sa-1">مبلغ نهایی پرداختی</span>
-                    <span class="mx-1 my-font-IYM my-f-13 co-sa-1">@{{number_price(parseInt(data_factor.total_price))}} <x-to></x-to> </span>
+                    <span class="mx-1 my-font-IYM my-f-13 co-sa-1"><del class="mx-1">@{{number_price(parseInt(data_factor.total_price))}} <x-to></x-to></del> @{{number_price(parseInt(data_factor.next_off_total_price))}} <x-to></x-to></span>
+                </div>
+                <div v-else class=" p-3 rounded-1 bg-sa-4 d-flex justify-content-between align-items-center my-3" dir="rtl">
+                    <span class="mx-1 my-font-IYL my-f-12 co-sa-1">مبلغ نهایی پرداختی</span>
+                    <span class="mx-1 my-font-IYM my-f-13 co-sa-1">@{{number_price(parseInt(data_factor.total_price))}} <x-to></x-to></span>
                 </div>
                 <div class="mx-1 my-font-IYL my-f-12 co-sa-1 text-end">برنامه طبق روز های باقی مانده و با توجه پنلن مورد نظر و تعداد کاربران حاضر مقدار نهایی را محاسبه میکند</div>
 
                 <div class="d-felx">
 
-                    <a href="{{route('panel.admin.edit.plane.pay')}}" type="button" class="btn-sa-vl my-2 btn-lg mx-2">  تایید <i class="bi bi-check-lg my-f-13-i" style="position: relative;top:2px"></i> </a>
+                    <a href="{{route('panel.admin.edit.plane.pay')}}" type="button" class="btn-sa-vl my-2 btn-lg mx-2">  پرداخت <i class="bi bi-cash my-f-13-i" style="position: relative;top:2px"></i> </a>
                     <button type="button" class="btn-sa-vvl my-2 btn-lg mx-2" @click="cls_pages">  بستن <i class="bi bi-x-lg my-f-13-i" style="position: relative;top:2px"></i> </button>
                 </div>
             </div>

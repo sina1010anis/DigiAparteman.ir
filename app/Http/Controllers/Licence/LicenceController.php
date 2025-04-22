@@ -323,7 +323,7 @@ class LicenceController extends Controller
 
         try{
 
-            return Pay::payRevival('/licence/verify/revival', PriceDayPlane::newRevival());
+            return Pay::payRevival('/licence/verify/revival', PriceDayPlane::newRevivalForOff());
 
 
         }catch(Exception $e){
