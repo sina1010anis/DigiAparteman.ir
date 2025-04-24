@@ -408,7 +408,11 @@ const app = createApp({
                 this.$refs.mainVideo.load();
             });
         },
+        open_faq(id)
+        {
+            $('#item_faq_'+id).stop().slideToggle()
 
+        },
         cls_pages_vi()
         {
             this.scr_vi = '/index/2.mp4';
@@ -487,12 +491,11 @@ const app = createApp({
 
                 $('.page-ok-edit').fadeIn();
 
-
                 setTimeout(()=>{
                     return location.reload();
 
 
-                }, 2000)
+                }, 1000)
 
             }).catch(() => {
                 $('.page-open').fadeOut();
@@ -667,7 +670,7 @@ const app = createApp({
 
                 axios.post('/admin/'+token+'/article/script/'+id).then((res) => {
 
-                    const htmlContent = res.data || '<p>محتوا دریافت نشد</p>';
+                    const htmlContent = res.data.script || '<p>محتوا دریافت نشد</p>';
 
                     // اگر ادیتور ساخته نشده بود، بسازش
                     if (!window.editorInstance) {
@@ -689,6 +692,39 @@ const app = createApp({
 
         },
 
+        open_meta_art(id, token)
+        {
+            $('.box-hiden').fadeIn();
+
+
+            $('.page-load-pro').fadeIn();
+
+            this.cost_id = id;
+            this.mode_art = 'meta';
+
+            axios.post('/admin/'+token+'/article/meta/'+id).then((res) => {
+
+                const htmlContent = res.data || '<p>محتوا دریافت نشد</p>';
+
+                // اگر ادیتور ساخته نشده بود، بسازش
+                if (!window.editorInstance) {
+                    window.loadMonacoEditor(htmlContent);
+                } else {
+                    // اگر از قبل ساخته شده، فقط مقدار رو آپدیت کن
+                    window.updateMonacoContent(htmlContent);
+                }
+
+                $('.page-load-pro').fadeOut();
+                $('.new-cost-public-page-1').fadeIn();
+
+            }).catch(() => {
+                $('.page-open').fadeOut();
+                $('.page-load-pro').fadeOut();
+                $('.page-error').fadeIn();
+            })
+
+
+        },
         open_page_versions()
         {
 
@@ -1562,7 +1598,7 @@ const app = createApp({
 
                 axios.post('/admin/'+token+'/article/script/'+id).then((res) => {
 
-                    const htmlContent = res.data || '<p>محتوا دریافت نشد</p>';
+                    const htmlContent = res.data.script || '<p>محتوا دریافت نشد</p>';
 
                     // اگر ادیتور ساخته نشده بود، بسازش
                     if (!window.editorInstance) {

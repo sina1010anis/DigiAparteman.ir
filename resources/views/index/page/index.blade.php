@@ -283,11 +283,11 @@
         <br>
         <span style="font-size: 20px"  class="co-sa-1">ما پلن‌های متنوعی را برای نیازهای مختلف ساختمان‌ها ارائه می‌دهیم. از پلن پایه برای ساختمان‌های کوچک تا پلن پیشرفته برای مجتمع‌های بزرگ با امکانات کامل. با انتخاب پلن مناسب، از مدیریت حرفه‌ای ساختمان خود لذت ببرید.</span>
     </h2>
-    <div class="p-2">
-        <div class="bg-sa-3 rounded-2 p-5 row m-0 ">
+    <div data-aos="fade-right" class="p-2">
+        <div class=" rounded-2 p-5 row m-0 ">
             <p class="text-center my-f-18 co-sa-1 my-font-IYB" dir="rtl">تخفیف پله‌ای به ازای هر ساکن...</p>
 
-            <span class=" col-6 col-md-3">
+            <span class=" col-6 col-md-3 ">
                 <div class=" p-2 d-flex flex-column align-items-center justify-content-center m-2 rounded-2 bg-sa-4 shadow bo-sa-1">
 
                     <span class="my-1 my-f-11 my-font-IYM co-sa-1">بین 10 تا 20 واحد</span>
@@ -340,9 +340,19 @@
                         @endforeach
                     </div>
                     <div class="text-center d-flex flex-column p-2 rounded-2 bg-sa-6 mt-4">
-                        <span class="my-font-IYM my-f-12 co-sa-1">هزینه هر کاربر در ماه</span>
                         @if ($plane->price != 0)
-                            <span class="my-font-IYL my-f-14 my-2 co-sa-1">{{number_price($plane->price)}} <x-to></x-to> </span>
+                            <div class="d-flex justify-content-between align-items-center flex-wrap">
+
+                                <span class="my-font-IYB my-f-14 my-2 co-sa-1">{{number_price($plane->price / 30)}} <x-to></x-to> </span>
+                                <span class="my-font-IYL my-f-10 my-2 co-sa-1">هزینه هر کاربر در روز</span>
+
+                            </div>
+                            <div class="d-flex justify-content-start align-items-center flex-wrap">
+
+                                <span class="my-font-IYM my-f-12 me-2 my-2 co-sa-1">{{number_price($plane->price)}} <x-to></x-to> </span>
+                                <span class="my-font-IYL my-f-10 me-2 my-2 co-sa-1">در ماه</span>
+
+                            </div>
                         @else
                             <span class="my-font-IYL my-f-14 my-2 co-sa-1">رایگان </span>
                         @endif
@@ -370,9 +380,27 @@
                         @endforeach
                     </div>
                     <div class="text-center d-flex flex-column p-2 rounded-2 bg-sa-6 mt-4">
-                        <span class="my-font-IYM my-f-12 co-sa-1">هزینه هر کاربر در ماه</span>
                         @if ($plane->price != 0)
-                            <span class="my-font-IYL my-f-14 my-2 co-sa-1">{{number_price($plane->price)}} <x-to></x-to> </span>
+                            <div class="d-flex justify-content-between align-items-center flex-wrap">
+
+                                <span class="my-font-IYB my-f-14 my-2 co-sa-1">{{number_price($plane->price / 30)}} <x-to></x-to> </span>
+                                <span class="my-font-IYL my-f-10 my-2 co-sa-1">هزینه هر کاربر در روز</span>
+
+                            </div>
+                            <div class="d-flex justify-content-start align-items-center flex-wrap">
+
+                                <span class="my-font-IYM my-f-12 me-2 my-2 co-sa-1">{{number_price($plane->price)}} <x-to></x-to> </span>
+                                <span class="my-font-IYL my-f-10 me-2 my-2 co-sa-1">در ماه</span>
+
+                            </div>
+                            @if ($plane->id == 4)
+
+                                <div>
+                                    <p class="my-font-IYL text-js text-ju my-f-10 me-2 my-2 co-sa-1 text-end"  dir="rtl">
+                                        <i class="bi bi-exclamation-circle my-f-15 ms-1"></i> اختلاف قیمتی که این پلن نسبت به پلن کاملا دارد به دلیل استفاده از اطلاع‌رسانی از نوع پیامک است و یک بار بابت این پلن هزینه خواهد شد و به طور نامحدود می توان از پیامک استفاده کرد و بر خلاف دیگر نرم افزار های هزینه شارژ پنل پیامک از شما دریافت نخواهد شد.
+                                    </p>
+                                </div>
+                            @endif
                         @else
                             <span class="my-font-IYL my-f-14 my-2 co-sa-1">رایگان </span>
                         @endif
@@ -385,7 +413,43 @@
 
 </div> {{-- Featrue Plane --}}
 
-<div class="row m-0 p-0 my-5 p-3 rounded-3 overflow-x-hidden" data-aos="fade-down">
+<div class="row m-0 p-0 my-5 overflow-x-hidden overflow-y-hidden" id="plane_software">
+
+    <h2 data-aos="fade-left" class=" co-sa-5 my-font-IC text-center" style="font-size: 30px" dir="rtl">سوالات متداول
+        <br>
+        <span style="font-size: 20px"  class="co-sa-1">بیشتر سوالات مطرح شده در نرم افزار مدریت ساختمان دیجیتال آپارتمان</span>
+    </h2>
+
+
+    <div  data-aos="fade-right" class="p-2 d-flex justify-content-center align-items-center flex-column">
+
+        @foreach (FAQ6() as $faq)
+
+            <div class="box-faq shadow p-4 bg-sa-3 rounded-2 my-2">
+                <div @click="open_faq('{{$faq->id}}')" class="d-flex justify-content-between align-items-center my-pointer">
+                    <i class="bi bi-arrow-down-up mx-1 co-sa-1 my-f-13"></i>
+                    <p class="my-f-11 co-sa-1 n-s mx-1 my-font-IYM text-end" dir="rtl">{{$faq->title}}</p>
+                </div>
+                <div class="item-faq" id="item_faq_{{$faq->id}}" style="display: none">
+                    <p class="my-f-12 my-3 n-s co-sa-1 mx-1 my-font-IYL text-end text-js text-ju" dir="rtl">
+                        {{$faq->body}}
+                    </p>
+                </div>
+            </div>
+        @endforeach
+
+        <div class="d-felx justify-content-center align-items-center mt-3">
+
+            <a href="#" class="btn-sa-vl text-decoration-none my-f-17 my-font-IYB-i" dir="rtl">سوالات بیشتر را برسی کنید.</a>
+
+        </div>
+
+    </div>
+
+
+</div> {{-- FAQ --}}
+
+<div class="row m-0 p-0 my-5 mt-2 p-3 rounded-3 overflow-x-hidden" data-aos="fade-down">
 
     <div style="background-color: rgba(208, 208, 208, 0.5);z-index: 3;" class="rounded-4 shadow row m-0 p-3 position-relative overflow-hidden">
 
@@ -419,14 +483,18 @@
                   </video>
             </div>
 
-            <button type="button" class="btn-sa-vvl my-3 btn-lg mx-2" @click="cls_pages_vi"> بستن <i class="bi bi-x-lg my-f-13-i" style="position: relative;top:2px"></i> </button>
+            <button type="button" class="btn-sa-vvl my-3 btn-lg m-2" @click="cls_pages_vi"> بستن <i class="bi bi-x-lg my-f-13-i" style="position: relative;top:2px"></i> </button>
             <button v-if="scr_vi == '/index/2.mp4'" type="button" class="btn-sa-vl my-3 btn-lg mx-2" @click="edit_status_vi('1')">
                 <span class="mx-2">پنل در یک نگاه</span>
                 <i class="bi bi-collection-play my-f-13-i" style="position: relative;top:2px"></i>
             </button>
-            <button type="button" v-else-if="scr_vi == '/index/1.mp4'" class="btn-sa-vl my-3 btn-lg mx-2" @click="edit_status_vi('2')">
+            <button type="button" v-else class="btn-sa-vl my-3 btn-lg m-2" @click="edit_status_vi('2')">
                 <span class="mx-2">معرفی دیجیتال آپارتمان</span>
                 <i class="bi bi-collection-play my-f-13-i" style="position: relative;top:2px"></i>
+            </button>
+            <button type="button" class="btn-sa-l my-3 btn-lg m-2" @click="edit_status_vi('3')">
+                <span class="mx-2">ثبت اولین ساختمان</span>
+                <i class="bi bi-plus my-f-13-i" style="position: relative;top:2px"></i>
             </button>
         </div>
 
@@ -460,5 +528,7 @@
     })();
 
 </script>
+
+
 
 @endsection

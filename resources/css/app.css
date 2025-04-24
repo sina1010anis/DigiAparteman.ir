@@ -31,7 +31,29 @@ a.btn-hover-shine {
 
 
 }
+.box-faq{
 
+    width: 100%;
+    max-width: 1200px;
+
+}
+@keyframes pulse {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.07); /* کمی بزرگ */
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  .animated-scale {
+    animation: pulse 1.5s ease-in-out forwards;
+    will-change: transform;
+    transition: transform 0.3s ease-in-out;
+  }
 .table-no-wrap {
     overflow-x: auto;
     display: block;

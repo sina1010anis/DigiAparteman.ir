@@ -2,7 +2,7 @@
 
 @section('index')
 
-<a style="position: absolute;top:10px;right: 10px" href="{{route('index')}}">
+<a style="position: absolute;top:10px;right: 10px" href="{{route('index.index')}}">
     <img src="/lct.png" alt="Logo Digital Apartman" style="width: 80px">
 </a>
 

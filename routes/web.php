@@ -48,6 +48,8 @@ Route::prefix('/')->as('index')->controller(IndexController::class)->group(funct
 
     Route::get('', 'index')->name('.index');
 
+    Route::get('/FAQs', 'FAQS')->name('.faqs');
+
     Route::post('/upload-temp', 'upload');
 
     Route::get('/item/{id}', 'showItem')->name('.show.item');
@@ -759,6 +761,8 @@ Route::prefix('admin/{token}')->as('admin.')->controller(AdminAdminController::c
         Route::get('/user', 'userPanel')->name('user');
 
         Route::post('/article/script/{id}', 'getArticleScript')->name('get.script');
+
+        Route::post('/article/meta/{id}', 'getArticleMeta')->name('get.meta');
 
         Route::get('/help/private', 'helpPanelPrivate')->name('help_private');
 

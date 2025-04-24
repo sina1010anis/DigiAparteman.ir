@@ -51,8 +51,9 @@
                     <td class="my-font-IYL my-f-10 co-sa-1 multi-line"><img src="/storage/{{$data->image}}" alt="{{$data->slug}}" style="width: 150px" loading="lazy"></td>
                     <td class="my-font-IYL my-f-10 co-sa-1">{{dateFaNormal($data->created_at)}}</td>
                     <td class="my-font-IYL my-f-10 co-sa-1">
+                        <button class="btn-sa-vl mx-2" @click="open_meta_art('{{$data->id}}', '{{myAdmin()->token}}')"> <i class="bi bi-code-slash"></i> Meta Tag </button>
                         <button class="btn-sa-l mx-2" @click="open_script_art('{{$data->id}}', '{{myAdmin()->token}}')"> <i class="bi bi-code-slash"></i> Script </button>
-                        <button class="btn-sa-vl mx-2" @click="open_body_art('{{$data->id}}', '{{myAdmin()->token}}')"> <i class="bi bi-search"></i> محتوا </button>
+                        <button class="btn-sa-vl mx-2" @click="open_body_art('{{$data->id}}', '{{myAdmin()->token}}')"> <i class="bi bi-search"></i> Body </button>
                         <button class="btn-sa-vvl mx-2" @click="open_edit_art('{{$data->title}}', '{{$data->category}}', '{{$data->id}}')"> <i class="bi bi-pen"></i> ویرایش </button>
                         <button class="btn-sa-h mx-2" @click="open_delete_art('{{$data->id}}')"> <i class="bi bi-trash3"></i> حذف </button>
                     </td>
@@ -79,8 +80,7 @@
 
     <div class="new-cost-public-page-1 page-open bg-white rounded-2 p-2">
 
-
-        <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">محتوا مقاله مورد نظر</p>
+        <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1" dir="rtl">محتوا مقاله مورد نظر (@{{mode_art}}) </p>
         <hr>
 
         <div style="max-height: 400px;width: 100%;height: 400px" id="editor_set" class="overflow-y-scroll p-3">

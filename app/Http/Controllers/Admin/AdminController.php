@@ -38,6 +38,8 @@ use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Str;
 
+use function Ramsey\Uuid\v1;
+
 class AdminController extends Controller
 {
 
@@ -92,7 +94,28 @@ class AdminController extends Controller
 
             if (HasCost::check($id, Articel::class)) {
 
-            return (Articel::find($id))->script;
+            return (Articel::find($id));
+
+            }
+
+            throw new Exception('Error');
+
+        }catch(Exception $e){
+
+            return $this->redirectBackError();
+
+        }
+
+    }
+
+    public function getArticleMeta($token, $id)
+    {
+
+        try{
+
+            if (HasCost::check($id, Articel::class)) {
+
+            return (Articel::find($id))->meta;
 
             }
 
@@ -217,18 +240,18 @@ class AdminController extends Controller
 
                 $art = Articel::find($id);
 
-                if ($request->data == 'body') {
+                switch ($request->data) {
 
-                    $art->update(['body' => $request->body]);
-
-                }else {
-
-                    $art->update(['script' => $request->body]);
-
+                    case 'body':
+                        return $art->update(['body' => $request->body]);
+                    break;
+                    case 'script':
+                        return $art->update(['script' => $request->body]);
+                    break;
+                    case 'meta':
+                        return $art->update(['meta' => $request->body]);
+                    break;
                 }
-
-
-                return true;
 
             }
 

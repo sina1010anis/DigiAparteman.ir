@@ -6,6 +6,7 @@ use App\Models\BillType;
 use App\Models\Category;
 use App\Models\CategoryArticel;
 use App\Models\DocumentZarinpal;
+use App\Models\FAQ;
 use App\Models\IndexFeatrue;
 use App\Models\IndexFooter;
 use App\Models\IndexFooterLicence;
@@ -131,6 +132,12 @@ function indexFeatrueS2 () {
 function indexFreeS1 () {
 
     return IndexFree::find(1);
+
+}
+function FAQ6()
+{
+
+    return FAQ::oldest('id')->get()->take(6);
 
 }
 function off() {

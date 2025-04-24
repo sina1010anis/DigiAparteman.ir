@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Articel extends Model
 {
-    protected $fillable = ['title', 'body', 'script', 'category_articel_id', 'slug', 'image', 'status'];
+    protected $fillable = ['title', 'body', 'script', 'meta', 'category_articel_id', 'slug', 'image', 'status'];
 
     public function category()
     {

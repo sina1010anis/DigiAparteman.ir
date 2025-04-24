@@ -3,21 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="keywords" content="نرم‌افزار مدیریت ساختمان, مدیریت مجتمع مسکونی, دیجیتال آپارتمان, سیستم پرداخت آنلاین, مدیریت هزینه‌های ساختمان, نرم‌افزار شارژ ساختمان, گزارش‌گیری هزینه‌ها, اطلاع‌رسانی ساختمان">
-    <meta name="description" content="دیجیتال آپارتمان نرم‌افزار جامع مدیریت ساختمان برای شارژ، پرداخت آنلاین، اطلاع‌رسانی، رأی‌گیری، گزارش‌گیری و مدیریت خدمات مشاعات است.">
-    <meta name="author" content="دیجیتال آپارتمان">
-    <meta name="language" content="fa">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="دیجیتال آپارتمان - بهترین نرم‌افزار مدیریت ساختمان و مجتمع">
-    <meta property="og:description" content="با نرم‌افزار دیجیتال آپارتمان، مدیریت ساختمان‌ها را آسان و شفاف کنید. قابلیت‌هایی چون پرداخت آنلاین، گزارش هزینه‌ها و اطلاع‌رسانی به ساکنین را تجربه کنید.">
+    <meta name="language" content="fa">
+    <meta name="author" content="دیجیتال آپارتمان">
+    <meta name="keywords" content="نرم‌افزار مدیریت ساختمان, مدیریت مجتمع مسکونی, نرم‌افزار شارژ ساختمان, پرداخت آنلاین ساختمان, اطلاع‌رسانی ساختمان, دیجیتال آپارتمان, نرم‌افزار مدیریت مجتمع تجاری, رأی‌گیری ساختمان, خدمات مشاعات">
+
+    <meta name="description" content="دیجیتال آپارتمان، نرم‌افزار هوشمند و جامع مدیریت ساختمان برای مجتمع‌های مسکونی و تجاری است. امکاناتی نظیر پرداخت آنلاین شارژ، اطلاع‌رسانی سریع، رأی‌گیری، گزارش‌گیری مالی و مدیریت مشاعات را با یک کلیک در اختیار شما قرار می‌دهد.">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:title" content="دیجیتال آپارتمان | نرم‌افزار هوشمند مدیریت مجتمع مسکونی و تجاری">
+    <meta property="og:description" content="با دیجیتال آپارتمان، مدیریت ساختمان را سریع، شفاف و آنلاین تجربه کنید. مناسب مدیران مجتمع‌های بزرگ برای کنترل شارژ، اطلاع‌رسانی و مشاعات.">
     <meta property="og:image" content="https://digiaparteman.ir/lct.png">
     <meta property="og:url" content="https://www.digiaparteman.ir">
-    <meta name="twitter:title" content="نرم‌افزار دیجیتال آپارتمان - مدیریت ساختمان آسان و کارآمد">
-    <meta name="twitter:description" content="دیجیتال آپارتمان بهترین انتخاب برای مدیریت ساختمان‌ها، با امکاناتی مثل ثبت هزینه‌ها، پرداخت آنلاین و گزارش‌های دقیق.">
-    <meta name="twitter:image" content="https://digiaparteman.ir/lct.png">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>دیجیتال آپارتمان | نرم‌افزار جامع مدیریت مجتمع مسکونی و تجاری با امکانات پیشرفته</title>
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="نرم‌افزار دیجیتال آپارتمان | مدیریت ساختمان هوشمند و کارآمد">
+    <meta name="twitter:description" content="مدیریت ساختمان، شارژ، اطلاع‌رسانی و رأی‌گیری آنلاین در یک پلتفرم. مناسب مجتمع‌های مسکونی، اداری و تجاری.">
+    <meta name="twitter:image" content="https://digiaparteman.ir/lct.png">
+
+    <title>دیجیتال آپارتمان | نرم‌افزار جامع مدیریت مجتمع با شارژ آنلاین، اطلاع‌رسانی و خدمات مشاعات</title>
+
         <link rel="shortcut icon" href="/lc.png" type="image/x-icon">
     @if (env('G_A'))
     <!-- Google tag (gtag.js) -->

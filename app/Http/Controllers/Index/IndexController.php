@@ -7,6 +7,7 @@ use App\Http\Requests\IdRequest;
 use App\Http\Requests\ImageRequest;
 use App\Models\Articel;
 use App\Models\CategoryArticel;
+use App\Models\FAQ;
 use App\Models\HelpBody;
 use App\Models\HelpMenu;
 use App\Models\HelpSubMenu;
@@ -25,6 +26,15 @@ class IndexController extends Controller
 {
 
     use RedirectRequest;
+
+    public function FAQS()
+    {
+
+        $FAQs = FAQ::oldest('id')->get();
+
+        return view('index.page.faq', ['faqs' => $FAQs]);
+
+    }
 
     public function showItem(IndexItem $id)
     {
