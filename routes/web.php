@@ -804,7 +804,7 @@ Route::prefix('admin/{token}')->as('admin.')->controller(AdminAdminController::c
 
     });
 
-});
+}); // روت هایونل اندمین اصلی
 
 Route::prefix('support')->as('support.')->controller(SupportController::class)->group(function (){
 
@@ -816,6 +816,6 @@ Route::prefix('support')->as('support.')->controller(SupportController::class)->
 
     Route::post('/new/chat/{id}', 'newChat')->name('new.chat');
 
-});
+}); // روت های پشتیبانی عمومی
 
 require __DIR__.'/auth.php';

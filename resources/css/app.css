@@ -37,6 +37,18 @@ a.btn-hover-shine {
     max-width: 1200px;
 
 }
+
+.card-art{
+
+    width: 250px;
+    min-width: 250px;
+    min-height: 350px;
+    max-width: 250px;
+    max-height: auto;
+    height: 450px;
+
+}
+
 @keyframes pulse {
     0% {
       transform: scale(1);
@@ -464,6 +476,18 @@ th, td {
     box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.2);
 }
 .my-hover{
+
+    position: relative;
+    bottom: 0;
+    transition: bottom 0.2s ease;
+
+}
+.my-hover-lg:hover{
+
+    bottom: 4px;
+    box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.2);
+}
+.my-hover-lg{
 
     position: relative;
     bottom: 0;
@@ -1498,7 +1522,7 @@ a{
 ::-webkit-scrollbar {
     width: 3px;
     height: 7px;
-    background-color: var(--c1);
+    background-color: none;
 
 }
 .box-item-menu-base::-webkit-scrollbar{

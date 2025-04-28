@@ -2,6 +2,7 @@
 
 use App\Models\AdminTempalteComment;
 use App\Models\Alert;
+use App\Models\Articel;
 use App\Models\BillType;
 use App\Models\Category;
 use App\Models\CategoryArticel;
@@ -138,6 +139,12 @@ function FAQ6()
 {
 
     return FAQ::oldest('id')->get()->take(6);
+
+}
+function ART4()
+{
+
+    return Articel::latest('id')->get()->take(5);
 
 }
 function off() {

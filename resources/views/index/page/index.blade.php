@@ -14,7 +14,7 @@
     <div dir="rtl" class="col-12 col-md-6 p-4 d-flex flex-column justify-content-center box-title-one-page">
 
         <h1 class="my-font-IYM  co-sa-1 mb-1 opacity-50 my-f-16">{{indexToper()->model_software}} - نرم‌افزار هوشمند مدیریت ساختمان</h1>
-        <h2 class="my-font-IC my-4 mt-0 co-sa-1 opacity-100 " style="font-size: 80px">دیجیتال <span class="co-sa-5">آپارتمان</span></h2>
+        <h2 class="my-font-IC my-4 mt-0 co-sa-1 opacity-100 " style="font-size: 80px">دیجیتال <span class="co-sa-5">آپارتمان</span> <span class="my-f-18 co-sa-1">مدیریت در فضای ابری</span> </h2>
         <h2 class="my-font-IYM text-js text-ju my-3 co-sa-1 my-f-14" >{{indexToper()->text_software}}</h2>
         <h3 class="my-font-IYM text-js text-ju my-3 co-sa-1 my-f-12" >ثبت هزینه، پرداخت آنلاین، اطلاع‌رسانی، گزارش‌گیری و ده‌ها ابزار حرفه‌ای در یک سیستم</h3>
         <div class="d-flex my-2 ">
@@ -272,7 +272,7 @@
     <h2 data-aos="fade-right" class=" co-sa-5 my-font-IC text-center" style="font-size: 30px" dir="rtl">مزیت های اصلی نرم افزار مدیریت ساختمان دیجیتال آپارتمان</h2>
 
     <div data-aos="fade-left" class="d-flex justify-content-center align-items-center">
-        <img src="/index/bnner_png.png" class="image_good" alt="Good Digital Apartman">
+        <img src="/index/bnner_png.png" class="image_good" alt="Good Digital Apartman" loading="lazy">
     </div>
 
 
@@ -413,7 +413,7 @@
 
 </div> {{-- Featrue Plane --}}
 
-<div class="row m-0 p-0 my-5 overflow-x-hidden overflow-y-hidden" id="plane_software">
+<div class="row m-0 p-0 my-5 overflow-x-hidden overflow-y-hidden">
 
     <h2 data-aos="fade-left" class=" co-sa-5 my-font-IC text-center" style="font-size: 30px" dir="rtl">سوالات متداول
         <br>
@@ -448,6 +448,39 @@
 
 
 </div> {{-- FAQ --}}
+
+<div class="row m-0 p-3 my-5 overflow-x-hidden overflow-y-hidden">
+
+    <h2 data-aos="fade-left" class=" co-sa-5 my-font-IC text-center" style="font-size: 30px" dir="rtl">آخرین مقالات</h2>
+
+
+    <div  data-aos="fade-right" class="p-4 d-flex overflow-y-hidden justify-content-center align-items-center overflow-x-scroll my-pointer">
+
+        @foreach (ART4() as $articel)
+
+            <a href="{{route('index.show.article', ['slug' => $articel->slug])}}" class="card-art m-3 rounded-2 p-2 shadow bg-sa-3 my-hover-lg text-decoration-none">
+                <div class="d-flex justify-content-center align-items-center my-2">
+                    <img src="/storage/{{$articel->image}}" loading="lazy" alt="{{$articel->title}}" style="width: 200px;height: 200px">
+                </div>
+                <div class="align-self-stretch">
+                    <h4 class="my-font-IYB my-f-13 co-sa-1 text-js text-ju" dir="rtl">{{$articel->title}}</h4>
+                </div>
+                <div class="align-self-stretch">
+                    <p class="my-font-IYL my-f-11 co-sa-2 text-js text-ju" dir="rtl">{!! Illuminate\Support\Str::words(strip_tags($articel->body), 30, '...') !!}</p>
+                </div>
+            </a>
+
+        @endforeach
+
+
+    </div>
+
+    <div class=" p-2 d-flex justify-content-center align-items-center">
+        <a href="/article?index=true" class="btn-sa-vl text-decoration-none my-f-17 my-font-IYB-i" dir="rtl">مقالات بیشتر...</a>
+    </div>
+
+
+</div> {{-- Arts --}}
 
 <div class="row m-0 p-0 my-5 mt-2 p-3 rounded-3 overflow-x-hidden" data-aos="fade-down">
 

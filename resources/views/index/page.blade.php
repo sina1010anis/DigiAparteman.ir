@@ -21,21 +21,19 @@
     <meta name="twitter:title" content="نرم‌افزار دیجیتال آپارتمان | مدیریت ساختمان هوشمند و کارآمد">
     <meta name="twitter:description" content="مدیریت ساختمان، شارژ، اطلاع‌رسانی و رأی‌گیری آنلاین در یک پلتفرم. مناسب مجتمع‌های مسکونی، اداری و تجاری.">
     <meta name="twitter:image" content="https://digiaparteman.ir/lct.png">
-
     <title>دیجیتال آپارتمان | نرم‌افزار جامع مدیریت مجتمع با شارژ آنلاین، اطلاع‌رسانی و خدمات مشاعات</title>
-
-        <link rel="shortcut icon" href="/lc.png" type="image/x-icon">
+    <link rel="shortcut icon" href="/lc.png" type="image/x-icon">
     @if (env('G_A'))
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GKMNYNWHD9"></script>
-    <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-GKMNYNWHD9"></script>
+        <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
 
-    gtag('config', 'G-GKMNYNWHD9');
-    </script>
-@endif
+        gtag('config', 'G-GKMNYNWHD9');
+        </script>
+    @endif
     <style>
 
 
