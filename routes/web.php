@@ -34,15 +34,8 @@ use App\Http\Controllers\Panel\WarningController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RuleController;
 use App\Http\Controllers\User\AuthController;
-use App\Http\Middleware\AdminCheck;
-use App\Jobs\TestJob;
-use Illuminate\Http\Request;
-use Illuminate\Routing\Middleware\ThrottleRequests;
-use Illuminate\Support\Facades\Artisan;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
-use Ipe\Sdk\Facades\SmsIr;
+
 
 Route::prefix('/')->as('index')->controller(IndexController::class)->group(function (){
 
@@ -69,7 +62,6 @@ Route::prefix('/')->as('index')->controller(IndexController::class)->group(funct
     Route::post('/article/search/category', 'catogoryArticle')->name('.catogory.article');
 
 }); // روت های مخصوص صفحه اصلی
-
 
 Route::prefix('user')->controller(UserUserController::class)->as('user.')->middleware(['auth'])->group(function () {
 

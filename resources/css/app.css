@@ -235,6 +235,9 @@ th, td {
     height: 100%;
     border: none;
 }
+.owl-nav{
+    display: none!important;
+}
 :root{
     --c1:#0A3981;
     --c2:#1F509A;
@@ -1528,6 +1531,7 @@ a{
 .box-item-menu-base::-webkit-scrollbar{
     display: none;
 }
+
 .my-pointer{
     cursor: pointer;
 }

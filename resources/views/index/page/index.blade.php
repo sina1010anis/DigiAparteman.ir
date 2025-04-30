@@ -1,4 +1,4 @@
-@extends('index.page')
+@extends('index.page_index')
 
 @section('index')
 
@@ -71,8 +71,29 @@
 
 </div> {{-- Lister --}}
 
+<div data-aos="fade-left" class="row m-0 p-3 my-5 mb-2 overflow-x-hidden">
+    <h2 class=" co-sa-5 d-block my-font-IC text-center" style="font-size: 30px" dir="rtl">برخی از چالش های ساختمان ها و پیشنهاد دیجیتال آپارتمان برای رفع آنها</h2>
+
+    <div class="owl-carousel" id="owl-carousel">
+        @foreach (indexCh() as $ch)
+            <div class="box-test-slider bg-sa-3 rounded-3 p-3 shadow m-3  " style="min-height: 400px!important">
+
+                <div class="d-flex justify-content-center align-items-center">
+                    <h3 class="my-f-13 text-end mx-1 co-sa-1 my-font-IYB text-js text-ju" dir="rtl">{{$ch->title}}</h3>
+                    <img src="/index/{{$ch->image}}" alt="کارمزد اضافه" class="mx-1" style="width: 50px">
+                </div>
+                <div class="my-2 ">
+                    <p class="my-f-10 co-sa-1 my-font-IYM text-js text-ju" dir="rtl">{{$ch->desc}}</p>
+                </div>
+            </div>
+
+        @endforeach
+
+    </div>
+</div> {{-- Vs --}}
+
 <div class="row m-0 my-5 p-0 box-one-page-index-page overflow-x-hidden overflow-y-hidden">
-    <h2 data-aos="fade-right" class=" co-sa-5 my-font-IC text-center" style="font-size: 30px">چرا نرم افزار مدیریت ساختمان دیجیتال آپارتمان را باید انتخاب کنیم؟</h2>
+    <h2 data-aos="fade-right" class=" co-sa-5 my-font-IC text-center" style="font-size: 30px">برخی از ویژگی های نرم افزار مدیریت ساختمان دیجیتال آپارتمان</h2>
 
     @foreach (indexSelect() as $select)
 
@@ -118,7 +139,31 @@
     <button data-aos="fade-right" id="toggleFeaturesBtn"  @click="open_box_one_page" dir="rtl" class="btn-sa-2 my-f-13 p-3 my-font-IYB rounded-3">نمایش امکانات بیشتر دیجیتال آپارتمان...</button>
 </div> {{-- Btn End One Pgae --}}
 
-<div data-aos="fade-up" data-aos-duration="1000" class="row m-0 p-3 my-5 overflow-x-hidden">
+<div data-aos="fade-left" data-aos-duration="1000" class="row m-0 p-3 my-5 mb-2 overflow-x-hidden">
+    <h2 class=" co-sa-5 d-block my-font-IC text-center" style="font-size: 30px" dir="rtl">علت انتخاب نرم افزار مدیریت ساختمان دیجیتال آپارتمان نسبت به بقیه</h2>
+
+    <div class="owl-carousel position-relative" id="owl-carousel-2">
+        @foreach (indexVs() as $vs)
+            <div class="box-test-slider bg-sa-3 rounded-3 p-3 shadow m-3  " style="min-height: 350px!important">
+
+                <div class="d-flex justify-content-center align-items-center">
+                    <img src="/index/{{$vs->image}}" alt="کارمزد اضافه" style="width: 80px">
+                </div>
+
+                <div class="my-2 mt-5">
+                    <h3 class="my-f-13 text-center co-sa-1 my-font-IYB text-js text-ju" dir="rtl">{{$vs->title}}</h3>
+                </div>
+                <div class="my-2 ">
+                    <p class="my-f-10 co-sa-1 my-font-IYM text-js text-ju" dir="rtl">{{$vs->desc}}</p>
+                </div>
+            </div>
+
+        @endforeach
+
+    </div>
+</div> {{-- Vs --}}
+
+<div data-aos="fade-up" data-aos-duration="1000" class="row m-0 p-3 my-5 mt-1 overflow-x-hidden">
     <h2 class=" co-sa-5 d-block d-md-none my-font-IC text-center" style="font-size: 30px" dir="rtl">ویژگی های نرم افزار مدیریت ساختمان دیجیتال آپارتمان در یک نگاه.</h2>
 
     <div class="col-12 col-md-3 p-3 shadow bg-sa-4 rounded-3 d-flex flex-column " dir="rtl">
@@ -184,10 +229,10 @@
     </div>
 </div> {{-- All options--}}
 
-<div class="row m-0 p-0 my-5 overflow-x-hidden">
-    <h2 data-aos="fade-left" class=" co-sa-5 my-font-IC text-center" style="font-size: 30px"dir="rtl">امکانات رایگان نرم افزار مدیریت ساختمان دیجیتال آپارتمان</h2>
+<div data-aos="fade-left" class="row m-0 p-0 my-5 overflow-x-hidden">
+    <h2  class=" co-sa-5 my-font-IC text-center" style="font-size: 30px"dir="rtl">امکانات رایگان نرم افزار مدیریت ساختمان دیجیتال آپارتمان</h2>
 
-    <div data-aos="fade-right"  class="parent">
+    <div   class="parent">
         <div class="div1 p-2">
             <div class="p-2 w-100 h-100 row m-0 p-0 bg-sa-3 rounded-3">
                 <div class="col-12 col-md-8 p-4 d-flex justify-content-center align-items-center">
@@ -268,10 +313,10 @@
     </div>
 </div> {{-- Free Seaction Panel --}}
 
-<div  class="row m-0 p-0 my-5 overflow-x-hidden" >
-    <h2 data-aos="fade-right" class=" co-sa-5 my-font-IC text-center" style="font-size: 30px" dir="rtl">مزیت های اصلی نرم افزار مدیریت ساختمان دیجیتال آپارتمان</h2>
+<div data-aos="fade-left" class="row m-0 p-0 my-5 overflow-x-hidden" >
+    <h2 class=" co-sa-5 my-font-IC text-center" style="font-size: 30px" dir="rtl">مزیت های اصلی نرم افزار مدیریت ساختمان دیجیتال آپارتمان</h2>
 
-    <div data-aos="fade-left" class="d-flex justify-content-center align-items-center">
+    <div  class="d-flex justify-content-center align-items-center">
         <img src="/index/bnner_png.png" class="image_good" alt="Good Digital Apartman" loading="lazy">
     </div>
 
@@ -291,7 +336,7 @@
                 <div class=" p-2 d-flex flex-column align-items-center justify-content-center m-2 rounded-2 bg-sa-4 shadow bo-sa-1">
 
                     <span class="my-1 my-f-11 my-font-IYM co-sa-1">بین 10 تا 20 واحد</span>
-                    <span class="my-1 my-f-18 my-font-IYB co-sa-1">7% تخفیف</span>
+                    <span class="my-1 my-f-18 my-font-IYB co-sa-1">07% تخفیف</span>
                 </div>
             </span>
             <span class=" col-6 col-md-3">
@@ -322,7 +367,7 @@
         @if ($plane->status)
             <div data-aos="fade-left" class="col-12 col-md-3 p-3 " style="transform: scale(1.03)">
 
-                <div class="w-100 h-100 rounded-3 position-relative overflow-hidden shadow p-3 bo-sa-5-3 my-hover" style="background-color: rgba(208, 208, 208, 0.5);z-index: 3;">
+                <div class="w-100 h-100 rounded-3 position-relative overflow-hidden shadow p-3 bo-sa-5-3 my-hover-lg" style="background-color: rgba(208, 208, 208, 0.5);z-index: 3;">
                     <div class="cir-plane-price-top"></div>
                     <div class="cir-plane-price-bot"></div>
                     <div class="my-font-IYB my-f-16 co-sa-1 text-center my-3 d-felx justify-content-center p-2 rounded-1 bg-sa-6">پلن {{$plane->name}} (پیشنهادی) </div>
@@ -362,7 +407,7 @@
         @else
             <div data-aos="fade-right" class="col-12 col-md-3 p-3 ">
 
-                <div class="w-100 h-100 rounded-3 position-relative overflow-hidden shadow p-3 bo-sa-1 my-hover" style="background-color: rgba(208, 208, 208, 0.5);z-index: 3;">
+                <div class="w-100 h-100 rounded-3 position-relative overflow-hidden shadow p-3 bo-sa-1 my-hover-lg" style="background-color: rgba(208, 208, 208, 0.5);z-index: 3;">
                     <div class="cir-plane-price-top"></div>
                     <div class="cir-plane-price-bot"></div>
                     <div class="my-font-IYB my-f-16 co-sa-1 text-center my-3 d-felx justify-content-center p-2 rounded-1 bg-sa-6">پلن {{$plane->name}}</div>
@@ -413,15 +458,15 @@
 
 </div> {{-- Featrue Plane --}}
 
-<div class="row m-0 p-0 my-5 overflow-x-hidden overflow-y-hidden">
+<div data-aos="fade-left" class="row m-0 p-0 my-5 overflow-x-hidden overflow-y-hidden">
 
-    <h2 data-aos="fade-left" class=" co-sa-5 my-font-IC text-center" style="font-size: 30px" dir="rtl">سوالات متداول
+    <h2  class=" co-sa-5 my-font-IC text-center" style="font-size: 30px" dir="rtl">سوالات متداول
         <br>
         <span style="font-size: 20px"  class="co-sa-1">بیشتر سوالات مطرح شده در نرم افزار مدریت ساختمان دیجیتال آپارتمان</span>
     </h2>
 
 
-    <div  data-aos="fade-right" class="p-2 d-flex justify-content-center align-items-center flex-column">
+    <div class="p-2 d-flex justify-content-center align-items-center flex-column">
 
         @foreach (FAQ6() as $faq)
 
@@ -449,12 +494,12 @@
 
 </div> {{-- FAQ --}}
 
-<div class="row m-0 p-3 my-5 overflow-x-hidden overflow-y-hidden">
+<div data-aos="fade-right" class="row m-0 p-3 my-5 overflow-x-hidden overflow-y-hidden">
 
-    <h2 data-aos="fade-left" class=" co-sa-5 my-font-IC text-center" style="font-size: 30px" dir="rtl">آخرین مقالات</h2>
+    <h2 class=" co-sa-5 my-font-IC text-center" style="font-size: 30px" dir="rtl">آخرین مقالات</h2>
 
 
-    <div  data-aos="fade-right" class="p-4 d-flex overflow-y-hidden justify-content-center align-items-center overflow-x-scroll my-pointer">
+    <div  class="p-4 d-flex overflow-y-hidden justify-content-center align-items-center my-pointer" >
 
         @foreach (ART4() as $articel)
 
@@ -559,6 +604,54 @@
     }
     });
     })();
+
+</script>
+
+<script>
+
+    $(document).ready(function(){
+        $('#owl-carousel-2').owlCarousel({
+        loop:true,
+        center: true,
+
+        responsive:{
+            0:{
+                items:1,
+                nav:true
+            },
+            600:{
+                items:1,
+                nav:false
+            },
+            1000:{
+                items:3,
+                nav:true,
+                loop:false
+            },
+            1500:{
+                items:4,
+                nav:true,
+                loop:false
+            }
+        }
+    })
+    $('#owl-carousel').owlCarousel({
+        loop:true,
+        margin:10,
+        nav:true,
+        responsive:{
+            0:{
+                items:1
+            },
+            600:{
+                items:3
+            },
+            1000:{
+                items:5
+            }
+        }
+    })
+    });
 
 </script>
 

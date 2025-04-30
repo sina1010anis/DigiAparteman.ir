@@ -61,7 +61,7 @@ class IndexController extends Controller
         }
 
         $validator = Validator::make(['file' => $file], [
-            'file' => 'required|file|mimes:jpeg,jpg,png,gif|max:5120' // حجم برحسب کیلوبایت (5MB)
+            'file' => 'required|file|mimes:jpeg,jpg,png,gif|max:5120'
         ]);
 
         if ($validator->fails()) {
@@ -73,11 +73,8 @@ class IndexController extends Controller
 
         $filename = time() . '_' . Str::random(10) . Str::password(35, symbols:false) . '.' . $file->getClientOriginalExtension();
 
-        // ذخیره فایل در storage/app/temp
-
         $file->storeAs('temp', $filename);
 
-        // خروجی
         return response()->json([
             'success' => true,
             'fileName' => $filename,
@@ -111,7 +108,7 @@ class IndexController extends Controller
 
         }
 
-        $articels = Articel::latest('id')->where('status', 1)->paginate(10);
+        $articels = Articel::latest('id')->where('status', 1)->paginate(10)->appends(['index' => 'true']);
 
         return view('index.page.article', compact('articels'));
 

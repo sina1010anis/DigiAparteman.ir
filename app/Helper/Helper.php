@@ -8,6 +8,7 @@ use App\Models\Category;
 use App\Models\CategoryArticel;
 use App\Models\DocumentZarinpal;
 use App\Models\FAQ;
+use App\Models\IndexChallenge;
 use App\Models\IndexFeatrue;
 use App\Models\IndexFooter;
 use App\Models\IndexFooterLicence;
@@ -17,6 +18,7 @@ use App\Models\IndexMenu;
 use App\Models\IndexSelect;
 use App\Models\IndexToper;
 use App\Models\IndexUse;
+use App\Models\IndexVs;
 use App\Models\Plane;
 use App\Models\Role;
 use App\Models\RoleUser;
@@ -145,6 +147,18 @@ function ART4()
 {
 
     return Articel::latest('id')->get()->take(5);
+
+}
+function IndexVs()
+{
+
+    return IndexVs::oldest('id')->get();
+
+}
+function IndexCh()
+{
+
+    return IndexChallenge::oldest('id')->get();
 
 }
 function off() {
