@@ -189,7 +189,9 @@ const app = createApp({
         data_cost_user:[],
         output_excel_error:[],
         hello:'Hello World ....!',
+        msg_ai:'',
         total_price_cost_public: null,
+        status_ai: true,
         title_art: null,
         category_art: null,
         mode_art: 'body',
@@ -381,6 +383,138 @@ const app = createApp({
         SectionSearchSaveCost,
     },
     methods:{
+        open_chat_ai_help()
+        {
+
+            $('.box-hiden').fadeIn();
+            $('.new-cost-public-page-4').fadeIn();
+        },
+        send_new_chat_ai()
+        {
+            if (this.msg_ai != '') {
+
+                this.status_ai = false;
+
+                $('.chat-msg-ai').append(`
+                    <div class="d-flex justify-content-end user-msg">
+                        <div class="msg-ai my-2 bg-sa-6 bo-sa-1 p-2 rounded-2 shadow-sm animate__animated animate__fadeIn">
+                            <p dir="rtl" class="my-f-10 co-sa-1 my-font-IYM text-js text-ju">${this.msg_ai}</p>
+                        </div>
+                    </div>
+                `);
+
+                axios.post('/ai/index', {body:this.msg_ai}).then((res) => {
+
+                    this.status_ai = true;
+                    this.msg_ai = '';
+
+                    if (res.data) {
+
+                        $('.chat-msg-ai').append(`
+                            <div class="d-flex justify-content-start si-msg">
+                                <div class="msg-ai my-2 bg-sa-4 bo-sa-1 p-2 rounded-2 shadow-sm animate__animated animate__fadeIn">
+                                    <p dir="rtl" class="my-f-10 co-sa-1 my-font-IYM text-js text-ju">${res.data}</p>
+                                </div>
+                            </div>
+                        `);
+                    } else {
+                        $('.chat-msg-ai').append(`
+                            <div class="d-flex justify-content-start si-msg">
+                                <div class="msg-ai my-2 bg-sa-4 bo-sa-1 p-2 rounded-2 shadow-sm animate__animated animate__fadeIn">
+                                    <p dir="rtl" class="my-f-10 co-sa-1 my-font-IYM text-js text-ju">در صورتی که سوالی دارد مجدد مطرح کنید</p>
+                                </div>
+                            </div>
+                        `);
+                    }
+
+                    return;
+
+
+                }).catch(() => {
+
+                    this.status_ai = true;
+                    this.msg_ai = '';
+                    $('.chat-msg-ai').append(`
+                        <div class="d-flex justify-content-start si-msg">
+                            <div class="msg-ai my-2 bg-sa-4 bo-sa-1 p-2 rounded-2 shadow-sm animate__animated animate__fadeIn">
+                                <p dir="rtl" class="my-f-10 co-sa-1 my-font-IYM text-js text-ju">خطای از سمت سرور رخ داده ابتدا مجدد صفحه را بارگذاری کند</p>
+                            </div>
+                        </div>
+                    `);
+                    return;
+                })
+
+            }
+        },
+        send_new_chat_ai_help()
+        {
+            if (this.msg_ai != '') {
+
+                this.status_ai = false;
+
+                $('.chat-msg-ai').append(`
+                    <div class="d-flex justify-content-end user-msg">
+                        <div class="msg-ai my-2 bg-sa-6 bo-sa-1 p-2 rounded-2 shadow-sm animate__animated animate__fadeIn">
+                            <p dir="rtl" class="my-f-10 co-sa-1 my-font-IYM text-js text-ju">${this.msg_ai}</p>
+                        </div>
+                    </div>
+                `);
+
+                axios.post('/panel/ai/help', {body:this.msg_ai}).then((res) => {
+
+                    this.status_ai = true;
+                    this.msg_ai = '';
+                    if (res.data) {
+
+                        $('.chat-msg-ai').append(`
+                            <div class="d-flex justify-content-start si-msg">
+                                <div class="msg-ai my-2 bg-sa-4 bo-sa-1 p-2 rounded-2 shadow-sm animate__animated animate__fadeIn">
+                                    <p dir="rtl" class="my-f-10 co-sa-1 my-font-IYM text-js text-ju">${res.data}</p>
+                                </div>
+                            </div>
+                        `);
+                    } else {
+                        $('.chat-msg-ai').append(`
+                            <div class="d-flex justify-content-start si-msg">
+                                <div class="msg-ai my-2 bg-sa-4 bo-sa-1 p-2 rounded-2 shadow-sm animate__animated animate__fadeIn">
+                                    <p dir="rtl" class="my-f-10 co-sa-1 my-font-IYM text-js text-ju">در صورتی که سوالی دارد مجدد مطرح کنید</p>
+                                </div>
+                            </div>
+                        `);
+                    }
+
+                    return;
+
+
+                }).catch(() => {
+
+                    this.status_ai = true;
+                    this.msg_ai = '';
+                    $('.chat-msg-ai').append(`
+                        <div class="d-flex justify-content-start si-msg">
+                            <div class="msg-ai my-2 bg-sa-4 bo-sa-1 p-2 rounded-2 shadow-sm animate__animated animate__fadeIn">
+                                <p dir="rtl" class="my-f-10 co-sa-1 my-font-IYM text-js text-ju">خطای از سمت سرور رخ داده ابتدا مجدد صفحه را بارگذاری کند</p>
+                            </div>
+                        </div>
+                    `);
+                    return;
+                })
+
+            }
+        },
+        open_chat_ai()
+        {
+            $('.page-chat-ai').stop().fadeIn()
+
+        },
+        cls_chat_ai()
+        {
+            $('.page-chat-ai').stop().fadeOut()
+        },
+        cls_msg_ai()
+        {
+            $('#new_msg_ai').stop().fadeOut()
+        },
         open_box_one_page()
         {
             var box = $('.box-one-page-index-page');

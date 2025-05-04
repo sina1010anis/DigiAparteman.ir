@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Index;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\BodyRequest;
 use App\Http\Requests\IdRequest;
 use App\Http\Requests\ImageRequest;
 use App\Models\Articel;
@@ -15,6 +16,7 @@ use App\Models\IndexAbout;
 use App\Models\IndexAboutEnd;
 use App\Models\IndexItem;
 use App\Models\IndexItemBody;
+use App\Repo\Core\AI\IndexAI;
 use App\Repo\Cost\HasCost;
 use App\Repo\Redirect\RedirectRequest;
 use Illuminate\Http\Request;
@@ -26,6 +28,18 @@ class IndexController extends Controller
 {
 
     use RedirectRequest;
+
+    public function AIIndex(BodyRequest $request)
+    {
+        return IndexAI::makeIndex($request->body);
+    }
+
+    public function testFunc()
+    {
+
+        print_r(IndexAI::makeIndex("چرا باید بین رقبا نرم افزاردی جتال آپارتنامن رو استفاده کنم؟"));
+
+    }
 
     public function FAQS()
     {

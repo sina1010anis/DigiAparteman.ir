@@ -37,9 +37,13 @@ use App\Http\Controllers\User\AuthController;
 use Illuminate\Support\Facades\Route;
 
 
+Route::get('/test', [IndexController::class, 'testFunc']);
+
 Route::prefix('/')->as('index')->controller(IndexController::class)->group(function (){
 
     Route::get('', 'index')->name('.index');
+
+    Route::post('/ai/index', 'AIIndex')->name('.ai.index');
 
     Route::get('/FAQs', 'FAQS')->name('.faqs');
 
@@ -91,6 +95,8 @@ Route::prefix('panel')->middleware(['auth', 'NewUser', 'NotNullUser', 'Licence',
 
     Route::get('/factors', [PanelController::class, 'viewFactors'])->name('factors.index');
 
+    Route::post('/ai/help', [PanelController::class, 'AIIndex'])->name('ai.help');
+
     Route::get('/sampel/excel/{name}', [PanelController::class, 'downlodaSampleFileExcel'])->name('sample.excel');
 
     Route::get('/pay/ok/{code}', [PanelController::class, 'payOk'])->name('pay.ok');
@@ -135,11 +141,11 @@ Route::prefix('panel')->middleware(['auth', 'NewUser', 'NotNullUser', 'Licence',
 
     Route::post('/view/alert',[PanelController::class, 'viewAlert'])->name('view.alert');
 
-    Route::post('/zun/delete/{id}', [PanelController::class, 'deleteZun'])->middleware(['AdminAdmin', 'PlaneTets'])->name('delete');
+    Route::post('/zun/delete/{id}', [PanelController::class, 'deleteZun'])->middleware(['AdminAdmin'])->name('delete');
 
-    Route::post('/zun/edit', [PanelController::class, 'editZun'])->middleware(['AdminAdmin', 'PlaneTets'])->name('zun.edit');
+    Route::post('/zun/edit', [PanelController::class, 'editZun'])->middleware(['AdminAdmin'])->name('zun.edit');
 
-    Route::post('/zun/new', [PanelController::class, 'newZun'])->middleware(['AdminAdmin', 'PlaneTets'])->name('zun.new');
+    Route::post('/zun/new', [PanelController::class, 'newZun'])->middleware(['AdminAdmin'])->name('zun.new');
 
 
     Route::prefix('debt')->as('debt.')->controller(DebtController::class)->group(function () {
@@ -162,7 +168,7 @@ Route::prefix('panel')->middleware(['auth', 'NewUser', 'NotNullUser', 'Licence',
 
     });
 
-    Route::prefix('document')->as('document.')->middleware(['PlaneTets'])->controller(DocumentController::class)->group(function () {
+    Route::prefix('document')->as('document.')->controller(DocumentController::class)->group(function () {
 
         Route::get('/','viewDocuments')->name('view.document');
 
@@ -379,9 +385,9 @@ Route::prefix('panel')->middleware(['auth', 'NewUser', 'NotNullUser', 'Licence',
 
         Route::get('/comment/delete/{id}', 'deleteComment')->name('delete.comment');
 
-        Route::post('/new/comment/', 'newComment')->middleware(['PlaneTets', 'PlaneBase'])->name('new.comment');
+        Route::post('/new/comment/', 'newComment')->middleware([ 'PlaneBase'])->name('new.comment');
 
-        Route::post('/new/comment/tempalate', 'newCommentTempalate')->middleware(['PlaneTets', 'PlaneBase'])->name('new.comment.tempalate');
+        Route::post('/new/comment/tempalate', 'newCommentTempalate')->middleware([ 'PlaneBase'])->name('new.comment.tempalate');
 
         Route::post('/edit/comment/{id}', 'editComment')->name('edit.comment');
 
@@ -444,7 +450,7 @@ Route::prefix('panel')->middleware(['auth', 'NewUser', 'NotNullUser', 'Licence',
 
     });
 
-    Route::prefix('vote')->as('vote.')->middleware(['PlaneTets', 'PlaneBase'])->controller(VoteController::class)->group(function (){
+    Route::prefix('vote')->as('vote.')->middleware([ 'PlaneBase'])->controller(VoteController::class)->group(function (){
 
             Route::get('/my', 'index')->name('index');
 
@@ -499,7 +505,7 @@ Route::prefix('panel')->middleware(['auth', 'NewUser', 'NotNullUser', 'Licence',
 
     });
 
-    Route::prefix('warning')->as('warning.')->middleware(['PlaneTets'])->controller(WarningController::class)->group(function () {
+    Route::prefix('warning')->as('warning.')->controller(WarningController::class)->group(function () {
 
         Route::get('/', 'index')->name('public');
 
@@ -515,7 +521,7 @@ Route::prefix('panel')->middleware(['auth', 'NewUser', 'NotNullUser', 'Licence',
 
     });
 
-    Route::prefix('clean')->as('clean.')->middleware(['PlaneTets'])->controller(CleanController::class)->group(function () {
+    Route::prefix('clean')->as('clean.')->controller(CleanController::class)->group(function () {
 
         Route::get('/public', 'index')->name('index');
 
@@ -547,7 +553,7 @@ Route::prefix('panel')->middleware(['auth', 'NewUser', 'NotNullUser', 'Licence',
 
     });
 
-    Route::prefix('chat')->as('chat.')->middleware(['PlaneTets', 'PlaneBase'])->controller(ChatController::class)->group(function(){
+    Route::prefix('chat')->as('chat.')->middleware([ 'PlaneBase'])->controller(ChatController::class)->group(function(){
 
         Route::get('/public', 'index')->name('public');
 
@@ -578,7 +584,7 @@ Route::prefix('panel')->middleware(['auth', 'NewUser', 'NotNullUser', 'Licence',
 
     });
 
-    Route::prefix('guard')->as('guard.')->middleware(['PlaneTets', 'PlaneBase', 'AdminGuard'])->controller(GuardController::class)->group(function (){
+    Route::prefix('guard')->as('guard.')->middleware([ 'PlaneBase', 'AdminGuard'])->controller(GuardController::class)->group(function (){
 
         Route::get('/', 'index')->name('index');
 
@@ -592,7 +598,7 @@ Route::prefix('panel')->middleware(['auth', 'NewUser', 'NotNullUser', 'Licence',
 
     });
 
-    Route::prefix('events')->as('events.')->middleware(['PlaneTets', 'PlaneBase', 'PlanePro'])->controller(EventController::class)->group(function (){
+    Route::prefix('events')->as('events.')->middleware([ 'PlaneBase', 'PlanePro'])->controller(EventController::class)->group(function (){
 
         Route::get('/', 'index')->name('index');
 
@@ -611,7 +617,7 @@ Route::prefix('panel')->middleware(['auth', 'NewUser', 'NotNullUser', 'Licence',
 
     });
 
-    // ->middleware(['PlaneTets', 'PlaneBase', 'PlanePro'])
+    // ->middleware([ 'PlaneBase', 'PlanePro'])
 
     Route::prefix('user')->as('user.')->controller(UserController::class)->group(function (){
 

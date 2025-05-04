@@ -27,6 +27,10 @@
 
                 @endif
             @endif
+            <span @click="open_chat_ai_help" class="w-100 my-1 w-100 p-1 h-100 bg-sa-4 ite-menu-list rounded-1 d-flex justify-content-between  align-items-center">
+                <i class="bi bi-robot mx-2 co-sa-1  my-f-15"></i>
+                <button  class="text-decoration-none my-font-IYL my-f-13  co-sa-1" >هوش مصنوعی پشتیبان</button>
+            </span>
         </x-btn-page>
         <x-base-search>
             <x-form-search name="search_global" placeholder=" موضوع پشتیبانی..." route="{{route('panel.help.index')}}"></x-form-search>
@@ -324,6 +328,51 @@
         @endif
     @endif
 
+    <div class="new-cost-public-page-4 page-open bg-white rounded-2 p-2">
+
+        <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">چت با هوش مصنوعی دیجیتال آپارتمان برای پشتیبانی</p>
+        <hr>
+        <div class=" p-1" >
+            <div>
+
+                <div class="chat-msg-ai overflow-y-scroll p-2" style="max-height: 350px;height: 350px;">
+
+                    <div class="d-flex justify-content-start">
+                        <div class="msg-ai my-2 bg-sa-4 bo-sa-1 p-2 rounded-2">
+                            <p dir="rtl" class="my-f-10 co-sa-1 my-font-IYM text-js text-ju">
+                                سلام من کارشناس پشتیبان هوش مصنوعی دیجیتال آپارتمان هستم هر سوال در رابطه با پشتیبانی پنل خودتون دارید من آماده پاسخ گویی هستم.
+                            </p>
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class=" p-2 send-msg-ai d-flex justify-content-between align-items-center" v-if="status_ai">
+                    <span class="mx-1" ><i @click="send_new_chat_ai_help" class="bi bi-send co-sa-1 my-f-20 w-100 my-pointer"></i></span>
+                    <span class="flex-grow-1 mx-1">
+                        <input type="text" class="input-sa" v-model="msg_ai" placeholder="هر سوالی راجب نرم افزار دیجیتال آپارتمان دارید بپرسید...">
+                    </span>
+
+                </div>
+
+                <div class=" p-2 send-msg-ai " v-else>
+                    <div class="typing-indicator d-flex justify-content-center align-items-center">
+                        <div class="dots">
+                          <div class="dot"></div>
+                          <div class="dot"></div>
+                          <div class="dot"></div>
+                        </div>
+                        <div class="my-f-10 co-sa-1 my-font-IYL">
+
+                            در حال پاسخ هوش مصنوعی (لطفا صفحه را مجدد بارگذاری نکنید)
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
 
 </x-page-alert>
 

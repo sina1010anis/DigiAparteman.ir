@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Panel;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\BodyRequest;
 use App\Http\Requests\EditZunRequest;
 use App\Http\Requests\IdRequest;
 use App\Http\Requests\NewZunRequest;
@@ -21,6 +22,7 @@ use App\Models\Version;
 use App\Models\Zun;
 use App\Repo\Chart\CreateDataForChart;
 use App\Repo\CheckInWorld\Has;
+use App\Repo\Core\AI\IndexAI;
 use App\Repo\Core\Search\GetDataDB;
 use App\Repo\Cost\CreateDedtUserWorld;
 use App\Repo\Cost\GetCostWorld;
@@ -40,6 +42,11 @@ class PanelController extends Controller
 {
 
     use RedirectRequest;
+
+    public function AIIndex(BodyRequest $request)
+    {
+        return IndexAI::makeHelp($request->body);
+    }
 
     public function test2(Request $request)
     {
