@@ -8,6 +8,7 @@ use App\Models\Category;
 use App\Models\CategoryArticel;
 use App\Models\DocumentZarinpal;
 use App\Models\FAQ;
+use App\Models\IndexAlert;
 use App\Models\IndexChallenge;
 use App\Models\IndexFeatrue;
 use App\Models\IndexFooter;
@@ -141,6 +142,45 @@ function FAQ6()
 {
 
     return FAQ::oldest('id')->get()->take(6);
+
+}
+
+function checkSesstionIndexAlert(): bool
+{
+
+    $hash = md5(dataIndexAlert()->title);
+
+    // dd(session()->has('alert_digi_aparteman'));
+
+    return session()->has('alert_digi_aparteman') and session()->get('alert_digi_aparteman') == $hash;
+
+}
+
+function checkIndexAlert(): bool
+{
+
+    $data = IndexAlert::get()->first();
+
+    if ($data->status) {
+
+        if (!checkSesstionIndexAlert()) {
+
+            return true;
+
+        }
+
+    }
+
+    return false;
+
+}
+
+function dataIndexAlert()
+{
+
+    $data = IndexAlert::get()->first();
+
+    return $data;
 
 }
 function ART4()

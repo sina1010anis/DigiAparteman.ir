@@ -45,6 +45,8 @@ Route::prefix('/')->as('index')->controller(IndexController::class)->group(funct
 
     Route::post('/ai/index', 'AIIndex')->name('.ai.index');
 
+    Route::post('/show/alert', 'showAlert')->name('.show.alert');
+
     Route::get('/FAQs', 'FAQS')->name('.faqs');
 
     Route::post('/upload-temp', 'upload');

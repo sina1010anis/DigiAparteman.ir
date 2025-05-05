@@ -41,6 +41,29 @@ class IndexController extends Controller
 
     }
 
+    public function showAlert()
+    {
+
+        $hash = md5(dataIndexAlert()->title);
+
+        if (session()->has('alert_digi_aparteman')) {
+
+            if (session()->get('alert_digi_aparteman') == $hash) {
+
+                return abort(404);
+
+            }
+
+        }
+
+        session()->put('alert_digi_aparteman', $hash);
+
+        return true;
+
+
+
+    }
+
     public function FAQS()
     {
 

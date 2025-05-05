@@ -2,6 +2,31 @@
 
 @section('index')
 
+@if (checkIndexAlert())
+    <div class="pm-index-page" style="display: block">
+
+        <div class="page-text p-2 rounded-2 shadow d-flex flex-column">
+
+            <h1 class="my-f-14 co-sa-1 my-font-IYB text-center text-js text-ju"> {!! dataIndexAlert()->title !!}</h1>
+
+            <i class="bi bi-{{dataIndexAlert()->icon}} text-center co-sa-5 my-3" style="font-size: 60px" ></i>
+
+            <p class="my-f-10 co-sa-1 my-font-IYM text-js text-ju text-center" dir="rtl">
+                {{dataIndexAlert()->desc}}
+            </p>
+
+
+            <div class="d-flex justify-content-start align-items-center">
+
+                <a @click="cls_alert_index_page" type="button" class="btn-sa-vl text-decoration-none btn-lg mx-2 mt-2">بستن<i class="bi bi-x-lg my-f-13-i" style="position: relative;top:2px"></i> </a>
+            </div>
+
+
+        </div>
+
+    </div>
+@endif {{-- Index Alert --}}
+
 <div class="row m-0 p-0 overflow-x-hidden">
 
     <div class="col-12 col-md-6 position-relative d-flex justify-content-center align-items-center">
@@ -15,6 +40,7 @@
 
         <h1 class="my-font-IYM  co-sa-1 mb-1 opacity-50 my-f-16">{{indexToper()->model_software}} - نرم‌افزار هوشمند مدیریت ساختمان</h1>
         <h2 class="my-font-IC my-4 mt-0 co-sa-1 opacity-100 " style="font-size: 80px">دیجیتال <span class="co-sa-5">آپارتمان</span> <span class="my-f-18 co-sa-1">مدیریت در فضای ابری</span> </h2>
+        <h2 class="my-font-IC text-js text-ju my-3 co-sa-1 my-f-20" >اولین و تنهاترین نرم افزار مدیریت ساختمان مبتی بر <span class="co-sa-5">هوش مصنوعی <i class="bi bi-stars"></i></span> در ایران</h2>
         <h2 class="my-font-IYM text-js text-ju my-3 co-sa-1 my-f-14" >{{indexToper()->text_software}}</h2>
         <h3 class="my-font-IYM text-js text-ju my-3 co-sa-1 my-f-12" >ثبت هزینه، پرداخت آنلاین، اطلاع‌رسانی، گزارش‌گیری و ده‌ها ابزار حرفه‌ای در یک سیستم</h3>
         <div class="d-flex my-2 ">

@@ -383,6 +383,20 @@ const app = createApp({
         SectionSearchSaveCost,
     },
     methods:{
+        cls_alert_index_page()
+        {
+
+            axios.post('/show/alert').then((res) => {
+
+                $('.pm-index-page').fadeOut();
+
+
+            }).catch(() => {
+                $('.page-open').fadeOut();
+                $('.page-load-pro').fadeOut();
+                $('.page-error').fadeIn();
+            })
+        },
         open_chat_ai_help()
         {
 
