@@ -325,6 +325,8 @@ Route::prefix('panel')->middleware(['auth', 'NewUser', 'NotNullUser', 'Licence',
 
     Route::prefix('admin/admin')->as('admin.')->middleware(['AdminAdmin'])->controller(AdminController::class)->group(function (){
 
+        Route::post('/ai/report', 'AiReport')->name('ai.report');
+
         Route::get('/delete/user/block/{id}', 'deleteUserBlock')->name('delete.user.block');
 
         Route::post('/get/price/user', 'getPriceUser')->name('get.price.user');

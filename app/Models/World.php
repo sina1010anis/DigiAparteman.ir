@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class World extends Model
 {
     use HasFactory;
-    protected $fillable = ['name', 'test_plane', 'expire', 'pelan', 'link_pay', 'id_bot', 'token', 'plane_id', 'date_end', 'date_start', 'key'];
+    protected $fillable = ['name', 'test_plane', 'limit_ai', 'expire', 'pelan', 'link_pay', 'id_bot', 'token', 'plane_id', 'date_end', 'date_start', 'key'];
 
     public function world_user()
     {

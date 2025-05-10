@@ -89,6 +89,7 @@
     <div class="chart">
 
         <x-page-report >
+
             <x-slot:btn_chart>
             </x-slot:btn_chart>
             <x-slot:click>

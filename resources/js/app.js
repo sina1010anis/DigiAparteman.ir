@@ -383,6 +383,74 @@ const app = createApp({
         SectionSearchSaveCost,
     },
     methods:{
+        send_new_chat_ai_help_for_panel()
+        {
+            if (this.msg_ai != '') {
+
+                this.status_ai = false;
+
+                const model = document.getElementById('model_ai_input').value
+
+                const data = document.getElementById('data_ai_input').value
+
+
+                $('.chat-msg-ai').append(`
+                    <div class="d-flex justify-content-end user-msg">
+                        <div class="msg-ai my-2 bg-sa-6 bo-sa-1 p-2 rounded-2 shadow-sm animate__animated animate__fadeIn">
+                            <p dir="rtl" class="my-f-10 co-sa-1 my-font-IYM text-js text-ju">${this.msg_ai}</p>
+                        </div>
+                    </div>
+                `);
+
+                axios.post('/panel/admin/admin/ai/report', {body:this.msg_ai, model:model, data:data}).then((res) => {
+
+                    this.status_ai = true;
+                    this.msg_ai = '';
+                    if (res.data) {
+
+                        $('.chat-msg-ai').append(`
+                            <div class="d-flex justify-content-start si-msg">
+                                <div class="msg-ai my-2 bg-sa-4 bo-sa-1 p-2 rounded-2 shadow-sm animate__animated animate__fadeIn">
+                                    <p dir="rtl" class="my-f-10 co-sa-1 my-font-IYM text-js text-ju">${res.data}</p>
+                                </div>
+                            </div>
+                        `);
+                    } else {
+                        $('.chat-msg-ai').append(`
+                            <div class="d-flex justify-content-start si-msg">
+                                <div class="msg-ai my-2 bg-sa-4 bo-sa-1 p-2 rounded-2 shadow-sm animate__animated animate__fadeIn">
+                                    <p dir="rtl" class="my-f-10 co-sa-1 my-font-IYM text-js text-ju">در صورتی که سوالی دارد مجدد مطرح کنید</p>
+                                </div>
+                            </div>
+                        `);
+                    }
+
+                    return;
+
+
+                }).catch(() => {
+
+                    this.status_ai = true;
+                    this.msg_ai = '';
+                    $('.chat-msg-ai').append(`
+                        <div class="d-flex justify-content-start si-msg">
+                            <div class="msg-ai my-2 bg-sa-4 bo-sa-1 p-2 rounded-2 shadow-sm animate__animated animate__fadeIn">
+                                <p dir="rtl" class="my-f-10 co-sa-1 my-font-IYM text-js text-ju">خطای از سمت سرور رخ داده ابتدا مجدد صفحه را بارگذاری کند</p>
+                            </div>
+                        </div>
+                    `);
+                    return;
+                })
+
+            }
+        },
+        open_page_ai()
+        {
+
+            $('.page-report-show').fadeOut();
+            $('.page-ai-for-report').fadeIn();
+
+        },
         cls_alert_index_page()
         {
 

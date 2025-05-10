@@ -566,6 +566,18 @@ function is_acco(): bool
     return false;
 }
 
+function is_bill(): bool
+{
+    if (in_array(Permmistions::getBill(), collect(GetPremmistion::get())->all()) || auth()->user()->role_id == Permmistions::getAdminOrginal()) {
+
+
+        return true;
+
+    }
+
+    return false;
+}
+
 function checkRequestZarin(): bool
 {
 

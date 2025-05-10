@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Panel;
 
 use App\Exports\UserMyWorld;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\AiRepoertRequest;
 use App\Http\Requests\CalAllRequest;
 use App\Http\Requests\CalSizeRequest;
 use App\Http\Requests\CalFamilyRequest;
@@ -87,6 +88,7 @@ use App\Jobs\UserDeleteJob;
 use App\Jobs\UserDetExcelImport;
 use App\Models\Block;
 use App\Models\Plane;
+use App\Repo\Core\AI\IndexAI;
 use App\Repo\Core\Factor\FirstFactor;
 use App\Repo\Core\Plane\AllPlane;
 use App\Repo\Core\Search\GetDataDB;
@@ -116,6 +118,18 @@ use function Illuminate\Log\log;
 class AdminController extends Controller
 {
     use SendNotife, RedirectRequest;
+
+    public function AiReport(AiRepoertRequest $request)
+    {
+
+        if ($request->ajax()) {
+
+
+            return IndexAI::makeReport($request->data, $request->data, $request->body);
+
+        }
+
+    }
 
     public function getPriceUser(OffCounter $off)
     {

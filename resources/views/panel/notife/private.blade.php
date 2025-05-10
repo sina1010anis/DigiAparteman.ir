@@ -120,6 +120,12 @@
     <div class="chart">
 
         <x-page-report >
+            @if (is_admin_org())
+                <x-slot:valAI>
+                    <input type="hidden" value="notife" id="model_ai_input">
+                    <input type="hidden" :value="JSON.stringify(data_reports)" id="data_ai_input">
+                </x-slot:valAI>
+            @endif
             <x-slot:btn_chart>
             </x-slot:btn_chart>
             <x-slot:click>

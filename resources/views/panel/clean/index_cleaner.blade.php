@@ -279,6 +279,12 @@
         <chart-report :datas="data_report_data" :labels="data_report_label"></chart-report>
 
         <x-page-report >
+            @if (CheckYouAdminClean())
+                <x-slot:valAI>
+                    <input type="hidden" value="clean" id="model_ai_input">
+                    <input type="hidden" :value="JSON.stringify(data_reports)" id="data_ai_input">
+                </x-slot:valAI>
+            @endif
             <x-slot:btn_chart>
                 <button type="button" class="btn-sa-vl btn-lg mx-1" @click="view_report_chart_all">نمودار <i class="bi bi-graph-up my-f-13-i" style="position: relative;top:2px"></i> </button>
             </x-slot:btn_chart>

@@ -267,6 +267,12 @@
         <chart-report :datas="data_report_data" :labels="data_report_label"></chart-report>
 
         <x-page-report >
+            @if (CheckYouAdminClean())
+                <x-slot:valAI>
+                    <input type="hidden" value="clean_request" id="model_ai_input">
+                    <input type="hidden" :value="JSON.stringify(data_reports)" id="data_ai_input">
+                </x-slot:valAI>
+            @endif
             <x-slot:btn_chart></x-slot:btn_chart>
             <x-slot:click>
                 @click='report_data_all("App\\Models\\CleanerRequest")'

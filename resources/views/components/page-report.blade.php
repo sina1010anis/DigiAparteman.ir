@@ -17,12 +17,16 @@
     </div>
 </div>
 
-
 <div class="page-report-show shadow page-open bg-white rounded-2 p-2">
     <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">اطلاعات دریافت شده</p>
     <hr>
+    @if (isset($valAI))
+        <div class="d-flex justify-content-end align-items-center">
+            <button type="button" title="تحلیل و پرسش و پاسخ هزینه های گزارش گرفته شده با هوش مصنوعی" class="btn-sa-h btn-lg mx-1 mt-2" @click="open_page_ai">هوش‌یار <i class="bi bi-stars my-f-15-i" style="position: relative;top:2px"></i> </button>
+        </div>
+    @endif
 
-    <div style="max-height: 400px;" class="overflow-y-scroll">
+    <div style="max-height: 250px;" class="overflow-y-scroll">
         {{$body}}
     </div>
 
@@ -38,7 +42,6 @@
         {{-- <button type="button" class="btn-sa-h btn-lg mx-1" @click="cls_pages"> PDF خروجی  <i class="bi bi-file-earmark-pdf my-f-13-i" style="position: relative;top:2px"></i> </button> --}}
     </div>
 </div>
-
 
 <div class="page-error-report shadow bo-sa-1 page-open bg-white rounded-2 p-2">
 
@@ -64,4 +67,54 @@
 
 </div>
 
+@if(isset($valAI))
+    <div class="page-ai-for-report page-open bg-white rounded-2 p-2">
 
+        <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">تحلیل داده های گزارش شده</p>
+        <hr>
+        <div class=" p-1" >
+            <div>
+
+                <div class="chat-msg-ai overflow-y-scroll p-2" style="max-height: 350px;height: 350px;">
+
+                    <div class="d-flex justify-content-start">
+                        <div class="msg-ai my-2 bg-sa-4 bo-sa-1 p-2 rounded-2">
+                            <p dir="rtl" class="my-f-10 co-sa-1 my-font-IYM text-js text-ju">
+                                با توجه به داده های گزارش گرفته شده هر سوالی که دارید میتواند بپرسید و پاسخ آن را دریافت کنید. هر مدیر ساختمان در روز فقط 5 سوال در روز میتواند بپرسید
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+
+
+                <div class=" p-2 send-msg-ai d-flex justify-content-between align-items-center" v-if="status_ai">
+                    <span class="mx-1" ><i @click="send_new_chat_ai_help_for_panel" class="bi bi-send co-sa-1 my-f-20 w-100 my-pointer"></i></span>
+                    <span class="flex-grow-1 mx-1">
+                        <input type="text" class="input-sa" v-model="msg_ai" placeholder="هر سوالی راجب داده های گزارش گرفته شده دارید بپرسید...">
+                        {{$valAI}}
+                    </span>
+                </div>
+
+
+
+                <div class=" p-2 send-msg-ai " v-else>
+                    <div class="typing-indicator d-flex justify-content-center align-items-center">
+                        <div class="dots">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        </div>
+                        <div class="my-f-10 co-sa-1 my-font-IYL">
+
+                            در حال پاسخ هوش مصنوعی (لطفا صفحه را مجدد بارگذاری نکنید)
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+@endif
