@@ -41,6 +41,7 @@
 <x-page-alert>
 
         @if (is_event())
+
             <div class="new-cost-public-page-1 page-open bg-white rounded-2 p-4 pt-0">
 
                 <p class="my-font-IYM my-f-13 my-2 pb-0 text-center co-sa-1">ایجاد رویداد عمومی جدید برای ساختمان</p>
@@ -188,6 +189,12 @@
 
 
             <x-page-report >
+                @if (is_event())
+                    <x-slot:valAI>
+                        <input type="hidden" value="event" id="model_ai_input">
+                        <input type="hidden" :value="JSON.stringify(data_reports)" id="data_ai_input">
+                    </x-slot:valAI>
+                @endif
                 <x-slot:btn_chart>
                 </x-slot:btn_chart>
                 <x-slot:click>

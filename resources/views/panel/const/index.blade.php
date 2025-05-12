@@ -254,6 +254,7 @@
         </div>
 
     </div>
+
     <div class="chart">
 
         <chart-report :datas="data_report_data" :labels="data_report_label"></chart-report>

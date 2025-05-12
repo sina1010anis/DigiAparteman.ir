@@ -222,6 +222,10 @@
     <div class="chart">
 
         <x-page-report >
+            <x-slot:valAI>
+                <input type="hidden" value="vote" id="model_ai_input">
+                <input type="hidden" :value="JSON.stringify(data_reports)" id="data_ai_input">
+            </x-slot:valAI>
             <x-slot:btn_chart>
             </x-slot:btn_chart>
             <x-slot:click>
