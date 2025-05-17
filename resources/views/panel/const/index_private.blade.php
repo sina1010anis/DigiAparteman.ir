@@ -37,7 +37,7 @@
 
     </x-base-bare>
 
-    <x-title-page title="هزینه های خصوصی شما" desc="تمام هزینه های خصوصی ثبت شد شما" icon="bi-cash-stack"></x-title-page>
+    <x-title-page url="https://digiaparteman.ir/help/%D9%87%D8%B2%DB%8C%D9%86%D9%87-%D9%87%D8%A7%DB%8C-%D8%B9%D9%85%D9%88%D9%85%DB%8C-%D9%88-%D8%AE%D8%B5%D9%88%D8%B5%DB%8C-%D9%88-%D9%BE%D8%B1%D8%AF%D8%A7%D8%AE%D8%AA%DB%8C-%D9%87%D8%A7" title="هزینه های خصوصی شما" desc="تمام هزینه های خصوصی ثبت شد شما" icon="bi-cash-stack"></x-title-page>
 
 
     <x-base-search>

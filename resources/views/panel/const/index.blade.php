@@ -38,7 +38,7 @@
 
     </x-base-bare>
 
-    <x-title-page title="هزینه های عمومی" desc="تمام هزینه های عمومی ساختمان فعلی" icon="bi-cash-stack"></x-title-page>
+    <x-title-page url="https://digiaparteman.ir/help/%D9%87%D8%B2%DB%8C%D9%86%D9%87-%D9%87%D8%A7%DB%8C-%D8%B9%D9%85%D9%88%D9%85%DB%8C-%D9%88-%D8%AE%D8%B5%D9%88%D8%B5%DB%8C-%D9%88-%D9%BE%D8%B1%D8%AF%D8%A7%D8%AE%D8%AA%DB%8C-%D9%87%D8%A7" title="هزینه های عمومی" desc="تمام هزینه های عمومی ساختمان فعلی" icon="bi-cash-stack"></x-title-page>
 
     <x-btn-page>
 
@@ -361,7 +361,10 @@
 
     <div class="new-cost-public-page-19 shadow bo-sa-1 page-open bg-white rounded-2 p-2 z-3">
 
-        <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">انتخاب کاربر</p>
+        <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">انتخاب کاربر
+                                <x-play url="https://digiaparteman.ir/help/%D9%87%D8%B2%DB%8C%D9%86%D9%87-%D9%87%D8%A7%DB%8C-%D8%B9%D9%85%D9%88%D9%85%DB%8C-%D9%88-%D8%AE%D8%B5%D9%88%D8%B5%DB%8C-%D9%88-%D9%BE%D8%B1%D8%AF%D8%A7%D8%AE%D8%AA%DB%8C-%D9%87%D8%A7"></x-play>
+
+        </p>
         <hr>
         <div class=" p-1 my-2">
 
@@ -396,7 +399,12 @@
 
     <div class="new-cost-public-page-21 shadow bo-sa-1 page-open bg-white rounded-2 p-2 z-3">
 
-        <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1 n-s">کاربران هزینه مورد نظر</p>
+        <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1 n-s">کاربران هزینه مورد نظر
+
+                                            <x-play url="https://digiaparteman.ir/help/%D9%87%D8%B2%DB%8C%D9%86%D9%87-%D9%87%D8%A7%DB%8C-%D8%B9%D9%85%D9%88%D9%85%DB%8C-%D9%88-%D8%AE%D8%B5%D9%88%D8%B5%DB%8C-%D9%88-%D9%BE%D8%B1%D8%AF%D8%A7%D8%AE%D8%AA%DB%8C-%D9%87%D8%A7"></x-play>
+
+
+        </p>
         <hr>
 
         <div class=" p-2 my-2 overflow-y-scroll" style="max-height: 350px;height: 350px;">

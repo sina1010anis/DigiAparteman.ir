@@ -21,7 +21,7 @@
 
     </x-base-bare>
 
-    <x-title-page title="درخواست های متصدی" desc="درخواست های مه متصدی نظافت ساختمان دارد" icon="bi-journal" ></x-title-page>
+    <x-title-page url="https://digiaparteman.ir/help/%D8%A8%D8%AE%D8%B4-%D9%86%D8%B8%D8%A7%D9%81%D8%AA" title="درخواست های متصدی" desc="درخواست های مه متصدی نظافت ساختمان دارد" icon="bi-journal" ></x-title-page>
 
     <x-btn-page>
 
@@ -171,7 +171,11 @@
 
         <div class="new-cost-public-page-9  page-open bg-white rounded-2 p-4">
 
-            <p class="my-font-IYM my-f-13 my-3 mt-0 pb-0 text-center co-sa-1">ایجاد درخواست متصدی نظافت</p>
+            <p class="my-font-IYM my-f-13 my-3 mt-0 pb-0 text-center co-sa-1">ایجاد درخواست متصدی نظافت
+
+                <x-play url="https://digiaparteman.ir/help/%D8%A8%D8%AE%D8%B4-%D9%86%D8%B8%D8%A7%D9%81%D8%AA"></x-play>
+
+            </p>
             <hr>
 
             <form action="{{route('panel.clean.admin.new.request')}}" method="POST">
@@ -220,7 +224,10 @@
 
     <div class="new-cost-public-page-10 page-open bg-white rounded-2 p-4">
 
-        <p class="my-font-IYM my-f-13 mb-0 pb-0 text-center co-sa-1">ایجاد درخواست کاربران نظافت</p>
+        <p class="my-font-IYM my-f-13 mb-0 pb-0 text-center co-sa-1">ایجاد درخواست کاربران نظافت
+
+
+        </p>
         <hr>
         <form action="/panel/clean/admin/new/" method="POST">
             @csrf

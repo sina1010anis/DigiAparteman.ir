@@ -5,7 +5,6 @@ namespace App\Repo\Core\AI;
 class IndexAI
 {
 
-
     public static function makeIndex(string $request)
     {
 
@@ -421,4 +420,5 @@ class IndexAI
         curl_close($ch);
 
     }
+
 }

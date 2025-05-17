@@ -27,7 +27,7 @@ class QueueDef extends Command
      */
     public function handle()
     {
-        Artisan::call('queue:work --queue=default -vvv');
+        Artisan::call('queue:work --queue=default -vvv --max-time=50');
         // Schedule::command('queue:work --queue=default')->everyMinute();
     }
 }

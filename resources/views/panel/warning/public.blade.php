@@ -25,7 +25,7 @@
 
             </x-btn-page>
 
-            <x-title-page title="اخطار های عمومی ساکنین" desc="نمایش اخطار تمام اخطار های عمومی ساختمان" icon="bi-exclamation-diamond"></x-title-page>
+            <x-title-page  url="https://digiaparteman.ir/help/%D8%A7%D8%AE%D8%B7%D8%A7%D8%B1-%D9%87%D8%A7%DB%8C-%D8%B3%D8%A7%DA%A9%D9%86%DB%8C%D9%86" title="اخطار های عمومی ساکنین" desc="نمایش اخطار تمام اخطار های عمومی ساختمان" icon="bi-exclamation-diamond"></x-title-page>
 
             <x-base-search>
                 <x-form-search name="search_global" placeholder="جستوجو بر اساس موضوع اخطار..." route="{{route('panel.warning.public')}}"></x-form-search>
@@ -194,7 +194,12 @@
 
     <div class="new-cost-public-page-2 page-open bg-white rounded-2 p-4 pt-0">
 
-        <p class="my-font-IYM my-f-13 my-2 pb-0 text-center co-sa-1">ایجاد اخطار جدید برای ساکنین ساختمان فعلی</p>
+        <p class="my-font-IYM my-f-13 my-2 pb-0 text-center co-sa-1">ایجاد اخطار جدید برای ساکنین ساختمان فعلی
+
+            <x-play url="https://digiaparteman.ir/help/%D8%A7%D8%AE%D8%B7%D8%A7%D8%B1-%D9%87%D8%A7%DB%8C-%D8%B3%D8%A7%DA%A9%D9%86%DB%8C%D9%86"></x-play>
+
+
+        </p>
         <hr>
         <script>
             function separateNum(value, input) {
@@ -381,7 +386,12 @@
 
     <div class="new-cost-public-page-7 page-open bg-white rounded-2 p-2" >
 
-        <p class="my-font-IYM my-f-13 mb-0 pb-0 text-center co-sa-1">برسی اخطار های همسایگان شما</p>
+        <p class="my-font-IYM my-f-13 mb-2 pb-0 text-center co-sa-1">برسی اخطار های همسایگان شما
+
+            <x-play url="https://digiaparteman.ir/help/%D8%A7%D8%AE%D8%B7%D8%A7%D8%B1-%D9%87%D8%A7%DB%8C-%D8%B3%D8%A7%DA%A9%D9%86%DB%8C%D9%86"></x-play>
+
+
+        </p>
         <hr class="my-3">
 
         <div class=" p-1 overflow-y-scroll" style="max-height: 350px;">

@@ -3,7 +3,7 @@
 @section('index')
 
 <x-base>
-    <x-title-page title="قبض های عمومی" desc="تمامی قبض های عمومی ساختمان" icon="bi-ticket-perforated"></x-title-page>
+    <x-title-page  url="https://digiaparteman.ir/help/%D9%82%D8%A8%D8%B6-%D9%87%D8%A7%DB%8C-%D8%B3%D8%A7%D8%AE%D8%AA%D9%85%D8%A7%D9%86" title="قبض های عمومی" desc="تمامی قبض های عمومی ساختمان" icon="bi-ticket-perforated"></x-title-page>
     <x-btn-page>
         <span class="w-100 my-1 w-100 p-1 h-100 bg-sa-4 ite-menu-list rounded-1 d-flex justify-content-between  align-items-center">
             <i class="bi bi-wallet2 mx-2 co-sa-1  my-f-15"></i>

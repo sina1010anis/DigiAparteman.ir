@@ -991,7 +991,10 @@
             </div>
 
             <div class="new-cost-public-page-12 bo-sa-1 shadow page-open bg-white rounded-2 p-2 z-3" style="height: auto">
-                <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1 mb-2 n-s">بلوک های ثبت شده ساختمان شما</p>
+                <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1 mb-2 n-s">بلوک های ثبت شده ساختمان شما
+                                                                <x-play url="https://digiaparteman.ir/help/%D8%A8%D9%84%D9%88%DA%A9-%D8%A8%D9%86%D8%AF%DB%8C-%D9%85%D8%AC%D8%AA%D9%85%D8%B9"></x-play>
+
+                </p>
                 <hr>
                 <div v-if="data_block.length > 0" class="overflow-y-scroll p-2" style="max-height: 300px">
                     <div v-for="(item, index) in data_block" :key="index" class="p-2 bg-sa-4 rounded-1 my-3 ">

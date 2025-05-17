@@ -16,7 +16,7 @@
 
     </x-base-bare>
 
-    <x-title-page title=" بستر رای گیری ها" desc="بستر رای گیری تغییر نقش ها" icon="bi-check2-circle"></x-title-page>
+    <x-title-page url="https://digiaparteman.ir/help/%D8%B1%D8%A7%DB%8C%E2%80%8C%DA%AF%DB%8C%D8%B1%DB%8C-%D9%86%D9%82%D8%B4%20%D9%87%D8%A7-%D9%88-%D8%B1%D8%A7%DB%8C%E2%80%8C%DA%AF%DB%8C%D8%B1%DB%8C-%D9%87%D8%B2%DB%8C%D9%86%D9%87-%D9%87%D8%A7" title=" بستر رای گیری ها" desc="بستر رای گیری تغییر نقش ها" icon="bi-check2-circle"></x-title-page>
 
     <x-base-search>
         <x-form-search name="search_global_1" placeholder=" علت رای گیری..." route="{{route('panel.vote.index_request')}}"></x-form-search>

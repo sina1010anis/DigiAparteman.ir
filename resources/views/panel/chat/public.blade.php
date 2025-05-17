@@ -4,7 +4,8 @@
 
 
 <x-base>
-    <x-title-page title="گفتوگو عمومی" desc="گفتوگو همه ساکنین" icon="bi-chat"></x-title-page>
+
+    <x-title-page url="https://digiaparteman.ir/help/%DA%AF%D9%81%D8%AA%D9%88%DA%AF%D9%88-%D8%B9%D9%85%D9%88%D9%85%DB%8C" title="گفتوگو عمومی" desc="گفتوگو همه ساکنین" icon="bi-chat"></x-title-page>
 
     <x-btn-page>
         <span @click="open_page_new_comment" class="w-100 my-1 p-1 w-100 h-100 bg-sa-4 ite-menu-list rounded-1 d-flex justify-content-between  align-items-center">
@@ -133,7 +134,11 @@
 
     <div class="new-cost-public-page-1 page-open bg-white rounded-2 p-4">
 
-        <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1" style="z-index: 50">ارسال پیام جدید</p>
+        <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1" style="z-index: 50">ارسال پیام جدید
+
+            <x-play url="https://digiaparteman.ir/help/%DA%AF%D9%81%D8%AA%D9%88%DA%AF%D9%88-%D8%B9%D9%85%D9%88%D9%85%DB%8C"></x-play>
+
+        </p>
         <hr>
         <form class="upload-form" action="{{route('panel.chat.new.comment')}}" method="POST" enctype="multipart/form-data">
             @csrf
@@ -165,7 +170,11 @@
 
     <div class="new-cost-public-page-2 page-open bg-white rounded-2 p-4">
 
-        <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">عملیات های پیام شما</p>
+        <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">عملیات های پیام شما
+
+            <x-play url="https://digiaparteman.ir/help/%DA%AF%D9%81%D8%AA%D9%88%DA%AF%D9%88-%D8%B9%D9%85%D9%88%D9%85%DB%8C"></x-play>
+
+        </p>
         <hr>
         <div>
             <div class="btn-edit-comment d-flex justify-content-between align-items-center bg-sa-6 p-1 rounded-1 my-pointer my-2 shadow" @click="open_page_edit">

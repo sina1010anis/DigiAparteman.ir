@@ -15,7 +15,7 @@
 
     </x-base-bare>
 
-    <x-title-page title="قوانین مدیریت" desc="قوانین ثبت شده توسط مدیریت ساختمان" icon="bi-file-ruled"></x-title-page>
+    <x-title-page url="https://digiaparteman.ir/help/%D9%85%D8%B9%D8%B1%D9%81%DB%8C-%D8%A8%D8%AE%D8%B4-%D9%82%D9%88%D8%A7%D9%86%DB%8C%D9%86-%D8%B4%D8%AE%D8%B5%DB%8C-%D9%88-%D8%B9%D9%85%D9%88%D9%85%DB%8C" title="قوانین مدیریت" desc="قوانین ثبت شده توسط مدیریت ساختمان" icon="bi-file-ruled"></x-title-page>
 
     <x-base-search>
         <x-form-search name="search_global" placeholder="  جستوجو بر اساس نام قانون..." route="{{route('panel.rule.index')}}"></x-form-search>
@@ -152,7 +152,10 @@
 
         <div class="new-cost-public-page-2 page-open bg-white rounded-2 p-2">
 
-            <p class="my-font-IYM my-f-13 mb-0 pb-0 text-center co-sa-1">ایجاد قانون جدید</p>
+            <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">ایجاد قانون جدید
+                        <x-play url="https://www.aparat.com/v/ozdt115?playlist=16238580&startTime=124"></x-play>
+
+            </p>
             <hr>
             <div class=" p-1" style="max-height: 350px;">
                 <form id="uploadForm1" class="upload-form"  action="{{route('panel.admin.new.rule.one')}}" method="POST" enctype="multipart/form-data">
@@ -188,7 +191,10 @@
 
         <div class="new-cost-public-page-3 page-open bg-white rounded-2 p-2">
 
-            <p class="my-font-IYM my-f-13 mb-0 pb-0 text-center co-sa-1">ایجاد زیر قانون جدید</p>
+            <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">ایجاد زیر قانون جدید
+                <x-play  url="https://www.aparat.com/v/ozdt115?playlist=16238580&startTime=124"></x-play>
+
+            </p>
             <hr>
             <div class=" p-1" style="max-height: 350px;">
                     <div class="mb-3 mx-1">

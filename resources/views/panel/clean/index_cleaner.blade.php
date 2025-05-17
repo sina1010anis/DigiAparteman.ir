@@ -19,7 +19,7 @@
 
     </x-base-bare>
 
-    <x-title-page title="درخواست های نظافت" desc="درخواست های نظافت ساختمان شما قبل از اجرای هزینه" icon="bi-journal" ></x-title-page>
+    <x-title-page  url="https://digiaparteman.ir/help/%D8%A8%D8%AE%D8%B4-%D9%86%D8%B8%D8%A7%D9%81%D8%AA" title="درخواست های نظافت" desc="درخواست های نظافت ساختمان شما قبل از اجرای هزینه" icon="bi-journal" ></x-title-page>
 
     <x-btn-page>
         <span @click="open_page_new_clean_request" class="w-100 my-1 w-100 h-100 bg-sa-4 p-1 ite-menu-list rounded-1 d-flex justify-content-between  align-items-center">
@@ -232,7 +232,12 @@
 
     <div class="new-cost-public-page-10 page-open bg-white rounded-2 p-4">
 
-        <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">ایجاد درخواست کاربران نظافت</p>
+        <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">ایجاد درخواست کاربران نظافت
+
+                        <x-play url="https://www.aparat.com/v/nzybk3r?playlist=16238580&?startTime=145"></x-play>
+
+
+        </p>
         <hr>
         <form action="/panel/clean/new/" method="POST">
             @csrf

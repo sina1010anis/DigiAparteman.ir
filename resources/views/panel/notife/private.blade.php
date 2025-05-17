@@ -14,7 +14,7 @@
 
     </x-base-bare>
 
-    <x-title-page title="اطلاعیه های ساختمان" desc="اطلاعیه های ساختنمان ثبت شده توسط مدیریت" icon="bi-buildings"></x-title-page>
+    <x-title-page url="https://digiaparteman.ir/help/%D8%A8%D8%AE%D8%B4-%D8%A7%D8%B7%D9%84%D8%A7%D8%B9%DB%8C%D9%87-%D9%81%D8%B1%D8%A7%DB%8C%D8%AF-%D9%87%D8%A7-%D9%88-%D8%A7%D8%B7%D9%84%D8%A7%D8%B9%DB%8C%D9%87-%D8%B9%D9%85%D9%88%D9%85%DB%8C" title="اطلاعیه های ساختمان" desc="اطلاعیه های ساختنمان ثبت شده توسط مدیریت" icon="bi-buildings"></x-title-page>
 
     <x-base-search>
         <x-form-search name="search_global" placeholder="موضوع اطلاعیه..." route="{{route('panel.notife.private')}}"></x-form-search>
@@ -237,7 +237,12 @@
 
         <div class="new-cost-public-page-2 page-open bg-white rounded-2 p-2">
 
-            <p class="my-font-IYM my-f-13 mb-2 pb-0 text-center co-sa-1">ایجاد اطلاعیه عمومی جدید برای ساختمان</p>
+            <p class="my-font-IYM my-f-13 mb-2 pb-0 text-center co-sa-1">ایجاد اطلاعیه عمومی جدید برای ساختمان
+
+                <x-play url="https://digiaparteman.ir/help/%D8%A8%D8%AE%D8%B4-%D8%A7%D8%B7%D9%84%D8%A7%D8%B9%DB%8C%D9%87-%D9%81%D8%B1%D8%A7%DB%8C%D8%AF-%D9%87%D8%A7-%D9%88-%D8%A7%D8%B7%D9%84%D8%A7%D8%B9%DB%8C%D9%87-%D8%B9%D9%85%D9%88%D9%85%DB%8C"></x-play>
+
+
+            </p>
             <hr>
 
 

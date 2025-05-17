@@ -27,6 +27,6 @@ class QueueNew extends Command
      */
     public function handle()
     {
-        Artisan::call('queue:work --queue=new');
+        Artisan::call('queue:work --queue=new ');
     }
 }

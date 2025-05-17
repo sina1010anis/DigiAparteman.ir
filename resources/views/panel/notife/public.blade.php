@@ -4,7 +4,7 @@
 
 <x-base>
 
-    <x-title-page title="اطلاعیه فرایند ها" desc="اطلاعیه های فرایند های اجرا شده نرم افزار" icon="bi-code-slash"></x-title-page>
+    <x-title-page url="https://digiaparteman.ir/help/%D8%A8%D8%AE%D8%B4-%D8%A7%D8%B7%D9%84%D8%A7%D8%B9%DB%8C%D9%87-%D9%81%D8%B1%D8%A7%DB%8C%D8%AF-%D9%87%D8%A7-%D9%88-%D8%A7%D8%B7%D9%84%D8%A7%D8%B9%DB%8C%D9%87-%D8%B9%D9%85%D9%88%D9%85%DB%8C" title="اطلاعیه فرایند ها" desc="اطلاعیه های فرایند های اجرا شده نرم افزار" icon="bi-code-slash"></x-title-page>
 
     <x-base-page-one>
         <table dir="rtl" class="table table-hover mt-2">

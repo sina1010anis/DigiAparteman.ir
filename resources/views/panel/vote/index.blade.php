@@ -18,7 +18,7 @@
 
     </x-base-bare>
 
-    <x-title-page title=" بستر درخواست ها" desc="بستر رای گیری درخواست هزینه ساکنین" icon="bi-bullseye"></x-title-page>
+    <x-title-page  url="https://digiaparteman.ir/help/%D8%B1%D8%A7%DB%8C%E2%80%8C%DA%AF%DB%8C%D8%B1%DB%8C-%D9%86%D9%82%D8%B4%20%D9%87%D8%A7-%D9%88-%D8%B1%D8%A7%DB%8C%E2%80%8C%DA%AF%DB%8C%D8%B1%DB%8C-%D9%87%D8%B2%DB%8C%D9%86%D9%87-%D9%87%D8%A7" title=" بستر درخواست ها" desc="بستر رای گیری درخواست هزینه ساکنین" icon="bi-bullseye"></x-title-page>
 
     <x-base-search>
         <x-form-search name="search_global_2" placeholder=" علت درخواست رای گیری..." route="{{route('panel.vote.index')}}"></x-form-search>

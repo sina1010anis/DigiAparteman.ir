@@ -1,5 +1,10 @@
 <div class="page-report shadow page-open bg-white rounded-2 p-2">
-    <p class="my-font-IYM my-f-13 my-3 mt-0 pb-0 text-center co-sa-1">گزارش گیری بین دو تاریخ</p>
+    <p class="my-font-IYM my-f-13 my-3 mt-0 pb-0 text-center co-sa-1">گزارش گیری بین دو تاریخ
+
+                    <x-play url="https://digiaparteman.ir/help/%D9%87%D8%B2%DB%8C%D9%86%D9%87-%D9%87%D8%A7%DB%8C-%D8%B9%D9%85%D9%88%D9%85%DB%8C-%D9%88-%D8%AE%D8%B5%D9%88%D8%B5%DB%8C-%D9%88-%D9%BE%D8%B1%D8%AF%D8%A7%D8%AE%D8%AA%DB%8C-%D9%87%D8%A7"></x-play>
+
+
+    </p>
     <hr>
     <div dir="rtl" class="d-flex justify-content-between align-content-center">
         <div class="mb-3 mx-1">
@@ -18,7 +23,10 @@
 </div>
 
 <div class="page-report-show shadow page-open bg-white rounded-2 p-2">
-    <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">اطلاعات دریافت شده</p>
+    <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">اطلاعات دریافت شده
+        <x-play url="https://digiaparteman.ir/help/%D9%87%D8%B2%DB%8C%D9%86%D9%87-%D9%87%D8%A7%DB%8C-%D8%B9%D9%85%D9%88%D9%85%DB%8C-%D9%88-%D8%AE%D8%B5%D9%88%D8%B5%DB%8C-%D9%88-%D9%BE%D8%B1%D8%AF%D8%A7%D8%AE%D8%AA%DB%8C-%D9%87%D8%A7"></x-play>
+
+    </p>
     <hr>
     @if (isset($valAI))
         <div class="d-flex justify-content-end align-items-center">
@@ -70,7 +78,9 @@
 @if(isset($valAI))
     <div class="page-ai-for-report page-open bg-white rounded-2 p-2">
 
-        <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">تحلیل داده های گزارش شده</p>
+        <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">تحلیل داده های گزارش شده
+            <x-play url="https://digiaparteman.ir/help/%D8%A2%D9%BE%D8%AF%DB%8C%D8%AA-%D9%86%D8%B3%D8%AE%D9%87-0.3.3-%D9%86%D8%B1%D9%85-%D8%A7%D9%81%D8%B2%D8%A7%D8%B1-%D8%AF%DB%8C%D8%AC%DB%8C%D8%AA%D8%A7%D9%84-%D8%A2%D9%BE%D8%A7%D8%B1%D8%AA%D9%85%D8%A7%D9%86"></x-play>
+        </p>
         <hr>
         <div class=" p-1" >
             <div>

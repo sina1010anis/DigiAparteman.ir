@@ -4,7 +4,8 @@
 
 
 <x-base>
-    <x-title-page title="بدهی ساکنین" desc="بدهی های عمومی و خصوصی ثبت شده به توسط مدیریت ساختمان" icon="bi-cash"></x-title-page>
+
+    <x-title-page url="https://digiaparteman.ir/help/%D8%A8%D8%AF%D9%87%DB%8C-%D9%87%D8%A7%DB%8C-%D8%AF%D8%B3%D8%AA%DB%8C" title="بدهی ساکنین" desc="بدهی های عمومی و خصوصی ثبت شده به توسط مدیریت ساختمان" icon="bi-cash"></x-title-page>
     @if(is_acco())
 
         <x-btn-page>
@@ -255,16 +256,21 @@
     @endif
         <div class="new-cost-public-page-3 shadow bo-sa-1 page-open bg-white rounded-2 p-2">
 
-            <p class="my-font-IYM my-f-13 mb-0 pb-0 text-center co-sa-1">اخطار</p>
+            <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">اخطار
+
+
+                <x-play url="https://www.aparat.com/v/eyux2sr?startTime=222"></x-play>
+
+            </p>
             <hr>
             <div class=" p-1" style="max-height: 350px;">
-                <p class="my-font-IYM my-f-12" style="color: rgb(255, 0, 0)" dir="rtl" ><i class="bi bi-exclamation-circle mx-1 my-f-15-i"></i>لطفا موارد زیر را با دقت بخوانید سپس اقدادم به پرداخت کنید</p>
+                <p class="my-font-IYM my-f-12" style="color: rgb(255, 0, 0)" dir="rtl" ><i class="bi bi-exclamation-circle mx-1 my-f-15-i"></i>لطفا موارد زیر را با دقت بخوانید سپس اقدام به پرداخت کنید</p>
                 <p class="my-font-IYM my-f-12 co-sa-5" dir="rtl" ><i class="bi bi-exclamation-circle mt-2 mx-1 my-f-15-i"></i>بعد از وارد وارد کردن نام و شماره خود حتما در بخش توضیحات بنوسید "بابت هزینه بدهی دسته جمعی بوده است"</p>
                 <p class="my-font-IYM my-f-12 co-sa-5" dir="rtl" ><i class="bi bi-exclamation-circle mt-2 mx-1 my-f-15-i"></i>نام خود را حتما همان نام وارد شده در دیجیتال آپارتمان وارد کنید</p>
                 <p class="my-font-IYM my-f-12 co-sa-5" dir="rtl" ><i class="bi bi-exclamation-circle mt-2 mx-1 my-f-15-i"></i>شماره خود را حتما همان شماره وارد شده در دیجیتال آپارتمان وارد کنید</p>
                 <p class="my-font-IYM my-f-12 co-sa-5" dir="rtl" ><i class="bi bi-exclamation-circle mt-2 mx-1 my-f-15-i"></i>درصورت پرداخت موفق و پیام کسر از حساب ارسال شده لطفا روی دکمه پرداخت شد هزینه مربوطه کلیک کنید تا مدیریت حسابداری یا مدیریت اصلی پرداخت شما را برسی و سپس تایید کند</p>
                 <button type="button" class="btn-sa-vvl btn-lg mx-2" @click="cls_pages">بستن<i class="bi bi-x-lg my-f-13-i" style="position: relative;top:2px"></i> </button>
-                <a target="_block" :href="'{{myWorld()->link_pay}}?amount='+price_debt" class="btn-sa-vvl text-decoration-none"> <i class="bi bi-cash"></i>  پرداخت </a>         </div>
+                <a target="_block" :href="'{{myWorld()->link_pay}}?amount='+price_debt+0" class="btn-sa-vvl text-decoration-none"> <i class="bi bi-cash"></i>  پرداخت </a>         </div>
 
         </div>
         <div class="new-cost-public-page-13 shadow bo-sa-1 page-open bg-white rounded-2 p-2">
@@ -294,7 +300,12 @@
     @if (is_acco())
         <div class="new-cost-public-page-5 page-open bg-white rounded-2 p-2 z-3">
 
-            <p class="my-font-IYM my-f-13 py-2 mb-0 text-center co-sa-1">نمایش درخواست برسی پرداختی های ساختمان</p>
+            <p class="my-font-IYM my-f-13 py-2 mb-0 text-center co-sa-1">نمایش درخواست برسی پرداختی های ساختمان
+
+                <x-play url="https://digiaparteman.ir/help/%D8%A8%D8%AF%D9%87%DB%8C-%D9%87%D8%A7%DB%8C-%D8%AF%D8%B3%D8%AA%DB%8C"></x-play>
+
+
+            </p>
             <hr>
             <div  class=" p-1 overflow-y-scroll" style="max-height: 100%;height: 350px;min-height: auto">
                 @forelse ($payments as $pay)

@@ -5,7 +5,7 @@
             <i class="bi {{$icon}} co-sa-1" style="font-size: 25px"></i>
         </span>
         <div class="d-flex flex-column mx-2">
-            <span class="my-font-IYM my-f-11 co-sa-1">{{$title}}</span>
+            <span class="my-font-IYM my-f-11 co-sa-1">{{$title}}@if (isset($url)) <x-play url="{{$url}}"></x-play> @endif</span>
             <span class="my-font-IYL my-f-10 co-sa-1 mt-1">{{$desc}}</span>
         </div>
     </div>

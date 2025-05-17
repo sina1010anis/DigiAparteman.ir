@@ -14,7 +14,7 @@
 
     </x-base-bare>
 
-    <x-title-page title="درخواست های پرداختی من" desc="نمایش تمام درخواست های برسی پرداختی های انجام شده توسط مدیریت حسابداری یا مدیریت اصلی" icon="bi-list-check"></x-title-page>
+    <x-title-page url="https://www.aparat.com/v/eyux2sr?startTime=567" title="درخواست های پرداختی من" desc="نمایش تمام درخواست های برسی پرداختی های انجام شده توسط مدیریت حسابداری یا مدیریت اصلی" icon="bi-list-check"></x-title-page>
     <x-base-search>
         <x-form-search name="search_global" placeholder=" جستوجو بر اساس توضیحات ..." route="{{route('panel.cost.payments')}}"></x-form-search>
     </x-base-search>

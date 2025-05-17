@@ -11,7 +11,7 @@ class titlePage extends Component
     /**
      * Create a new component instance.
      */
-    public function __construct(public $title, public $desc, public $icon)
+    public function __construct(public $title, public $desc, public $icon, public $url = null)
     {
         //
     }

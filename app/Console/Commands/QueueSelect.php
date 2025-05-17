@@ -27,6 +27,6 @@ class QueueSelect extends Command
      */
     public function handle()
     {
-        Artisan::call('queue:work --queue=select');
+        Artisan::call('queue:work --queue=select --max-time=50');
     }
 }
