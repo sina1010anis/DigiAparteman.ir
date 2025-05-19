@@ -5,7 +5,7 @@
 <x-base>
 
 
-    <x-title-page title="ورودی خروجی ها" desc="نمایش تمامی ورودی خروجی های ساختمان من" icon="bi-aspect-ratio"></x-title-page>
+    <x-title-page url="https://digiaparteman.ir/help/%D9%86%DA%AF%D9%87%D8%A8%D8%A7%D9%86%DB%8C-%D8%B3%D8%A7%D8%AE%D8%AA%D9%85%D8%A7%D9%86" title="ورودی خروجی ها" desc="نمایش تمامی ورودی خروجی های ساختمان من" icon="bi-aspect-ratio"></x-title-page>
 
     @if (is_guard())
         <x-btn-page>
@@ -93,7 +93,11 @@
 
         <div class="new-cost-public-page-1 page-open bg-white rounded-2 p-4">
 
-            <p class="my-font-IYM my-f-12 mb-3 pb-0 text-center co-sa-1">ثبت ورودی جدید مجموعه</p>
+            <p class="my-font-IYM my-f-12 mb-3 pb-0 text-center co-sa-1">ثبت ورودی جدید مجموعه
+
+                <x-play url="https://digiaparteman.ir/help/%D9%86%DA%AF%D9%87%D8%A8%D8%A7%D9%86%DB%8C-%D8%B3%D8%A7%D8%AE%D8%AA%D9%85%D8%A7%D9%86"></x-play>
+
+            </p>
             <hr>
 
 

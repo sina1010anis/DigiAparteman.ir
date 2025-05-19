@@ -5,7 +5,7 @@
 
 <x-base>
 
-    <x-title-page title="درخواست رویداد" desc="ثبت درخواست رویداد جدید" icon="bi-person-workspace"></x-title-page>
+    <x-title-page url="https://www.aparat.com/v/ock4n4f?startTime=505" title="درخواست رویداد" desc="ثبت درخواست رویداد جدید" icon="bi-person-workspace"></x-title-page>
 
     <x-base-page-one>
         <x-slot:page>

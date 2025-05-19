@@ -11,7 +11,7 @@
 
     </x-base-bare>
 
-    <x-title-page title="پیام های مدیریت" desc="پیام های از سمت مدیریت برای ساختمان شما" icon="bi-person-lines-fill"></x-title-page>
+    <x-title-page url="https://digiaparteman.ir/help/%DA%AF%D9%81%D8%AA%D9%88%DA%AF%D9%88-%D8%B9%D9%85%D9%88%D9%85%DB%8C" title="پیام های مدیریت" desc="پیام های از سمت مدیریت برای ساختمان شما" icon="bi-person-lines-fill"></x-title-page>
 
     <x-base-search>
         <x-form-search name="search_global" placeholder="موضوع پیام مدیریت..." route="{{route('panel.chat.admin')}}"></x-form-search>
@@ -186,7 +186,10 @@
 
         <div class="new-cost-public-page-1 page-open bg-white rounded-2 p-4">
 
-            <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">ارسال پیام جدید</p>
+            <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">ارسال پیام جدید
+
+                <x-play url="https://digiaparteman.ir/help/%DA%AF%D9%81%D8%AA%D9%88%DA%AF%D9%88-%D8%B9%D9%85%D9%88%D9%85%DB%8C"></x-play>
+            </p>
             <hr>
 
             <form action="{{route('panel.admin.new.comment')}}" method="POST" >
@@ -311,7 +314,11 @@
         <div class="new-cost-public-page-4 page-open bg-white rounded-2 p-4">
 
 
-            <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">ساخت پیام آماده جدید</p>
+            <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">ساخت پیام آماده جدید
+                            <x-play url="https://www.aparat.com/v/ome1qz6?startTime=542"></x-play>
+
+
+            </p>
             <hr>
             <form action="{{route('panel.admin.new.comment.tempalate')}}" method="POST" >
                 @csrf

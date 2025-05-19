@@ -306,7 +306,12 @@
 
         <div v-if="data_delete_user.lenght != 0" class="new-cost-public-page-1 page-open bg-white rounded-2 p-2 pt-0">
 
-            <p class="my-font-IYM my-f-13 my-2 pb-0 text-center co-sa-1">اخطار</p>
+            <p class="my-font-IYM my-f-13 my-2 pb-0 text-center co-sa-1">اخطار
+
+                                    <x-play url="https://www.aparat.com/v/mwut63l?startTime=398"></x-play>
+
+
+            </p>
             <hr>
             <div class=" p-1" style="max-height: 100%;">
                 <p class="my-font-IYL my-f-12" dir="rtl" style="color: rgb(255, 0, 0)"><i class="bi bi-exclamation-diamond mx-1 my-f-15-i"></i> آیا از حذف کاربر با نام  @{{data_delete_user.name}} و شماره  @{{data_delete_user.mobile}} اطمینان دارید؟</p>
@@ -399,7 +404,10 @@
         @if(is_admin_org())
 
             <div class="new-cost-public-page-8 bo-sa-1 shadow page-open bg-white rounded-2 p-2 z-3">
-                <p class="my-font-IYM my-f-13 mb-0 pb-0 text-center co-sa-1 mb-2">ایجاد ساکن جدید</p>
+                <p class="my-font-IYM my-f-13 mb-0 pb-0 text-center co-sa-1 mb-2">ایجاد ساکن جدید
+                                        <x-play url="https://digiaparteman.ir/help/%D8%A7%D9%81%D8%B2%D9%88%D8%AF%D9%86-%DA%A9%D8%A7%D8%B1%D8%A8%D8%B1-%D8%AA%D8%BA%DB%8C%DB%8C%D8%B1-%D8%B3%D8%B1%D9%88%DB%8C%D8%B3"></x-play>
+
+                </p>
                 <hr>
                 <form dir="rtl"  action="{{route('panel.admin.new.user')}}" method="post">
                     @csrf
@@ -530,7 +538,11 @@
 
             </div>
             <div v-if="data_bills" class="new-cost-public-page-18 bo-sa-1 shadow page-open bg-white rounded-2 p-2 z-3">
-                <p class="my-font-IYM my-f-13 mb-0 pb-0 text-center co-sa-1 mb-2">میزان پرداختی بر اساس روز های باقی مانده برای یک کاربر</p>
+                <p class="my-font-IYM my-f-13 mb-0 pb-0 text-center co-sa-1 mb-2">میزان پرداختی بر اساس روز های باقی مانده برای یک کاربر
+
+                    <x-play url="https://digiaparteman.ir/help/%D8%A7%D9%81%D8%B2%D9%88%D8%AF%D9%86-%DA%A9%D8%A7%D8%B1%D8%A8%D8%B1-%D8%AA%D8%BA%DB%8C%DB%8C%D8%B1-%D8%B3%D8%B1%D9%88%DB%8C%D8%B3"></x-play>
+
+                </p>
                 <hr>
                 <div class=" p-3 rounded-1 bg-sa-4 d-flex justify-content-between align-items-center my-3" dir="rtl">
                     <span class="mx-1 my-font-IYL my-f-11 co-sa-1">مقدار پرداختی هر کاربر در پلن شما</span>
@@ -603,7 +615,10 @@
 
             </div>
             <div class="new-cost-public-page-4 bo-sa-1 shadow page-open bg-white rounded-2 p-2 z-3">
-                <p class="my-font-IYM my-f-13 mb-0 pb-0 text-center co-sa-1 mb-2">افزودن ساکنین با اکسل </p>
+                <p class="my-font-IYM my-f-13 mb-0 pb-0 text-center co-sa-1 mb-2">افزودن ساکنین با اکسل
+                                                            <x-play url="https://digiaparteman.ir/help/%D8%A7%D9%81%D8%B2%D9%88%D8%AF%D9%86-%DA%A9%D8%A7%D8%B1%D8%A8%D8%B1-%D8%AA%D8%BA%DB%8C%DB%8C%D8%B1-%D8%B3%D8%B1%D9%88%DB%8C%D8%B3"></x-play>
+
+                </p>
                 <hr>
                 <div dir="rtl">
                     @csrf
@@ -659,7 +674,11 @@
             </div>
 
             <div class="new-cost-public-page-6 bo-sa-1 shadow page-open bg-white rounded-2 p-2 z-3">
-                <p class="my-font-IYM my-f-13 mb-0 pb-0 text-center co-sa-1 mb-2">اضافه کردن اطلاعات کاربران با اکسل</p>
+                <p class="my-font-IYM my-f-13 mb-0 pb-0 text-center co-sa-1 mb-2">اضافه کردن اطلاعات کاربران با اکسل
+
+                                                            <x-play url="https://digiaparteman.ir/help/%D8%A7%D9%81%D8%B2%D9%88%D8%AF%D9%86-%DA%A9%D8%A7%D8%B1%D8%A8%D8%B1-%D8%AA%D8%BA%DB%8C%DB%8C%D8%B1-%D8%B3%D8%B1%D9%88%DB%8C%D8%B3"></x-play>
+
+                </p>
                 <hr>
                 <div dir="rtl">
                     @csrf
@@ -879,7 +898,11 @@
             </div>
 
             <div class="new-cost-public-page-9 bo-sa-1 shadow page-open bg-white rounded-2 p-2 z-3" style="height: auto">
-                <p class="my-font-IYM my-f-13 mb-0 pb-0 text-center co-sa-1 mb-2">تایید دریافت خروجی</p>
+                <p class="my-font-IYM my-f-13 mb-0 pb-0 text-center co-sa-1 mb-2">تایید دریافت خروجی
+                                        <x-play url="https://digiaparteman.ir/help/%D8%A7%D9%81%D8%B2%D9%88%D8%AF%D9%86-%DA%A9%D8%A7%D8%B1%D8%A8%D8%B1-%D8%AA%D8%BA%DB%8C%DB%8C%D8%B1-%D8%B3%D8%B1%D9%88%DB%8C%D8%B3"></x-play>
+
+
+                </p>
                 <hr>
                 <div class="w-100 h-100 p-1 rounded-1" >
                     <div class="my-f-11 my-font-IYL co-sa-2 my-1 text-end" style="line-height: 25px">

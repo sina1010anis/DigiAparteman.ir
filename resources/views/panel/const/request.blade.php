@@ -26,7 +26,7 @@
 <x-base>
     @if (CheckCountCostRequest())
 
-        <x-title-page title="ایجاد درخواست" desc="ایجاد درخواست جدید برای هزینه" icon="bi-gear"></x-title-page>
+        <x-title-page url="https://digiaparteman.ir/help/%D8%AF%D8%B1%D8%AE%D9%88%D8%A7%D8%B3%D8%AA-%D9%87%D8%A7" title="ایجاد درخواست" desc="ایجاد درخواست جدید برای هزینه" icon="bi-gear"></x-title-page>
 
         <x-base-page-one>
             <x-slot:page>

@@ -6,7 +6,7 @@
 <x-base>
 
 
-    <x-title-page title="رویداد های ساختمان" desc="تمام رویداد های ساختمان شما" icon="bi-calendar-range"></x-title-page>
+    <x-title-page url="https://www.aparat.com/v/mwut63l?startTime=30" title="رویداد های ساختمان" desc="تمام رویداد های ساختمان شما" icon="bi-calendar-range"></x-title-page>
 
     <x-btn-page class="z-100">
         @if (is_event())
@@ -44,7 +44,11 @@
 
             <div class="new-cost-public-page-1 page-open bg-white rounded-2 p-4 pt-0">
 
-                <p class="my-font-IYM my-f-13 my-2 pb-0 text-center co-sa-1">ایجاد رویداد عمومی جدید برای ساختمان</p>
+                <p class="my-font-IYM my-f-13 my-2 pb-0 text-center co-sa-1">ایجاد رویداد عمومی جدید برای ساختمان
+
+                    <x-play url="https://www.aparat.com/v/mwut63l?startTime=30"></x-play>
+
+                </p>
                 <hr>
                 <script>
                     function separateNum(value, input) {
@@ -172,8 +176,11 @@
 
         <div class="new-cost-public-page-2 page-open bg-white rounded-2 p-4">
 
-            <p class="my-font-IYM my-f-13 mb-0 pb-0 text-center co-sa-1">همه رویداد های ساختمان من</p>
-            <p class="my-font-IYL my-f-12 mt-2 pt-0 text-center co-sa-1">مشخصات رویداد</p>
+            <p class="my-font-IYM my-f-13 mb-2 pb-0 text-center co-sa-1">همه رویداد های ساختمان من
+
+                <x-play url="https://www.aparat.com/v/mwut63l?startTime=30"></x-play>
+
+            </p>
             <hr>
 
 

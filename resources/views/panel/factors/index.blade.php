@@ -14,7 +14,7 @@
 
     </x-base-bare>
 
-    <x-title-page title="فاکتور های ما" desc="نمایش تمام فاکتور های ساختمان شما" icon="bi-credit-card-2-back"></x-title-page>
+    <x-title-page url="https://www.aparat.com/v/mwut63l?startTime=844" title="فاکتور های ما" desc="نمایش تمام فاکتور های ساختمان شما" icon="bi-credit-card-2-back"></x-title-page>
     <x-base-search>
         <x-form-search name="search_global" placeholder=" جستوجو بر اساس کد ارسال درگاه ..." route="{{route('panel.factors.index')}}"></x-form-search>
     </x-base-search>

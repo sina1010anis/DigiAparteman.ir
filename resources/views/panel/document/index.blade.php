@@ -6,7 +6,7 @@
     <x-base>
 
 
-        <x-title-page title="اسناد ساختمان" desc="تمامی اسناد ساختمان شما" icon="bi-files"></x-title-page>
+        <x-title-page url="https://www.aparat.com/v/mwut63l?startTime=539" title="اسناد ساختمان" desc="تمامی اسناد ساختمان شما" icon="bi-files"></x-title-page>
 
         <x-btn-page>
             @if (is_admin_org())
@@ -296,7 +296,11 @@
 
         <div class="new-cost-public-page-4 page-open bg-white rounded-2 p-2 z-3">
 
-            <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">نمایش زونکن مورد نظر </p>
+            <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">نمایش زونکن مورد نظر
+
+                                <x-play url="https://www.aparat.com/v/mwut63l?startTime=539"></x-play>
+
+            </p>
             <hr>
             <div v-if="data_bill.length > 0" class=" p-1 overflow-y-scroll" style="max-height: 100%;height: 350px;min-height: auto">
                 <div v-for="(bill, index) in data_bill" :key="index" class="w-100 p-2 my-2 bo-sa-1 rounded-1">
@@ -511,8 +515,11 @@
 
         <div class="new-cost-public-page-9 page-open bg-white rounded-2 p-2">
 
-            <p class="my-font-IYM my-f-13 mb-0 pb-0 text-center co-sa-1">ایجاد زونکن جدید برای ساختمان</p>
-            <p class="my-font-IYL my-f-12 mt-2 pt-0 text-center co-sa-1">مشخصات زونکن</p>
+            <p class="my-font-IYM my-f-13 mb-2 pb-0 text-center co-sa-1">ایجاد زونکن جدید برای ساختمان
+
+                <x-play url="https://www.aparat.com/v/mwut63l?startTime=539"></x-play>
+
+            </p>
             <hr>
 
             <form action="{{route('panel.zun.new')}}" method="POST">
@@ -544,7 +551,11 @@
 
         <div class="new-cost-public-page-10 page-open bg-white rounded-2 p-2 z-3" style="max-height: 100%;!important">
 
-            <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">جستوجو زونکن</p>
+            <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">جستوجو زونکن
+
+                                <x-play url="https://www.aparat.com/v/mwut63l?startTime=539"></x-play>
+
+            </p>
 
             <hr>
 
@@ -554,7 +565,11 @@
 
         <div class="new-cost-public-page-11 page-open bg-white rounded-2 p-2 z-3">
 
-            <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">جستوجو اسناد</p>
+            <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">جستوجو اسناد
+
+                                <x-play url="https://www.aparat.com/v/mwut63l?startTime=539"></x-play>
+
+            </p>
             <hr>
 
             <div  v-if="data_bill.length > 0" class=" p-1 overflow-y-scroll" style="max-height: 100%;height: 550px;min-height: auto">

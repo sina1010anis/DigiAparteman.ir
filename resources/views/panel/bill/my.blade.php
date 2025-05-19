@@ -6,7 +6,7 @@
 <x-base>
 
 
-    <x-title-page title="قبوض شخصی" desc="تمامی قبض های ثبت شده توسط شما" icon="bi-ticket-perforated"></x-title-page>
+    <x-title-page url="https://digiaparteman.ir/help/%DB%8C%D8%A7%D8%AF%D8%AF%D8%A7%D8%B4%D8%AA-%D8%B4%D8%AE%D8%B5%DB%8C-%D9%82%D8%A8%D9%88%D8%B6-%D8%B4%D8%AE%D8%B5%DB%8C" title="قبوض شخصی" desc="تمامی قبض های ثبت شده توسط شما" icon="bi-ticket-perforated"></x-title-page>
 
     <x-btn-page>
         <span class="w-100 my-1 w-100 h-100 bg-sa-4 ite-menu-list p-1 rounded-1 d-flex justify-content-between  align-items-center">
@@ -169,7 +169,11 @@
 
         <div class="new-cost-public-page-1 page-open bg-white rounded-2 p-2">
 
-            <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">ایجاد قبض شخصی جدید برای شما</p>
+            <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">ایجاد قبض شخصی جدید برای شما
+
+                <x-play url="https://digiaparteman.ir/help/%DB%8C%D8%A7%D8%AF%D8%AF%D8%A7%D8%B4%D8%AA-%D8%B4%D8%AE%D8%B5%DB%8C-%D9%82%D8%A8%D9%88%D8%B6-%D8%B4%D8%AE%D8%B5%DB%8C"></x-play>
+
+            </p>
             <hr>
 
             <script>

@@ -4,7 +4,7 @@
 
 <x-base>
 
-        <x-title-page title="بستر های پشتیبانی" desc="نمایش تمامی بستر های پشتیبانی من" icon="bi-headset"></x-title-page>
+        <x-title-page url="https://digiaparteman.ir/help/%D8%A8%D8%AE%D8%B4-%D9%BE%D8%B4%D8%AA%DB%8C%D8%A8%D8%A7%D9%86%DB%8C-%D8%AF%D8%A7%D8%AE%D9%84-%D9%BE%D9%86%D9%84-%D9%88-%D8%A8%D8%AE%D8%B4-%D8%A2%D9%85%D9%88%D8%B2%D8%B4-%D9%87%D8%A7" title="بستر های پشتیبانی" desc="نمایش تمامی بستر های پشتیبانی من" icon="bi-headset"></x-title-page>
         <x-btn-page>
             <span @click="open_new_tiket" class="w-100 my-1 w-100 p-1 h-100 bg-sa-4 ite-menu-list rounded-1 d-flex justify-content-between  align-items-center">
                 <i class="bi bi-plus-lg mx-2 co-sa-1  my-f-15"></i>
@@ -108,7 +108,10 @@
 
     <div class="new-cost-public-page-1 page-open bg-white rounded-2 p-4">
 
-        <p class="my-font-IYM my-f-12 mb-3 pb-0 text-center co-sa-1">ایجاد بستر جدید</p>
+        <p class="my-font-IYM my-f-12 mb-3 pb-0 text-center co-sa-1">ایجاد بستر جدید
+            <x-play url="https://digiaparteman.ir/help/%D8%A8%D8%AE%D8%B4-%D9%BE%D8%B4%D8%AA%DB%8C%D8%A8%D8%A7%D9%86%DB%8C-%D8%AF%D8%A7%D8%AE%D9%84-%D9%BE%D9%86%D9%84-%D9%88-%D8%A8%D8%AE%D8%B4-%D8%A2%D9%85%D9%88%D8%B2%D8%B4-%D9%87%D8%A7"></x-play>
+
+        </p>
         <hr>
 
 
@@ -262,7 +265,11 @@
 
             <div class="new-cost-public-page-3 page-open bg-white rounded-2 p-2">
 
-                <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">جزئیات درخواست</p>
+                <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">جزئیات درخواست
+
+                    <x-play url="https://www.aparat.com/dashboard/videostat/ywdg664"></x-play>
+
+                </p>
                 <hr>
                 <div class=" p-1" style="max-height: 350px;">
                     <p class="my-font-IYM my-f-13 co-sa-1 mt-2" dir="rtl" >توضیحات درخواست:</p>
@@ -278,7 +285,7 @@
                         @endif
                     </p>
                     <div class="p-3 bo-sa-1 rounded-1 mt-2">
-                        <p class="my-font-IYL my-f-11 co-sa-1" dir="rtl" >وضعیت درخواست: <span class="p-1 rounded-1 bg-sa-4">{{$user->status}}</span></p>
+                        <p class="my-font-IYM my-f-11 co-sa-1" dir="rtl" >وضعیت درخواست: <span class="p-1 rounded-1 co-sa-1 my-font-IYL bg-sa-4">{{$user->status}}</span></p>
 
                         <div class="progress mt-3 mb-3">
                             @if ($user->status == 'برسی دیجیتال آپارتمان')
@@ -330,7 +337,9 @@
 
     <div class="new-cost-public-page-4 page-open bg-white rounded-2 p-2">
 
-        <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">چت با هوش مصنوعی دیجیتال آپارتمان برای پشتیبانی</p>
+        <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">چت با هوش مصنوعی دیجیتال آپارتمان برای پشتیبانی
+            <x-play url="https://digiaparteman.ir/help/%D8%A2%D9%BE%D8%AF%DB%8C%D8%AA-%D9%86%D8%B3%D8%AE%D9%87-0.2.5-%D9%86%D8%B1%D9%85-%D8%A7%D9%81%D8%B2%D8%A7%D8%B1-%D8%AF%DB%8C%D8%AC%DB%8C%D8%AA%D8%A7%D9%84-%D8%A2%D9%BE%D8%A7%D8%B1%D8%AA%D9%85%D8%A7%D9%86"></x-play>
+        </p>
         <hr>
         <div class=" p-1" >
             <div>

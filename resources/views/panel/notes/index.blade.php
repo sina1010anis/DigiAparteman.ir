@@ -14,7 +14,7 @@
 
     </x-base-bare>
 
-    <x-title-page title="یادداشت های شخصی" desc="یادداشت های شخصی شما" icon="bi-journal-text"></x-title-page>
+    <x-title-page url="https://digiaparteman.ir/help/%DB%8C%D8%A7%D8%AF%D8%AF%D8%A7%D8%B4%D8%AA-%D8%B4%D8%AE%D8%B5%DB%8C-%D9%82%D8%A8%D9%88%D8%B6-%D8%B4%D8%AE%D8%B5%DB%8C" title="یادداشت های شخصی" desc="یادداشت های شخصی شما" icon="bi-journal-text"></x-title-page>
 
     <x-base-search>
         <x-form-search name="search_global" placeholder="موضوع یادداشت..." route="{{route('panel.notes.index')}}"></x-form-search>
@@ -198,7 +198,11 @@
 
     <div class="new-cost-public-page-1 page-open bg-white rounded-2 p-4">
 
-        <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">ایجاد یادداشت جدید</p>
+        <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">ایجاد یادداشت جدید
+
+            <x-play url="https://digiaparteman.ir/help/%DB%8C%D8%A7%D8%AF%D8%AF%D8%A7%D8%B4%D8%AA-%D8%B4%D8%AE%D8%B5%DB%8C-%D9%82%D8%A8%D9%88%D8%B6-%D8%B4%D8%AE%D8%B5%DB%8C"></x-play>
+
+        </p>
         <hr>
 
         <form action="{{route('panel.notes.new')}}" method="POST" >

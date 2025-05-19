@@ -5,7 +5,7 @@
 
 <x-base>
 
-    <x-title-page title="درخواست های رای گیری" desc="درخواست های ثبت شده کاربر برای رای گیری تغییر نقش" icon="bi-envelope-open"></x-title-page>
+    <x-title-page url="https://www.aparat.com/v/ock4n4f?startTime=307" title="درخواست های رای گیری" desc="درخواست های ثبت شده کاربر برای رای گیری تغییر نقش" icon="bi-envelope-open"></x-title-page>
 
     <x-btn-page>
         <span  @click="open_new_request_vote" class="w-100 my-1 p-1 w-100 h-100 bg-sa-4 ite-menu-list rounded-1 d-flex justify-content-between  align-items-center">

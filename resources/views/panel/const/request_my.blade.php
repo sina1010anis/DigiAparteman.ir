@@ -5,7 +5,7 @@
 
 <x-base>
 
-    <x-title-page title="درخواست های شما" desc="نمایش تمام درخواست های شما" icon="bi-card-checklist"></x-title-page>
+    <x-title-page url="https://www.aparat.com/v/ock4n4f?startTime=192" title="درخواست های شما" desc="نمایش تمام درخواست های شما" icon="bi-card-checklist"></x-title-page>
 
     <x-btn-page>
         <span @click="status_print = true" class="w-100 my-1 w-100 p-1 h-100 bg-sa-4 ite-menu-list rounded-1 d-flex justify-content-between  align-items-center">
