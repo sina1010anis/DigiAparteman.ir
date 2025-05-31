@@ -7,6 +7,7 @@ use App\Http\Requests\BodyRequest;
 use App\Http\Requests\EditAdmin;
 use App\Http\Requests\EditUserInAdmin;
 use App\Http\Requests\IdRequest;
+use App\Http\Requests\LicRequest;
 use App\Http\Requests\LoginUser;
 use App\Http\Requests\LoginUserRequest;
 use App\Http\Requests\NewArtInAdmin;
@@ -46,6 +47,47 @@ class AdminController extends Controller
 {
 
     use RedirectRequest;
+
+    public function newLicence($token, LicRequest $lic)
+    {
+
+        if (!admin()->check()) {
+
+            return redirect()->route('admin.login', ['token' => myAdmin()->token])->with('error_page', 'خطای اعتباری');
+
+        }
+
+        IndexFooterLicence::create([
+            'title' => $lic->title,
+            'body' => $lic->body,
+        ]);
+
+        return $this->redirectBackNewOk();
+
+    }
+
+    public function deleteLicence($token, $id, DeleteForId $delete)
+    {
+
+
+        if (!admin()->check()) {
+
+            return redirect()->route('admin.login', ['token' => myAdmin()->token])->with('error_page', 'خطای اعتباری');
+
+        }
+
+        if (HasCost::check($id, IndexFooterLicence::class)) {
+
+            $delete->delete(IndexFooterLicence::class, $id);
+
+            return $this->redirectBackDeleteOk();
+
+        }
+
+        return $this->redirectBackError();
+
+
+    }
 
     public function showAdmin($token, EditAdmin $request)
     {

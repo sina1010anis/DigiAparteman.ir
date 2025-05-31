@@ -750,6 +750,10 @@ Route::prefix('admin/{token}')->as('admin.')->controller(AdminAdminController::c
 
         Route::get('/panel', 'showPanel')->name('show.panel');
 
+        Route::get('/delete/licence/{id}', 'deleteLicence')->name('delete.licence');
+
+        Route::post('/new/licence', 'newLicence')->name('new.licence');
+
         Route::get('/licence', 'showLicence')->name('licence');
 
         Route::get('/crm', 'showCRM')->name('crm');

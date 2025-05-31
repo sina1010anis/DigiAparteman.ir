@@ -92,8 +92,8 @@
         </div>
 
         <button type="button" class="btn-sa-vl btn-lg mx-2" @click="send_data_for_edit_admin('{{myAdmin()->token}}')">جدید <i class="bi bi-check-lg my-f-13-i" style="position: relative;top:2px"></i> </button>
+        <button type="button" class="btn-sa-l btn-lg mx-2" @click="safe_password">رمز ایمن <i class="bi bi-key my-f-13-i" style="position: relative;top:2px"></i> </button>
         <button type="button" class="btn-sa-vvl btn-lg mx-2" @click="cls_pages">بستن <i class="bi bi-x-lg my-f-13-i" style="position: relative;top:2px"></i> </button>
-        <button type="button" class="btn-sa-l btn-lg mx-2" @click="test">رمز ایمن <i class="bi bi-key my-f-13-i" style="position: relative;top:2px"></i> </button>
 
     </div>
 
@@ -156,7 +156,24 @@
 
     </div>
 
+    <div class="new-cost-public-page-5 page-open bg-white rounded-2 p-2 page-open-sm shadow-error">
 
+        <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">نمایش پسور ایمن</p>
+        <hr>
+        <div class=" p-1" style="max-height: 350px;">
+
+            <div class="p-2 rounded-1 bg-sa-4 d-flex justify-content-between align-items-center my-1" >
+
+                <p class="my-font-IYM my-f-11 co-sa-2"><span id="safe_pass">@{{safe_pass}}</span> <i class="bi bi-copy mx-1 my-pointer" @click="copy_txt('safe_pass')"></i></p>
+                <p class="my-font-IYB my-f-11 co-sa-1">پسور ایمن: </p>
+
+            </div>
+
+
+            <button type="button" class="btn-sa-vvl btn-lg mx-2" @click="cls_pages_go_to_password">بستن <i class="bi bi-x-lg my-f-13-i" style="position: relative;top:2px"></i> </button>
+        </div>
+
+    </div>
 </x-page-alert>
 
 @endsection

@@ -177,6 +177,7 @@ const app = createApp({
         user_local:'',
         pass_local:'',
         user_new:'',
+        safe_pass:'',
         pass_new:'',
         id_if_mode:[],
         data_new_admin:[],
@@ -389,6 +390,45 @@ const app = createApp({
         SectionSearchSaveCost,
     },
     methods:{
+        cls_pages_go_to_password()
+        {
+            $('.new-cost-public-page-5').fadeOut()
+            this.safe_pass = ''
+
+        },
+        safe_password()
+        {
+
+            const password = this.password(16)
+
+            this.safe_pass = password
+
+            $('.new-cost-public-page-5').fadeIn()
+
+
+        },
+        password(length = 16) {
+            const charset = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+-=[]{}|;:,.<>?';
+            const password = [];
+            const array = new Uint32Array(length);
+            window.crypto.getRandomValues(array);
+
+            for (let i = 0; i < length; i++) {
+                const index = array[i] % charset.length;
+                password.push(charset.charAt(index));
+            }
+
+            return password.join('');
+        },
+        open_new_lic()
+        {
+
+
+
+            $('.box-hiden').fadeIn()
+            $('.new-cost-public-page-1').fadeIn()
+
+        },
         cls_pages_go_to_admin()
         {
 
