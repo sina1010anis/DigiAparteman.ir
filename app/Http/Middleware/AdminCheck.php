@@ -27,7 +27,7 @@ class AdminCheck
 
         }
 
-        return redirect()->route('index');
+        return redirect()->route('index.index');
 
     }
 }

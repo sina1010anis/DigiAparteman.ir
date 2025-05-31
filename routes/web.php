@@ -750,7 +750,13 @@ Route::prefix('admin/{token}')->as('admin.')->controller(AdminAdminController::c
 
         Route::get('/panel', 'showPanel')->name('show.panel');
 
+        Route::get('/licence', 'showLicence')->name('licence');
+
         Route::get('/crm', 'showCRM')->name('crm');
+
+        Route::get('/login_admin', 'showLogin')->name('login_admin');
+
+        Route::post('/edit_admin', 'showAdmin')->name('edit_admin');
 
         Route::post('/new/crm', 'newCRM')->name('new.crm');
 

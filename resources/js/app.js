@@ -20,6 +20,7 @@ import axios from 'axios';
 import arraySort from 'array-sort'
 import AOS from 'aos';
 import 'aos/dist/aos.css';
+import { QUARTER_PI } from 'chart.js/helpers';
 
 const app = createApp({
     data:()=>({
@@ -173,7 +174,12 @@ const app = createApp({
 
         },
         value_if_mode_cost_add_user:'',
+        user_local:'',
+        pass_local:'',
+        user_new:'',
+        pass_new:'',
         id_if_mode:[],
+        data_new_admin:[],
         data_search_event:[],
         data_chart_report:[],
         data_edit_user_by:[],
@@ -383,6 +389,65 @@ const app = createApp({
         SectionSearchSaveCost,
     },
     methods:{
+        cls_pages_go_to_admin()
+        {
+
+            $('.page-open').fadeOut()
+
+            setTimeout(function () {
+                window.location.href = '/';
+            }, 2000);
+
+
+        },
+        copy_txt(id)
+        {
+
+            const text = document.getElementById(id).innerText
+
+            navigator.clipboard.writeText(text)
+
+        },
+        cls_pages_ones_in()
+        {
+            $('.new-cost-public-page-3').fadeOut()
+        },
+        send_data_for_edit_admin(token)
+        {
+            if (this.pass_local != '' && this.pass_new != '' && this.user_local != '' && this.user_new != '') {
+
+                axios.post('/admin/'+token+'/edit_admin', {'p_l':this.pass_local, 'p_n':this.pass_new, 'u_l':this.user_local, 'u_n':this.user_new}).then((res)=>{
+
+                if (res.data == '404') {
+
+                    $('.new-cost-public-page-2').fadeIn()
+
+                    return
+
+                } else {
+
+                    if (Array.isArray(res.data)) {
+
+                        this.data_new_admin = res.data
+
+                        $('.new-cost-public-page-4').fadeIn()
+
+                        return
+
+                    }
+
+                }
+
+                }).catch(()=>{
+
+                    $('.page-error').fadeIn();
+
+                })
+
+            }else {
+                $('.new-cost-public-page-3').fadeIn()
+            }
+        },
         send_new_chat_ai_help_for_panel()
         {
             if (this.msg_ai != '') {
@@ -1168,6 +1233,13 @@ const app = createApp({
                 return false;
 
             }
+
+        },
+        open_login_admin()
+        {
+            $('.box-hiden').fadeIn();
+
+            $('.new-cost-public-page-1').fadeIn();
 
         },
         open_help_admin(id, token)

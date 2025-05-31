@@ -16,7 +16,7 @@
         </div>
     </div>
 
-    <div class="page-error page-open bg-white rounded-2 p-2  page-open-sm shadow-error">
+    <div class="page-error page-open bg-white rounded-2 p-2  page-open-sm shadow-error " style="z-index: 100">
 
         <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1" >خطا در انجام عملیات</p>
         <hr>

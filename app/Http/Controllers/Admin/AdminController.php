@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BodyRequest;
+use App\Http\Requests\EditAdmin;
 use App\Http\Requests\EditUserInAdmin;
 use App\Http\Requests\IdRequest;
 use App\Http\Requests\LoginUser;
@@ -15,6 +16,7 @@ use App\Models\Articel;
 use App\Models\CommentTiket;
 use App\Models\CRM;
 use App\Models\DocumentZarinpal;
+use App\Models\IndexFooterLicence;
 use App\Models\MenuAdmin;
 use App\Models\Plane;
 use App\Models\Support;
@@ -44,6 +46,79 @@ class AdminController extends Controller
 {
 
     use RedirectRequest;
+
+    public function showAdmin($token, EditAdmin $request)
+    {
+
+        if (!admin()->check()) {
+
+            return redirect()->route('admin.login', ['token' => myAdmin()->token])->with('error_page', 'خطای اعتباری');
+
+        }
+
+        $new_password = $request->p_n;
+
+        $local_password = $request->p_l;
+
+        $new_user = $request->u_n;
+
+        $local_user = $request->u_l;
+
+        $has_admin = Admin::where(['username' => md5($local_user), 'password' => md5($local_password)])->exists();
+
+
+        if ($has_admin) {
+
+            $new_token = md5(str()->password(25));
+
+            Admin::whereId(1)->update(['username' => md5($new_user), 'password' => md5($new_password), 'token' => $new_token]);
+
+            admin()->logout();
+
+            return [$new_token, $new_user, $new_password];
+
+        } else {
+
+            return '404';
+
+        }
+
+        return false;
+
+    }
+
+    public function showLogin($token)
+    {
+
+        if (!admin()->check()) {
+
+            return redirect()->route('admin.login', ['token' => myAdmin()->token])->with('error_page', 'خطای اعتباری');
+
+        }
+
+        $menus = MenuAdmin::get();
+
+        $admin = Admin::find(1);
+
+        return view('admin.login_admin', compact('menus', 'admin'));
+
+    }
+
+    public function showLicence()
+    {
+
+        if (!admin()->check()) {
+
+            return redirect()->route('admin.login', ['token' => myAdmin()->token])->with('error_page', 'خطای اعتباری');
+
+        }
+
+        $menus = MenuAdmin::get();
+
+        $licences = IndexFooterLicence::all();
+
+        return view('admin.licence', compact('menus', 'licences'));
+    }
 
     public function newCRM($token, Request $request)
     {
@@ -503,6 +578,10 @@ class AdminController extends Controller
     public function login($token, Request $request)
     {
 
+        if ($token != myAdmin()->token) {
+            abort(404);
+        }
+
         if (!admin()->check()) {
 
             return view('admin.login', ['menus' => []]);
@@ -517,11 +596,11 @@ class AdminController extends Controller
     public function panel($token, LoginUserRequest $request)
     {
 
-        $admin = Admin::where(['username' => md5($request->username), 'password' => md5($request->password)])->exists();
+        $admin = Admin::where(['username' => md5($request->username), 'password' => md5($request->password), 'token' => $token])->exists();
 
         if ($admin and !admin()->check()) {
 
-            admin()->login();
+            admin()->login(['username' => md5($request->username), 'password' => md5($request->password)]);
 
             return redirect()->route('admin.panel', ['token' => myAdmin()->token]);
 

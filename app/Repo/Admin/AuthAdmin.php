@@ -16,19 +16,34 @@ class AuthAdmin
     }
 
 
-    public function login() : void
+    public function login(array $data) : void
     {
 
         if (!$this->check()) {
 
-            $admin = Admin::find(1);
+            $admin = Admin::where(['username' => $data['username'], 'password' => $data['password']]);
 
-            $admin->update(['has_login' => md5(Str::password(25))]);
+            if ($admin->count() == 1) {
 
-            session()->put('admin_digi'.myAdmin()->has_login, 'ok');
+                $admin->update(['has_login' => md5(Str::password(25))]);
+
+                session()->put('admin_digi'.myAdmin()->has_login, 'ok');
+
+            }
+
 
         }
 
+    }
+
+    public function logout(): void
+    {
+
+        if (session()->has('admin_digi'.myAdmin()->has_login)) {
+
+            session()->forget('admin_digi'.myAdmin()->has_login);
+
+        }
 
     }
 }
