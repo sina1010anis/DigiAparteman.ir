@@ -34,7 +34,7 @@
                     <td class="my-font-IYL my-f-10 co-sa-1 multi-line">{{$licence->title}}</td>
                     <td class="my-font-IYL my-f-10 co-sa-1">{!!$licence->body!!}</td>
                     <td>
-                        <a @click="open_login_admin('{{$licence->id}}', '{{myAdmin()->token}}')" class="btn-sa-l m-2 text-decoration-none my-pointer"><i class="bi bi-pen"></i>ویرایش</a>
+                        <a @click="open_edit_licence(`{{$licence->id}}`, `{{$licence->title}}`, `{{$licence->body}}`)" class="btn-sa-l m-2 text-decoration-none my-pointer"><i class="bi bi-pen"></i>ویرایش</a>
                         <a href="{{route('admin.delete.licence', ['token' => myAdmin()->token, 'id' => $licence->id])}}" class="btn-sa-vl m-2 text-decoration-none my-pointer"><i class="bi bi-trash"></i>حذف</a>
                     </td>
                 </tr>
@@ -58,7 +58,7 @@
     <div class="new-cost-public-page-1 page-open bg-white rounded-2 p-2">
 
 
-        <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">ساخت محوز جدید</p>
+        <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">ساخت مجوز جدید</p>
         <hr>
 
         <form action="{{route('admin.new.licence', ['token' => myAdmin()->token])}}" method="post">
@@ -81,6 +81,43 @@
             <div class="my-2">
                 <p class="my-f-12 my-font-IYB co-sa-1 ">نمایش کاربر</p>
                 <div class="preview-box" v-html="title_art" style="margin-top: 10px; border: 1px solid #ccc; padding: 10px;"></div>
+            </div>
+            <div>
+                <button type="submit" class="btn-sa-vl btn-lg mx-2">ایجاد <i class="bi bi-pen my-f-13-i" style="position: relative;top:2px"></i> </button>
+                <button type="button" class="btn-sa-vvl btn-lg mx-2" @click="cls_pages">بستن <i class="bi bi-x-lg my-f-13-i" style="position: relative;top:2px"></i> </button>
+            </div>
+        </form>
+
+
+
+    </div>
+
+    <div class="new-cost-public-page-2 page-open bg-white rounded-2 p-2">
+
+
+        <p class="my-font-IYM my-f-13 mb-3 pb-0 text-center co-sa-1">ویرایش مجوز </p>
+        <hr>
+
+        <form :action="'/admin/'+'{{myAdmin()->token}}'+'/edit/licence/'+cost_id" method="post">
+            @csrf
+
+            <div class="me-1">
+                <label for="title_cost_public" class="label-sa">موضوع مجوز</label>
+                <input type="text" name="title" v-model="title_art_3" class="input-sa my-f-13-i" placeholder="مجوز اینماد" id="title_cost_public">
+                @error('title')
+                    <p dir="rtl" class="m-0 p-0 my-f-11 my-font-IYL" style="color: red">{{$message}}</p>
+                @enderror
+            </div>
+            <div class="me-1">
+                <label for="title_cost_public_2" class="label-sa">محتوا مجوز</label>
+                <input type="text" name="body"  v-model="title_art_2" class="input-sa my-f-13-i" placeholder="HTML" id="title_cost_public_2">
+                @error('body')
+                    <p dir="rtl" class="m-0 p-0 my-f-11 my-font-IYL" style="color: red">{{$message}}</p>
+                @enderror
+            </div>
+            <div class="my-2">
+                <p class="my-f-12 my-font-IYB co-sa-1 ">نمایش کاربر</p>
+                <div class="preview-box" v-html="title_art_2" style="margin-top: 10px; border: 1px solid #ccc; padding: 10px;"></div>
             </div>
             <div>
                 <button type="submit" class="btn-sa-vl btn-lg mx-2">ایجاد <i class="bi bi-pen my-f-13-i" style="position: relative;top:2px"></i> </button>

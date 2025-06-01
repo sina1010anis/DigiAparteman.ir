@@ -48,6 +48,29 @@ class AdminController extends Controller
 
     use RedirectRequest;
 
+    public function editLicence($token, $id, LicRequest $lic)
+    {
+
+        if (!admin()->check()) {
+
+            return redirect()->route('admin.login', ['token' => myAdmin()->token])->with('error_page', 'خطای اعتباری');
+
+        }
+
+        if (HasCost::check($id, IndexFooterLicence::class)) {
+
+            $licence = IndexFooterLicence::find($id);
+
+            $licence->update(['title' => $lic->title, 'body' => $lic->body]);
+
+            return $this->redirectBackEditOk();
+
+        }
+
+        return $this->redirectBackError();
+
+    }
+
     public function newLicence($token, LicRequest $lic)
     {
 

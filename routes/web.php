@@ -754,6 +754,8 @@ Route::prefix('admin/{token}')->as('admin.')->controller(AdminAdminController::c
 
         Route::post('/new/licence', 'newLicence')->name('new.licence');
 
+        Route::post('/edit/licence/{id}', 'editLicence')->name('edit.licence');
+
         Route::get('/licence', 'showLicence')->name('licence');
 
         Route::get('/crm', 'showCRM')->name('crm');

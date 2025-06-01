@@ -200,6 +200,8 @@ const app = createApp({
         total_price_cost_public: null,
         status_ai: true,
         title_art: null,
+        title_art_2: '',
+        title_art_3: '',
         category_art: null,
         mode_art: 'body',
         mode_save: null,
@@ -390,6 +392,17 @@ const app = createApp({
         SectionSearchSaveCost,
     },
     methods:{
+        open_edit_licence(id, title, body)
+        {
+
+            this.cost_id = id
+            this.title_art_3 = title
+            this.title_art_2 = body
+
+            $('.box-hiden').fadeIn()
+            $('.new-cost-public-page-2').fadeIn()
+
+        },
         cls_pages_go_to_password()
         {
             $('.new-cost-public-page-5').fadeOut()
