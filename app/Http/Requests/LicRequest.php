@@ -23,8 +23,8 @@ class LicRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'body' => [ 'min:3', 'max:4082', 'string'],
-            'title' => [new Script, 'min:3', 'max:256', 'string'],
+            'body' => [ 'required','min:3', 'max:4082', 'string'],
+            'title' => [new Script, 'min:3','required', 'max:256', 'string'],
 
         ];
     }

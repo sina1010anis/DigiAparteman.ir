@@ -4,14 +4,14 @@
 <div class="d-flex justify-content-between align-items-center">
     <p class="my-font-IYM co-sa-3 my-f-10 p-1 bg-sa-5 rounded-2 shadow">تعداد کل :‌({{$licences->count()}} واقعی)</p>
 
-    <p class="my-f-20 co-sa-1 my-font-IYM" dir="rtl">بستر های  پشتیبانی</p>
+    <p class="my-f-20 co-sa-1 my-font-IYM" dir="rtl">مجوز های وب سایت</p>
 </div>
 
 <x-btn-page>
 
     <span @click="open_new_lic" class="w-100 my-1 w-100 p-1 h-100 bg-sa-4 ite-menu-list rounded-1 d-flex justify-content-between  align-items-center">
         <i class="bi bi-plus mx-2 co-sa-1 mx-1 my-f-15"></i>
-        <span   class="my-font-IYL my-f-13  co-sa-1 mx-1">مقاله جدید</span>
+        <span   class="my-font-IYL my-f-13  co-sa-1 mx-1">مجوز جدید</span>
     </span>
 </x-btn-page>
 

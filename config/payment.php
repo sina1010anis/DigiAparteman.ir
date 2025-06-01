@@ -24,7 +24,7 @@ return [
     */
     'drivers' => [
         'local' => [
-            'callbackUrl' => '/callback',
+            'callbackUrl' => '',
             'title' => 'درگاه پرداخت تست',
             'description' => 'این درگاه *صرفا* برای تست صحت روند پرداخت و لغو پرداخت میباشد',
             'orderLabel' => 'شماره سفارش',
@@ -37,7 +37,7 @@ return [
             'apiVerificationUrl' => 'https://gooyapay.ir/webservice/rest/PaymentVerification',
             'apiPaymentUrl' => 'https://gooyapay.ir/startPay/',
             'merchantId' => 'XXXX-XXXX-XXXX-XXXXXXXXXXXXXXXXXXXXX',
-            'callbackUrl' => 'http://yoursite.com/path/to',
+            'callbackUrl' => '',
             'currency' => 'T', //Can be R, T (Rial, Toman)
         ],
         'fanavacard' => [
@@ -48,7 +48,7 @@ return [
             'apiReverseAmountUrl' => 'ref-payment/RestServices/mts/reverseMerchantTrans/',
             'username' => 'xxxxxxx',
             'password' => 'xxxxxxx',
-            'callbackUrl' => 'http://yoursite.com/path/to',
+            'callbackUrl' => '',
             'currency' => 'T', //Can be R, T (Rial, Toman)
         ],
         'atipay' => [
@@ -57,7 +57,7 @@ return [
             'atipayVerifyUrl' => 'https://mipg.atipay.net/v1/verify-payment',
             'apikey' => '',
             'currency' => 'R', //Can be R, T (Rial, Toman)
-            'callbackUrl' => 'http://yoursite.com/path/to',
+            'callbackUrl' => '',
             'description' => 'payment using Atipay',
         ],
         'asanpardakht' => [
@@ -67,7 +67,7 @@ return [
             'password' => '',
             'merchantConfigID' => '',
             'currency' => 'T', //Can be R, T (Rial, Toman)
-            'callbackUrl' => 'http://yoursite.com/path/to',
+            'callbackUrl' => '',
             'description' => 'payment using asanpardakht',
         ],
         'behpardakht' => [
@@ -77,7 +77,7 @@ return [
             'terminalId' => '',
             'username' => '',
             'password' => '',
-            'callbackUrl' => 'http://yoursite.com/path/to',
+            'callbackUrl' => '',
             'description' => 'payment using behpardakht',
             'currency' => 'T', //Can be R, T (Rial, Toman)
             'cumulativeDynamicPayStatus' => false,
@@ -88,7 +88,7 @@ return [
             'password' => 'password',
             'client_id' => '',
             'client_secret' => '',
-            'callbackUrl' => 'http://yoursite.com/path/to',
+            'callbackUrl' => '',
             'currency' => 'R', //Can be R, T (Rial, Toman)
         ],
         'etebarino' => [
@@ -99,7 +99,7 @@ return [
             'terminalId' => '',
             'username' => '',
             'password' => '',
-            'callbackUrl' => 'http://yoursite.com/path/to',
+            'callbackUrl' => '',
             'description' => 'payment using etebarino',
         ],
         'idpay' => [
@@ -108,7 +108,7 @@ return [
             'apiSandboxPaymentUrl' => 'https://idpay.ir/p/ws-sandbox/',
             'apiVerificationUrl' => 'https://api.idpay.ir/v1.1/payment/verify',
             'merchantId' => '',
-            'callbackUrl' => 'http://yoursite.com/path/to',
+            'callbackUrl' => '',
             'description' => 'payment using idpay',
             'sandbox' => false, // set it to true for test environments
             'currency' => 'R', //Can be R, T (Rial, Toman)
@@ -133,7 +133,7 @@ return [
             'apiPurchaseUrl' => 'https://ikc.shaparak.ir/api/v3/tokenization/make',
             'apiPaymentUrl' => 'https://ikc.shaparak.ir/iuiv3/IPG/Index/',
             'apiVerificationUrl' => 'https://ikc.shaparak.ir/api/v3/confirmation/purchase',
-            'callbackUrl' => 'http://yoursite.com/path/to',
+            'callbackUrl' => '',
             'description' => 'payment using irankish',
             'terminalId' => '',
             'password' => '',
@@ -148,7 +148,7 @@ return [
             // You can change the token storage path in Laravel like this
             // 'tokenStoragePath' => function_exists('storage_path') ? storage_path('jibit/') : 'jibit/'
             'tokenStoragePath' => 'jibit/',
-            'callbackUrl' => 'http://yoursite.com/path/to',
+            'callbackUrl' => '',
             'description' => 'payment using jibit',
             'currency' => 'T', // Can be R, T (Rial, Toman)
         ],
@@ -157,7 +157,7 @@ return [
             'apiPaymentUrl' => 'https://nextpay.org/nx/gateway/payment/',
             'apiVerificationUrl' => 'https://nextpay.org/nx/gateway/verify',
             'merchantId' => '',
-            'callbackUrl' => 'http://yoursite.com/path/to',
+            'callbackUrl' => '',
             'description' => 'payment using nextpay',
             'currency' => 'T', //Can be R, T (Rial, Toman)
         ],
@@ -177,7 +177,7 @@ return [
             'apiPaymentUrl' => 'https://pec.shaparak.ir/NewIPG/',
             'apiVerificationUrl' => 'https://pec.shaparak.ir/NewIPGServices/Confirm/ConfirmService.asmx?wsdl',
             'merchantId' => '',
-            'callbackUrl' => 'http://yoursite.com/path/to',
+            'callbackUrl' => '',
             'description' => 'payment using parsian',
             'currency' => 'T', //Can be R, T (Rial, Toman)
         ],
@@ -209,7 +209,7 @@ return [
             'terminalCode' => '',
             'certificate' => '', // can be string (and set certificateType to xml_string) or an xml file path (and set cetificateType to xml_file)
             'certificateType' => 'xml_file', // can be: xml_file, xml_string
-            'callbackUrl' => 'http://yoursite.com/path/to',
+            'callbackUrl' => '',
             'currency' => 'R', //Can be R, T (Rial, Toman)
         ],
         'payir' => [
@@ -217,7 +217,7 @@ return [
             'apiPaymentUrl' => 'https://pay.ir/pg/',
             'apiVerificationUrl' => 'https://pay.ir/pg/verify',
             'merchantId' => 'test', // set it to `test` for test environments
-            'callbackUrl' => 'http://yoursite.com/path/to',
+            'callbackUrl' => '',
             'description' => 'payment using payir',
             'currency' => 'T', //Can be R, T (Rial, Toman)
         ],
@@ -234,7 +234,7 @@ return [
 
             'mode' => 'normal', // can be normal, sandbox
             'id' => '', // Specify the email of the PayPal Business account
-            'callbackUrl' => 'http://yoursite.com/path/to',
+            'callbackUrl' => '',
             'description' => 'payment using paypal',
             'currency' => 'T', //Can be R, T (Rial, Toman)
         ],
@@ -243,7 +243,7 @@ return [
             'apiPaymentUrl' => 'https://api.payping.ir/v2/pay/gotoipg/',
             'apiVerificationUrl' => 'https://api.payping.ir/v2/pay/verify/',
             'merchantId' => '',
-            'callbackUrl' => 'http://yoursite.com/path/to',
+            'callbackUrl' => '',
             'description' => 'payment using payping',
             'currency' => 'T', //Can be R, T (Rial, Toman)
         ],
@@ -253,7 +253,7 @@ return [
             'apiVerificationUrl' => 'https://core.paystar.ir/api/pardakht/verify/',
             'gatewayId' => '', // your gateway id
             'signKey' => '', // sign key of your gateway
-            'callbackUrl' => 'http://yoursite.com/path/to',
+            'callbackUrl' => '',
             'description' => 'payment using paystar',
             'currency' => 'R', //Can be R, T (Rial, Toman)
         ],
@@ -262,7 +262,7 @@ return [
             'apiPaymentUrl' => 'https://poolam.ir/invoice/pay/',
             'apiVerificationUrl' => 'https://poolam.ir/invoice/check/',
             'merchantId' => '',
-            'callbackUrl' => 'http://yoursite.com/path/to',
+            'callbackUrl' => '',
             'description' => 'payment using poolam',
             'currency' => 'T', //Can be R, T (Rial, Toman)
         ],
@@ -272,7 +272,7 @@ return [
             'apiConfirmationUrl' => 'https://pna.shaparak.ir/mhipg/api/Payment/confirm',
             'CorporationPin' => '',
             'currency' => 'R',//Can be R, T (Rial, Toman)
-            'callbackUrl' => 'http://yoursite.com/path/to',
+            'callbackUrl' => '',
             'description' => 'payment using pna',
         ],
         'sadad' => [
@@ -329,7 +329,7 @@ return [
             'apiPaymentUrl' => 'https://cpg.walleta.ir/ticket/',
             'apiVerificationUrl' => 'https://cpg.walleta.ir/payment/verify.json',
             'merchantId' => '',
-            'callbackUrl' => 'http://yoursite.com/path/to',
+            'callbackUrl' => '',
             'description' => 'payment using walleta',
             'currency' => 'T', //Can be R, T (Rial, Toman)
         ],
@@ -340,7 +340,7 @@ return [
             'fromCurrencyCode' => 978,
             'toCurrencyCode' => 364,
             'merchantId' => '',
-            'callbackUrl' => 'http://yoursite.com/path/to',
+            'callbackUrl' => '',
             'description' => 'payment using yekpay',
         ],
         'zarinpal' => [
@@ -361,11 +361,11 @@ return [
 
                 // 'mode' => 'sandbox', // can be normal, sandbox, zaringate // Local
                 // 'merchantId' => 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx', // Local
-                // 'callbackUrl' => 'http://localhost:8000/panel/admin/admin/new/user/ver', // Local
+                // 'callbackUrl' => 'Root',
 
                 'mode' => 'normal',  // Production
-                'merchantId' => '44456c8b-6876-4a00-be7b-89eb8554ad60', // Production
-                'callbackUrl' => 'https://digiaparteman.ir/panel/admin/admin/new/user/ver', // Production
+                'merchantId' =>'44456c8b-6876-4a00-be7b-89eb8554ad60',
+                'callbackUrl' => 'https://digiaparteman.ir/panel/admin/admin/new/user/ver',
 
                 'description' => 'payment using zarinpal',
                 'currency' => 'T', //Can be R, T (Rial, Toman)
@@ -379,7 +379,7 @@ return [
             'mode' => 'normal', // can be normal, direct
 
             'merchantId' => '',
-            'callbackUrl' => 'http://yoursite.com/path/to',
+            'callbackUrl' => '',
             'description' => 'payment using zibal',
             'currency' => 'T', //Can be R, T (Rial, Toman)
         ],
@@ -390,7 +390,7 @@ return [
             'apiVerificationUrl' => 'https://sepordeh.com/merchant/invoices/verify',
             'mode' => 'normal', // can be normal, direct
             'merchantId' => '',
-            'callbackUrl' => 'http://yoursite.com/path/to',
+            'callbackUrl' => '',
             'description' => 'payment using sepordeh',
             'currency' => 'T', //Can be R, T (Rial, Toman)
         ],
@@ -458,7 +458,7 @@ return [
         ],
         'azki' => [
             'apiPaymentUrl' => 'https://api.azkivam.com',
-            'callbackUrl' => 'http://yoursite.com/path/to',
+            'callbackUrl' => '',
             'fallbackUrl' => 'http://yoursite.com/path/to',
             'merchantId' => '',
             'key' => '',
@@ -493,13 +493,13 @@ return [
             'apiPaymentUrl' => 'https://ipg.minipay.me/',
             'apiVerificationUrl' => 'https://v1.minipay.me/api/pg/verify/',
             'merchantId' => '',
-            'callbackUrl' => 'http://yoursite.com/path/to',
+            'callbackUrl' => '',
             'description' => 'payment using Minipay.',
             'currency' => 'T', //Can be R, T (Rial, Toman)
         ],
         'snapppay' => [
             'apiPaymentUrl' => 'https://fms-gateway-staging.apps.public.teh-1.snappcloud.io',
-            'callbackUrl' => 'http://yoursite.com/path/to',
+            'callbackUrl' => '',
             'username' => 'username',
             'password' => 'password',
             'client_id' => '',

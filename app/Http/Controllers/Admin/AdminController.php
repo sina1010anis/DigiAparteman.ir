@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Middleware\Licence;
 use App\Http\Requests\BodyRequest;
 use App\Http\Requests\EditAdmin;
 use App\Http\Requests\EditUserInAdmin;
@@ -18,6 +19,7 @@ use App\Models\CommentTiket;
 use App\Models\CRM;
 use App\Models\DocumentZarinpal;
 use App\Models\IndexFooterLicence;
+use App\Models\Key;
 use App\Models\MenuAdmin;
 use App\Models\Plane;
 use App\Models\Support;
@@ -71,6 +73,29 @@ class AdminController extends Controller
 
     }
 
+    public function editKey($token, $id, LicRequest $lic)
+    {
+
+        if (!admin()->check()) {
+
+            return redirect()->route('admin.login', ['token' => myAdmin()->token])->with('error_page', 'خطای اعتباری');
+
+        }
+
+        if (HasCost::check($id, Key::class)) {
+
+            $licence = Key::find($id);
+
+            $licence->update(['title' => $lic->title, 'body' => $lic->body]);
+
+            return $this->redirectBackEditOk();
+
+        }
+
+        return $this->redirectBackError();
+
+    }
+
     public function newLicence($token, LicRequest $lic)
     {
 
@@ -81,6 +106,24 @@ class AdminController extends Controller
         }
 
         IndexFooterLicence::create([
+            'title' => $lic->title,
+            'body' => $lic->body,
+        ]);
+
+        return $this->redirectBackNewOk();
+
+    }
+
+    public function newKey($token, LicRequest $lic)
+    {
+
+        if (!admin()->check()) {
+
+            return redirect()->route('admin.login', ['token' => myAdmin()->token])->with('error_page', 'خطای اعتباری');
+
+        }
+
+        Key::create([
             'title' => $lic->title,
             'body' => $lic->body,
         ]);
@@ -102,6 +145,29 @@ class AdminController extends Controller
         if (HasCost::check($id, IndexFooterLicence::class)) {
 
             $delete->delete(IndexFooterLicence::class, $id);
+
+            return $this->redirectBackDeleteOk();
+
+        }
+
+        return $this->redirectBackError();
+
+
+    }
+
+    public function deleteKey($token, $id, DeleteForId $delete)
+    {
+
+
+        if (!admin()->check()) {
+
+            return redirect()->route('admin.login', ['token' => myAdmin()->token])->with('error_page', 'خطای اعتباری');
+
+        }
+
+        if (HasCost::check($id, Key::class)) {
+
+            $delete->delete(Key::class, $id);
 
             return $this->redirectBackDeleteOk();
 
@@ -149,6 +215,23 @@ class AdminController extends Controller
         }
 
         return false;
+
+    }
+
+    public function showKeys($token)
+    {
+
+        if (!admin()->check()) {
+
+            return redirect()->route('admin.login', ['token' => myAdmin()->token])->with('error_page', 'خطای اعتباری');
+
+        }
+
+        $menus = MenuAdmin::get();
+
+        $keys = Key::latest('id')->get();
+
+        return view('admin.keys', compact('menus', 'keys'));
 
     }
 

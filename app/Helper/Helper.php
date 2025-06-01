@@ -29,6 +29,7 @@ use App\Repo\Admin\AuthAdmin;
 use App\Repo\Admin\GetAdmin;
 use App\Repo\CheckInWorld\Has;
 use App\Repo\Clean\CheckYouAdminClean;
+use App\Repo\Core\Keys\Key;
 use App\Repo\Core\Plane\AllPlane;
 use App\Repo\Cost\CheckCountCostRequest;
 use App\Repo\Cost\GetCostWorld;
@@ -49,6 +50,13 @@ use App\Repo\Warning\CheckWorldInWarning;
 use App\Repo\World\GetDataWorld;
 use App\Repo\World\GetRoleWorld;
 use Morilog\Jalali\Jalalian;
+
+function getKey($key)
+{
+
+    return Key::get($key);
+
+}
 
 function now_date()
 {
