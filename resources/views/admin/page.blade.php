@@ -158,6 +158,8 @@
                         <a class="co-sa-1 my-f-10 d-block p-3 text-end my-font-IYM text-decoration-none" dir="rtl" href="{{route('admin.'.$menu->href, ['token' => myAdmin()->token])}}">{{$menu->name}}</a>
 
                     @endforeach
+                                                <a class="co-sa-1 my-f-10 d-block p-3 text-end my-font-IYM text-decoration-none" dir="rtl" href="{{route('admin.file.show', ['token' => myAdmin()->token])}}">مدیریت فایل</a>
+
                 </div>
 
             </div>
@@ -183,6 +185,8 @@
                                 <a class="co-sa-1 my-f-10 d-block p-3 text-end my-font-IYM text-decoration-none" dir="rtl" href="{{route('admin.'.$menu->href, ['token' => myAdmin()->token])}}">{{$menu->name}}</a>
 
                             @endforeach
+                                                <a class="co-sa-1 my-f-10 d-block p-3 text-end my-font-IYM text-decoration-none" dir="rtl" href="{{route('admin.file.show', ['token' => myAdmin()->token])}}">مدیریت فایل</a>
+
                         </div>
 
                     </div>

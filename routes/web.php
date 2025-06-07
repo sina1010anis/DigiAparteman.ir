@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AdminController as AdminAdminController;
 use App\Http\Controllers\AdminCostController;
+use App\Http\Controllers\FileBrowserController;
 use App\Http\Controllers\Index\IndexController;
 use App\Http\Controllers\Index\SupportController;
 use App\Http\Controllers\Licence\GetDataController;
@@ -749,6 +750,10 @@ Route::prefix('admin/{token}')->as('admin.')->controller(AdminAdminController::c
     Route::middleware('AdminCheck')->group(function () {
 
         Route::get('/panel', 'showPanel')->name('show.panel');
+
+        Route::get('/files/{path?}', [FileBrowserController::class, 'browse'])->where('path', '.*')->name('file.show');
+
+        Route::post('/files/upload/{path?}', [FileBrowserController::class, 'upload'])->where('path', '.*');
 
         Route::get('/keys', 'showKeys')->name('keys');
 
